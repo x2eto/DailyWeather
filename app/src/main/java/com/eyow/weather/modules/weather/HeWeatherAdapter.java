@@ -9,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import com.eyow.weather.R;
+import com.eyow.weather.BR;
 import com.eyow.weather.data.entity.DailyForecastEntity;
 import com.eyow.weather.data.entity.HeWeather;
 import com.eyow.weather.data.entity.NowWeatherViewModel;

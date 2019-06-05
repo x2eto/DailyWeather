@@ -6,10 +6,11 @@ import java.util.concurrent.TimeUnit;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
-import retrofit2.adapter.rxjava.RxJavaCallAdapterFactory;
+import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-import static com.eyow.funnyday.data.Constants.BASE_URL;
+import static com.eyow.weather.data.Constants.BASE_URL;
+
 
 /**
  * Created by lsl on 2016/11/24.
@@ -26,7 +27,6 @@ public class ServiceFactory {
 
 
     /**
-     *
      * @return
      */
     public static ServiceFactory getInstance() {
@@ -94,7 +94,7 @@ public class ServiceFactory {
                 .addConverterFactory(GsonConverterFactory.create())
                 .client(client);
         if (useRxJava) {
-            builder.addCallAdapterFactory(RxJavaCallAdapterFactory.create());
+            builder.addCallAdapterFactory(RxJava2CallAdapterFactory.create());
         }
         Retrofit retrofit = builder.build();
         return retrofit.create(serviceClass);

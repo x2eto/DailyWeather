@@ -5,9 +5,6 @@ import com.eyow.weather.data.GankRepository;
 import com.eyow.weather.data.entity.AndroidData;
 import com.eyow.weather.data.entity.Gank;
 
-import org.reactivestreams.Subscriber;
-import org.reactivestreams.Subscription;
-
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 

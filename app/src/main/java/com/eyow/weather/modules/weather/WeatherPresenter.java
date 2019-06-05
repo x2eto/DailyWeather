@@ -5,9 +5,6 @@ import com.eyow.weather.data.WeathersRepository;
 import com.eyow.weather.data.entity.HeWeather;
 import com.eyow.weather.data.entity.HeWeathers;
 
-import org.reactivestreams.Subscriber;
-import org.reactivestreams.Subscription;
-
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 

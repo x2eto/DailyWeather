@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import com.eyow.weather.R;
+import com.eyow.weather.BR;
 import com.eyow.weather.data.entity.Gank;
 
 import java.util.List;

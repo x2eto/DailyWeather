@@ -8,7 +8,8 @@ import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
 import android.widget.Toast;
 
-import com.eyow.funnyday.event.GlobalMsgEvent;
+
+import com.eyow.weather.event.GlobalMsgEvent;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
