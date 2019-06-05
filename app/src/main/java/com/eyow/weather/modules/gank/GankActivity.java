@@ -1,7 +1,7 @@
 package com.eyow.weather.modules.gank;
 
 import android.os.Bundle;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.widget.Toolbar;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;

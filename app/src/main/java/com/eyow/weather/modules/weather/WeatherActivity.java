@@ -1,6 +1,6 @@
 package com.eyow.weather.modules.weather;
 
-import android.databinding.DataBindingUtil;
+import androidx.databinding.DataBindingUtil;
 import android.os.Bundle;
 
 import com.eyow.weather.R;

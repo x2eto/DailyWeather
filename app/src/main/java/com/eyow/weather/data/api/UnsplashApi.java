@@ -1,6 +1,6 @@
 package com.eyow.weather.data.api;
 
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 
 
 import com.eyow.weather.data.entity.RadomPicture;

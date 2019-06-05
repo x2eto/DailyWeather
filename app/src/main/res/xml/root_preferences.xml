@@ -1,0 +1,30 @@
+<androidx.preference.PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreference
+        app:defaultValue="true"
+        app:key="example_switch"
+        app:summary="@string/pref_description_social_recommendations"
+        app:title="@string/pref_title_social_recommendations" />
+
+    <PreferenceCategory app:title="图片">
+
+        <ListPreference
+            app:defaultValue="0"
+            app:entries="@array/pref_example_list_titles"
+            app:entryValues="@array/pref_example_list_values"
+            app:key="reply"
+            app:negativeButtonText="@null"
+            app:positiveButtonText="@null"
+            app:title="@string/pref_title_picture_layout" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="通用">
+
+        <Preference
+            app:key="clean_cache"
+            app:title="清除缓存" />
+
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

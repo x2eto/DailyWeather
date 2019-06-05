@@ -2,12 +2,11 @@ package com.eyow.weather;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.design.widget.NavigationView;
-import android.support.v4.view.GravityCompat;
-import android.support.v4.widget.DrawerLayout;
-import android.support.v7.app.ActionBarDrawerToggle;
-import android.support.v7.widget.Toolbar;
-import android.view.MenuItem;
+
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.repository.GankRepository;
@@ -18,6 +17,7 @@ import com.eyow.weather.modules.pictures.PicturesActivity;
 import com.eyow.weather.modules.setting.SettingsActivity;
 import com.eyow.weather.modules.weather.WeatherActivity;
 import com.eyow.weather.utils.ActivityUtils;
+import com.google.android.material.navigation.NavigationView;
 
 
 public class MainActivity extends BaseActivity {

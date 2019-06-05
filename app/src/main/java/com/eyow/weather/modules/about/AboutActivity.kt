@@ -2,7 +2,7 @@ package com.eyow.weather.modules.about
 
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
-import android.databinding.DataBindingUtil
+import androidx.databinding.DataBindingUtil
 import android.os.Bundle
 
 import com.eyow.weather.R

@@ -1,15 +1,16 @@
 package com.eyow.weather.modules.weather;
 
 import android.content.Context;
-import android.databinding.DataBindingUtil;
-import android.databinding.ViewDataBinding;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
-import com.eyow.weather.R;
+import androidx.databinding.DataBindingUtil;
+import androidx.databinding.ViewDataBinding;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.eyow.weather.BR;
+import com.eyow.weather.R;
 import com.eyow.weather.data.entity.DailyForecastEntity;
 import com.eyow.weather.data.entity.HeWeather;
 import com.eyow.weather.data.entity.NowWeatherViewModel;
@@ -63,9 +64,6 @@ public class HeWeatherAdapter extends RecyclerView.Adapter {
     }
 
 
-
-
-
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
@@ -74,9 +72,8 @@ public class HeWeatherAdapter extends RecyclerView.Adapter {
                 return new NowWeatherViewHolder(
                         DataBindingUtil.inflate(inflater, R.layout.item_now_weather, parent, false));
             case TYPE_TWO:
-                ItemVerticalListBinding binding = DataBindingUtil.inflate(inflater, R.layout.item_vertical_list, parent,
-                        false);
-                return new ForecastViewHolder(parent.getContext(), binding);
+                DataBindingUtil.inflate(inflater, R.layout.item_vertical_list, parent, false);
+                return new ForecastViewHolder(parent.getContext(), null);
             case TYPE_THREE:
                 return new SuggestionViewHolder(
                         DataBindingUtil.inflate(inflater, R.layout.item_suggestion, parent, false));
@@ -156,9 +153,9 @@ public class HeWeatherAdapter extends RecyclerView.Adapter {
 
 
         public ForecastViewHolder(Context context, ItemVerticalListBinding binding) {
-            super(binding.getRoot());
+            super(null);
             LinearLayoutManager layoutManager = new LinearLayoutManager(context);
-            layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+            layoutManager.setOrientation(RecyclerView.VERTICAL);
             binding.forecastList.setLayoutManager(layoutManager);
             adapter = new ForecastAdapter(new ArrayList<DailyForecastEntity>(0));
             binding.forecastList.setAdapter(adapter);
