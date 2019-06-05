@@ -1,4 +1,4 @@
-package com.eyow.weather.data;
+package com.eyow.weather.data.api;
 
 import android.support.annotation.NonNull;
 

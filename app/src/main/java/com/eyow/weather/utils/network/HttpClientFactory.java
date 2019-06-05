@@ -1,10 +1,9 @@
-package com.eyow.weather.data;
+package com.eyow.weather.utils.network;
 
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLSession;
 import javax.net.ssl.SSLSocketFactory;
 
 import okhttp3.OkHttpClient;
@@ -21,12 +20,7 @@ public class HttpClientFactory {
     private static HttpClientFactory mInstance;
     private static OkHttpClient.Builder builder;
 
-    private HostnameVerifier mHostnameVerifier = new HostnameVerifier() {
-        @Override
-        public boolean verify(String hostname, SSLSession session) {
-            return true;
-        }
-    };
+    private HostnameVerifier mHostnameVerifier = (hostname, session) -> true;
 
 
     /**

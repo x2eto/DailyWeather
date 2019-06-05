@@ -1,56 +1,55 @@
-package com.eyow.weather.data;
+package com.eyow.weather.data.repository;
 
 
-import com.eyow.weather.data.entity.UnSplash;
-
-import java.util.List;
+import com.eyow.weather.data.Constants;
+import com.eyow.weather.utils.network.HttpClientFactory;
+import com.eyow.weather.data.api.GankApi;
+import com.eyow.weather.data.entity.AndroidData;
+import com.eyow.weather.data.entity.GankData;
 
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
+
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-import static com.eyow.weather.data.Constants.UNSPLASH_BASE_URL;
-
 
 /**
- * Created by lsl on 2016/11/25.
+ * Created by lsl on 2017/1/3.
  */
+public class GankRepository {
 
-public class PicturesRepository {
-    private UnsplashApi unsplashService;
+    private GankApi gankService;
 
 
-    public PicturesRepository() {
+    public GankRepository() {
         OkHttpClient okHttpClient = HttpClientFactory.getInstance().getClient();
-
-        unsplashService = new Retrofit.Builder()
+        gankService = new Retrofit.Builder()
                 .client(okHttpClient)
-                .baseUrl(UNSPLASH_BASE_URL)
+                .baseUrl(Constants.GANK_BASE_URL)
                 .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
-                .build().create(UnsplashApi.class);
+                .build().create(GankApi.class);
     }
 
 
     /**
-     * 获取某张图片
+     * 干货每日数据
      */
-    public Observable<UnSplash> getPicture(String pictureId) {
-        return unsplashService.getPicture(pictureId, Constants.UNSPLASH_CLIENT_ID)
+    public Observable<GankData> getGankData(int year, int month, int day) {
+        return gankService.getGankData(year, month, day)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
 
-
     /**
-     * 图片列表
+     * 干货每日数据
      */
-    public Observable<List<UnSplash>> getPictures(int page) {
-        return unsplashService.getPictures(Constants.UNSPLASH_CLIENT_ID, page)
+    public Observable<AndroidData> getAndroidData(int page) {
+        return gankService.getAndroidData(page)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }

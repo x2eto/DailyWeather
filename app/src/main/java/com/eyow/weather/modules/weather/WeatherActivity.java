@@ -5,7 +5,7 @@ import android.os.Bundle;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
-import com.eyow.weather.data.WeathersRepository;
+import com.eyow.weather.data.repository.WeathersRepository;
 import com.eyow.weather.databinding.ActivityWeatherBinding;
 import com.eyow.weather.utils.ActivityUtils;
 

@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package com.eyow.weather.base;
+package com.eyow.weather.base
 
-public interface BaseView<T> {
+interface BaseView<T> {
 
-    void setPresenter(T presenter);
+    fun setPresenter(presenter: T)
 
 }

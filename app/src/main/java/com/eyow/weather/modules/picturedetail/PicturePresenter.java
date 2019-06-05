@@ -1,7 +1,7 @@
 package com.eyow.weather.modules.picturedetail;
 
 
-import com.eyow.weather.data.PicturesRepository;
+import com.eyow.weather.data.repository.PicturesRepository;
 import com.eyow.weather.data.entity.UnSplash;
 
 import io.reactivex.Observer;

@@ -1,6 +1,9 @@
-package com.eyow.weather.data;
+package com.eyow.weather.data.repository;
 
 
+import com.eyow.weather.data.Constants;
+import com.eyow.weather.utils.network.HttpClientFactory;
+import com.eyow.weather.data.api.WeatherApi;
 import com.eyow.weather.data.entity.HeWeathers;
 
 import io.reactivex.Observable;

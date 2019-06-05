@@ -1,7 +1,7 @@
 package com.eyow.weather.modules.gank;
 
 
-import com.eyow.weather.data.GankRepository;
+import com.eyow.weather.data.repository.GankRepository;
 import com.eyow.weather.data.entity.AndroidData;
 import com.eyow.weather.data.entity.Gank;
 

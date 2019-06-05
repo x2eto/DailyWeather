@@ -2,7 +2,7 @@ package com.eyow.weather.modules.pictures;
 
 import android.view.View;
 
-import com.eyow.weather.data.PicturesRepository;
+import com.eyow.weather.data.repository.PicturesRepository;
 import com.eyow.weather.data.entity.UnSplash;
 
 import java.util.List;

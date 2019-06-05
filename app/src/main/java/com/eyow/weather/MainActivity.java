@@ -10,7 +10,7 @@ import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
 
 import com.eyow.weather.base.BaseActivity;
-import com.eyow.weather.data.GankRepository;
+import com.eyow.weather.data.repository.GankRepository;
 import com.eyow.weather.modules.about.AboutActivity;
 import com.eyow.weather.modules.gank.GankFragment;
 import com.eyow.weather.modules.gank.GankPresenter;

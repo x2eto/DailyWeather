@@ -1,4 +1,4 @@
-package com.eyow.weather.data;
+package com.eyow.weather.utils.network;
 
 import java.io.IOException;
 import java.io.InputStream;

@@ -1,7 +1,7 @@
 package com.eyow.weather.modules.weather;
 
 
-import com.eyow.weather.data.WeathersRepository;
+import com.eyow.weather.data.repository.WeathersRepository;
 import com.eyow.weather.data.entity.HeWeather;
 import com.eyow.weather.data.entity.HeWeathers;
 

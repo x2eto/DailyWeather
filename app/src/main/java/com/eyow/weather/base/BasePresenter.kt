@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package com.eyow.weather.base;
+package com.eyow.weather.base
 
-public interface BasePresenter {
+interface BasePresenter {
 
-    void start();
+    fun start()
 
 }
