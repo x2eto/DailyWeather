@@ -10,9 +10,7 @@ import retrofit2.http.Query;
 
 
 /**
- * File: WeatherApi
- * Description:
- * Created by eyow on 2017/4/22.
+ * Created by adve on 2016/7/4.
  */
 public interface WeatherApi {
 

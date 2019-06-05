@@ -1,5 +1,47 @@
 <resources>
-    <string name="app_name">每日天气</string>
-    <string name="action_settings">设置</string>
+    <string name="app_name">Daily</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <string name="gank">干货</string>
+    <string name="picture">图片</string>
+    <string name="weather">天气</string>
+    <string name="about">关于</string>
+    <string name="settings">设置</string>
+
+    <string name="version">Version&#160;%s</string>
+
+    <string name="introduce">包括技术干货、图片、天气三个部分，项目是日常练习所写，有问题望大家反馈，后续会不断改进\n\n主要数据来源：\n#技术干货
+        http://gank.io\n#图片 https://unsplash.com\n#天气API http://www.heweather.com\n其他资源：\n#应用Icons
+        https://material.io/icons\n</string>
+
+    <string name="use_libraries">开源库\ncom.android.support:support-v4:23.4.0\ncom.android.support:appcompat-v7:23.4
+        .0\ncom.android.support:design:23.4.0\ncom.android.support:recyclerview-v7:23.4.0\ncom.android.support:cardview-v7
+        :23.4.0\ncom.android.support:support-annotations:23.4.0\ncom.google.code.gson:gson:2.7\ncom.squareup.okhttp3
+        :okhttp:3.4.1\ncom.squareup.okhttp3:logging-interceptor:3.4.1\ncom.squareup.retrofit2:retrofit:2.1.0\ncom.squareup.retrofit2:converter-gson
+        :2.1.0\ncom.squareup.retrofit2:adapter-rxjava:2.1.0\nio.reactivex:rxjava:1.2.3\nio.reactivex:rxandroid:1.2.1\norg.greenrobot:eventbus:3.0.0\ncom.github.bumptech.glide:glide:3.7.0
+    </string>
+
+
+
+    <string name="pref_title_social_recommendations">Enable social recommendations</string>
+    <string name="pref_description_social_recommendations">Recommendations for people to contact based on your message
+        history
+    </string>
+
+
+    <string name="pref_title_picture_layout">排列方式</string>
+    <string-array name="pref_example_list_titles">
+        <item>列表</item>
+        <item>网格</item>
+    </string-array>
+    <string-array name="pref_example_list_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+
+
     <string name="title_activity_settings">设置</string>
+
 </resources>

@@ -1,0 +1,44 @@
+package com.eyow.weather.data;
+
+
+import com.eyow.weather.data.entity.HeWeathers;
+
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.schedulers.Schedulers;
+import okhttp3.OkHttpClient;
+import retrofit2.Retrofit;
+
+import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
+import retrofit2.converter.gson.GsonConverterFactory;
+
+
+/**
+ * Created by lsl on 2016/11/25.
+ */
+
+public class WeathersRepository {
+    private WeatherApi weatherService;
+
+
+    public WeathersRepository() {
+        OkHttpClient okHttpClient = HttpClientFactory.getInstance().getClient();
+
+        weatherService = new Retrofit.Builder()
+                .client(okHttpClient)
+                .baseUrl(Constants.HEWEATHER_URL)
+                .addConverterFactory(GsonConverterFactory.create())
+                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
+                .build().create(WeatherApi.class);
+    }
+
+
+    /**
+     * 获取城市天气
+     */
+    public Observable<HeWeathers> getHeWeather(String city) {
+        return weatherService.getHeWeathers(city, Constants.HEWEATHER_KEY, "zh-cn")
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
+}

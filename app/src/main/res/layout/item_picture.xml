@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="unsplash"
+            type="com.eyow.weather.data.entity.UnSplash"/>
+
+        <variable
+            name="actionsListener"
+            type="com.eyow.weather.modules.pictures.PicturesPresenter"/>
+
+    </data>
+
+    <ImageView
+        android:id="@+id/unsplash_img"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:scaleType="centerCrop"
+        android:clickable="true"
+        android:onClick="@{(view)->actionsListener.openPictureDetails(view,unsplash)}"
+        app:imageUrl="@{unsplash.urls.regular}"
+        app:error="@{@drawable/ic_photo_album_black_24dp}"/>
+
+</layout>

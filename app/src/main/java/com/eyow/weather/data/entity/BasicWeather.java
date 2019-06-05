@@ -1,9 +1,7 @@
 package com.eyow.weather.data.entity;
 
 /**
- * File: BasicWeather
- * Description:
- * Created by eyow on 2017/4/22.
+ * Created by lsl on 2017/1/22.
  */
 public class BasicWeather {
 

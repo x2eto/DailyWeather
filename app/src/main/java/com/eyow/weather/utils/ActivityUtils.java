@@ -32,7 +32,7 @@ public class ActivityUtils {
      *
      */
     public static void addFragmentToActivity (@NonNull
-                                              FragmentManager fragmentManager,
+                                                      FragmentManager fragmentManager,
                                               @NonNull Fragment fragment, int frameId) {
 
         FragmentTransaction transaction = fragmentManager.beginTransaction();

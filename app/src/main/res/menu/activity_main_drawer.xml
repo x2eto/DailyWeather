@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group
+        android:id="@+id/group_category"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_gank"
+            android:icon="@drawable/ic_description_black_24dp"
+            android:title="@string/gank"/>
+        <item
+            android:id="@+id/nav_picture"
+            android:icon="@drawable/ic_photo_album_black_24dp"
+            android:title="@string/picture"/>
+
+        <item
+            android:id="@+id/nav_weather"
+            android:icon="@drawable/ic_wb_sunny_black_24dp"
+            android:title="@string/weather"/>
+
+    </group>
+
+    <group
+        android:id="@+id/group_settings"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_set"
+            android:icon="@drawable/ic_settings_black_24dp"
+            android:title="@string/settings"/>
+
+        <item
+            android:id="@+id/nav_about"
+            android:icon="@drawable/ic_info_outline_black_24dp"
+            android:title="@string/about"/>
+
+    </group>
+
+</menu>

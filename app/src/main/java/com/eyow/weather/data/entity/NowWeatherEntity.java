@@ -1,9 +1,7 @@
 package com.eyow.weather.data.entity;
 
 /**
- * File: NowWeatherEntity
- * Description:
- * Created by eyow on 2017/4/22.
+ * Created by lsl on 2017/1/23.
  */
 public class NowWeatherEntity {
     /**

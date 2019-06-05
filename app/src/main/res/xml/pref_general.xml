@@ -1,0 +1,29 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <SwitchPreference
+        android:key="example_switch"
+        android:title="@string/pref_title_social_recommendations"
+        android:summary="@string/pref_description_social_recommendations"
+        android:defaultValue="true"/>
+
+    <PreferenceCategory android:title="图片">
+
+        <ListPreference
+            android:key="example_list"
+            android:title="@string/pref_title_picture_layout"
+            android:defaultValue="0"
+            android:entries="@array/pref_example_list_titles"
+            android:entryValues="@array/pref_example_list_values"
+            android:negativeButtonText="@null"
+            android:positiveButtonText="@null"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="通用">
+
+        <Preference
+            android:key="clean_cache"
+            android:title="清除缓存"/>
+
+    </PreferenceCategory>
+</PreferenceScreen>
