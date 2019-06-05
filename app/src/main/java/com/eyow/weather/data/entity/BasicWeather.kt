@@ -1,9 +1,9 @@
-package com.eyow.weather.data.entity;
+package com.eyow.weather.data.entity
 
 /**
  * Created by lsl on 2017/1/22.
  */
-public class BasicWeather {
+class BasicWeather {
 
     /**
      * city : 青岛
@@ -15,21 +15,21 @@ public class BasicWeather {
      * update : {"loc":"2016-08-30 11:52","utc":"2016-08-30 03:52"}
      */
 
-    public String city;
-    public String cnty;
-    public String id;
-    public String lat;
-    public String lon;
-    public String prov;
-    public UpdateEntity update;
+    var city: String? = null
+    var cnty: String? = null
+    var id: String? = null
+    var lat: String? = null
+    var lon: String? = null
+    var prov: String? = null
+    var update: UpdateEntity? = null
 
-    public static class UpdateEntity {
+    class UpdateEntity {
         /**
          * loc : 2016-08-30 11:52
          * utc : 2016-08-30 03:52
          */
 
-        public String loc;
-        public String utc;
+        var loc: String? = null
+        var utc: String? = null
     }
 }

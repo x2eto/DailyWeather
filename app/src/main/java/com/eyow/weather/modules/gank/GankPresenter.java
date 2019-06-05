@@ -51,8 +51,8 @@ public class GankPresenter implements GankContract.Presenter {
 
             @Override
             public void onNext(AndroidData androidData) {
-                if (androidData.results != null) {
-                    mGankView.showGank(androidData.results);
+                if (androidData.getResults() != null) {
+                    mGankView.showGank(androidData.getResults());
                 }
             }
         });

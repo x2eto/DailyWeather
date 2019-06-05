@@ -25,7 +25,7 @@ public class NowWeatherViewModel {
 
 
     public String getCity() {
-        return basic.city;
+        return basic.getCity();
     }
 
 
@@ -35,7 +35,7 @@ public class NowWeatherViewModel {
 
 
     public String getUpdateAt() {
-        return basic.update.loc;
+        return basic.getUpdate().getLoc();
     }
 
 

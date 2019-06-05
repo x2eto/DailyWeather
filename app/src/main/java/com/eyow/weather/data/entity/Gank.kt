@@ -1,11 +1,9 @@
-package com.eyow.weather.data.entity;
-
-import java.util.List;
+package com.eyow.weather.data.entity
 
 /**
  * Created by lsl on 2017/1/3.
  */
-public class Gank {
+class Gank {
     /**
      * _id : 56cc6d23421aa95caa707c52
      * createdAt : 2015-08-07T01:21:06.112Z
@@ -20,20 +18,20 @@ public class Gank {
      * source : chrome
      */
 
-    public String _id;
-    public String createdAt;
-    public String desc;
-    public String publishedAt;
-    public String type;
-    public String url;
-    public boolean used;
-    public String who;
-    public String source;
-    public List<String> images;
+    var _id: String? = null
+    var createdAt: String? = null
+    var desc: String? = null
+    var publishedAt: String? = null
+    var type: String? = null
+    var url: String? = null
+    var used: Boolean = false
+    var who: String? = null
+    var source: String? = null
+    var images: List<String>? = null
 
 
-    public CharSequence publishedTime() {
-        return publishedAt.subSequence(0, 10);
+    fun publishedTime(): CharSequence {
+        return publishedAt!!.subSequence(0, 10)
     }
 
 }

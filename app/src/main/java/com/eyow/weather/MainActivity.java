@@ -31,7 +31,6 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        //DataBindingUtil.setContentView(this,R.layout.activity_main );
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
@@ -71,36 +70,32 @@ public class MainActivity extends BaseActivity {
     }
 
     private void setupDrawerContent(NavigationView navigationView) {
-        navigationView.setNavigationItemSelectedListener(
-                new NavigationView.OnNavigationItemSelectedListener() {
-                    @Override
-                    public boolean onNavigationItemSelected(MenuItem menuItem) {
-                        switch (menuItem.getItemId()) {
-                            case R.id.nav_gank:
-                                // TODO Gank
-                                break;
-                            case R.id.nav_picture:
-                                // TODO 图片
-                                startActivity(new Intent(MainActivity.this, PicturesActivity.class));
-                                break;
-                            case R.id.nav_weather:
-                                // TODO 天气
-                                startActivity(new Intent(MainActivity.this, WeatherActivity.class));
-                                break;
-                            case R.id.nav_set:
-                                startActivity(new Intent(MainActivity.this, SettingsActivity.class));
-                                break;
-                            case R.id.nav_about:
-                                startActivity(new Intent(MainActivity.this, AboutActivity.class));
-                                break;
-                            default:
-                                break;
-                        }
-                        // Close the navigation drawer when an item is selected.
-                        menuItem.setChecked(true);
-                        mDrawerLayout.closeDrawers();
-                        return true;
-                    }
-                });
+        navigationView.setNavigationItemSelectedListener(menuItem -> {
+            switch (menuItem.getItemId()) {
+                case R.id.nav_gank:
+                    // TODO Gank
+                    break;
+                case R.id.nav_picture:
+                    //  图片
+                    startActivity(new Intent(MainActivity.this, PicturesActivity.class));
+                    break;
+                case R.id.nav_weather:
+                    //  天气
+                    startActivity(new Intent(MainActivity.this, WeatherActivity.class));
+                    break;
+                case R.id.nav_set:
+                    startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+                    break;
+                case R.id.nav_about:
+                    startActivity(new Intent(MainActivity.this, AboutActivity.class));
+                    break;
+                default:
+                    break;
+            }
+            // Close the navigation drawer when an item is selected.
+            menuItem.setChecked(true);
+            mDrawerLayout.closeDrawers();
+            return true;
+        });
     }
 }
