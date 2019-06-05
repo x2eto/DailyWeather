@@ -18,8 +18,6 @@ import org.greenrobot.eventbus.Subscribe;
  * Created by adve on 2016/7/4.
  */
 public abstract class BaseActivity extends AppCompatActivity {
-    protected static final int REQUECT_CODE_PERMISSION = 2;
-
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
