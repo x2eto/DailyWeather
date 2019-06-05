@@ -1,10 +1,13 @@
 package com.eyow.weather.data;
 
 import android.support.annotation.NonNull;
+
 import com.eyow.weather.data.entity.HeWeathers;
+
+import io.reactivex.Observable;
 import retrofit2.http.GET;
 import retrofit2.http.Query;
-import rx.Observable;
+
 
 /**
  * File: WeatherApi
@@ -13,6 +16,7 @@ import rx.Observable;
  */
 public interface WeatherApi {
 
-    @GET("/v5/weather") Observable<HeWeathers> getHeWeathers(
+    @GET("/v5/weather")
+    Observable<HeWeathers> getHeWeathers(
             @NonNull @Query("city") String city, @NonNull @Query("key") String key, @Query("lang") String lang);
 }

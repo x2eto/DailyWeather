@@ -7,6 +7,7 @@ import android.support.annotation.RequiresApi;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.TextView;
+
 import com.eyow.weather.R;
 
 public class MainActivity extends BaseActivity {
