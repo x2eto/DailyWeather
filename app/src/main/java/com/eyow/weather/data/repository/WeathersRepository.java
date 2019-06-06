@@ -1,7 +1,6 @@
 package com.eyow.weather.data.repository;
 
 
-import com.eyow.weather.data.Constants;
 import com.eyow.weather.utils.network.HttpClientFactory;
 import com.eyow.weather.data.api.WeatherApi;
 import com.eyow.weather.data.entity.HeWeathers;
@@ -14,6 +13,8 @@ import retrofit2.Retrofit;
 
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
+
+import static com.eyow.weather.data.ConstantsKt.HEWEATHER_URL;
 
 
 /**
@@ -29,7 +30,7 @@ public class WeathersRepository {
 
         weatherService = new Retrofit.Builder()
                 .client(okHttpClient)
-                .baseUrl(Constants.HEWEATHER_URL)
+                .baseUrl(HEWEATHER_URL)
                 .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .build().create(WeatherApi.class);
@@ -40,7 +41,7 @@ public class WeathersRepository {
      * 获取城市天气
      */
     public Observable<HeWeathers> getHeWeather(String city) {
-        return weatherService.getHeWeathers(city, Constants.HEWEATHER_KEY, "zh-cn")
+        return weatherService.getHeWeathers(city, HEWEATHER_URL, "zh-cn")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }

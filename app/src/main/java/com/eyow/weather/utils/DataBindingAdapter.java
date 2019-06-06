@@ -1,7 +1,9 @@
 package com.eyow.weather.utils;
 
 import android.content.Context;
+
 import androidx.databinding.BindingAdapter;
+
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
@@ -10,6 +12,9 @@ import android.widget.ImageView;
 
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.request.RequestOptions;
+import com.eyow.weather.R;
 import com.eyow.weather.data.entity.UnSplash;
 
 
@@ -28,7 +33,13 @@ public class DataBindingAdapter {
     @BindingAdapter({"imageUrl", "error"})
     public static void loadImage(ImageView view, String url, Drawable error) {
         if (!TextUtils.isEmpty(url)) {
-            GlideUtils.displayImage(view.getContext(), url, error, view);
+            Glide.with(view.getContext())
+                    .asBitmap()
+                    .placeholder(R.drawable.ic_img_placeholder)
+                    .load(url)
+                    .error(error)
+                    .fitCenter()
+                    .into(view);
         }
     }
 
@@ -51,11 +62,12 @@ public class DataBindingAdapter {
     @BindingAdapter({"circleUrl", "error"})
     public static void displayCircleImage(ImageView view, String url, Drawable error) {
         if (!TextUtils.isEmpty(url)) {
+            RequestOptions options = RequestOptions.circleCropTransform();
             Glide.with(view.getContext())
                     .load(url)
+                    .placeholder(R.drawable.ic_img_placeholder)
                     .error(error)
-                    .centerCrop()
-                    .transform(new GlideCircleTransform(view.getContext()))
+                    .apply(options)
                     .into(view);
         }
     }

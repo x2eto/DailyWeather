@@ -1,15 +1,19 @@
 package com.eyow.weather.modules.pictures;
 
 import android.content.Intent;
+
 import androidx.databinding.DataBindingUtil;
+
 import android.os.Bundle;
 import android.os.Handler;
+
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.ActivityOptionsCompat;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,10 +29,7 @@ import com.eyow.weather.modules.picturedetail.PictureDetailActivity;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Use the {@link PicturesFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+
 public class PicturesFragment extends BaseFragment implements PicturesContract.View, SwipeRefreshLayout.OnRefreshListener {
     private static final String TAG = "PicturesFragment";
     private PicturesContract.Presenter mPresenter;
@@ -38,14 +39,9 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
     private int mPage = 1;
 
 
-    public PicturesFragment() {
-        // Required empty public constructor
-    }
+    public PicturesFragment() { }
 
 
-    /**
-     * @return A new instance of fragment PicturesFragment.
-     */
     public static PicturesFragment newInstance() {return new PicturesFragment();}
 
 
@@ -63,18 +59,13 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                binding.srlPicture.setRefreshing(true);
-            }
-        }, 358);
+        new Handler().postDelayed(() -> binding.srlPicture.setRefreshing(true), 358);
         mPresenter.loadPictures(mPage);
     }
 
 
     private void setupRecyclerView() {
-        mAdapter = new PicturesAdapter(new ArrayList<UnSplash>(0), mPresenter);
+        mAdapter = new PicturesAdapter(new ArrayList<>(), mPresenter);
         final LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity());
         binding.rvPicture.setLayoutManager(layoutManager);
         binding.rvPicture.setHasFixedSize(true);

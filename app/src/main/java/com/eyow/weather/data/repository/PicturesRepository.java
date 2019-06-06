@@ -1,7 +1,7 @@
 package com.eyow.weather.data.repository;
 
 
-import com.eyow.weather.data.Constants;
+
 import com.eyow.weather.utils.network.HttpClientFactory;
 import com.eyow.weather.data.api.UnsplashApi;
 import com.eyow.weather.data.entity.UnSplash;
@@ -16,7 +16,8 @@ import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-import static com.eyow.weather.data.Constants.UNSPLASH_BASE_URL;
+import static com.eyow.weather.data.ConstantsKt.UNSPLASH_BASE_URL;
+import static com.eyow.weather.data.ConstantsKt.UNSPLASH_CLIENT_ID;
 
 
 /**
@@ -43,7 +44,7 @@ public class PicturesRepository {
      * 获取某张图片
      */
     public Observable<UnSplash> getPicture(String pictureId) {
-        return unsplashService.getPicture(pictureId, Constants.UNSPLASH_CLIENT_ID)
+        return unsplashService.getPicture(pictureId, UNSPLASH_CLIENT_ID)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
@@ -53,7 +54,7 @@ public class PicturesRepository {
      * 图片列表
      */
     public Observable<List<UnSplash>> getPictures(int page) {
-        return unsplashService.getPictures(Constants.UNSPLASH_CLIENT_ID, page)
+        return unsplashService.getPictures(UNSPLASH_CLIENT_ID, page)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }

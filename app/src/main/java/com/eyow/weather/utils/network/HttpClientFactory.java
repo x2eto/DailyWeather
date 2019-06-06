@@ -14,7 +14,7 @@ import okhttp3.logging.HttpLoggingInterceptor;
  */
 
 public class HttpClientFactory {
-    private static final int DEFAULT_TIMEOUT = 30;
+    private static final int DEFAULT_TIMEOUT = 60;
 
     private static SSLSocketFactory sslSocketFactory;
     private static HttpClientFactory mInstance;
