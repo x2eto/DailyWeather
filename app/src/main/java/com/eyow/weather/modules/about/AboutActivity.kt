@@ -18,7 +18,7 @@ class AboutActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val binding = DataBindingUtil.setContentView<ActivityAboutBinding>(this, R.layout.activity_about)
-        bindToolbar(binding.toolbar)
+        bindToolbar(binding.toolbarAbout)
 
         binding.appName.text = appName()
         binding.versionCode.text = appVersion()

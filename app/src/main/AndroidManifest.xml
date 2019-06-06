@@ -17,9 +17,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
-        <activity
-            android:name=".modules.setting.SettingsActivity"
-            android:label="@string/title_activity_set"></activity>
+
         <activity
             android:name=".MainActivity"
             android:label="@string/gank"
@@ -43,6 +41,10 @@
         <activity
             android:name=".modules.picturedetail.PictureDetailActivity"
             android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+            android:name=".modules.setting.SettingsActivity"
+            android:label="@string/title_activity_settings" />
     </application>
 
 </manifest>

@@ -11,7 +11,7 @@ class SettingsActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.settings_activity)
-        bindToolbar(findViewById(R.id.toolbar))
+        bindToolbar(findViewById(R.id.toolbar_setting))
         supportFragmentManager
                 .beginTransaction()
                 .replace(R.id.settings, SettingsFragment())

@@ -1,6 +1,7 @@
 package com.eyow.weather.modules.pictures;
 
 import androidx.databinding.DataBindingUtil;
+
 import android.os.Bundle;
 
 import com.eyow.weather.R;
@@ -20,7 +21,7 @@ public class PicturesActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
 
         ActivityPictureBinding binding = DataBindingUtil.setContentView(this, R.layout.activity_picture);
-        bindToolbar(binding.toolbar);
+        bindToolbar(binding.toolbarPicture);
 
         PicturesFragment fragment = (PicturesFragment) getSupportFragmentManager().findFragmentById(R.id.contentFrame);
         if (fragment == null) {

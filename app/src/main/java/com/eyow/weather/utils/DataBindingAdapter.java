@@ -25,7 +25,7 @@ public class DataBindingAdapter {
      * @param url   网络图片路径
      * @param error 加载错误时显示的图片
      */
-    @BindingAdapter({"bind:imageUrl", "bind:error"})
+    @BindingAdapter({"imageUrl", "error"})
     public static void loadImage(ImageView view, String url, Drawable error) {
         if (!TextUtils.isEmpty(url)) {
             GlideUtils.displayImage(view.getContext(), url, error, view);
@@ -33,7 +33,7 @@ public class DataBindingAdapter {
     }
 
 
-    @BindingAdapter({"bind:unsplash", "bind:error"})
+    @BindingAdapter({"unsplash", "error"})
     public static void unsplashImage(ImageView view, UnSplash unsplash, Drawable error) {
         if (unsplash == null || unsplash.urls == null) {
             return;
@@ -48,7 +48,7 @@ public class DataBindingAdapter {
     }
 
 
-    @BindingAdapter({"bind:circleUrl", "bind:error"})
+    @BindingAdapter({"circleUrl", "error"})
     public static void displayCircleImage(ImageView view, String url, Drawable error) {
         if (!TextUtils.isEmpty(url)) {
             Glide.with(view.getContext())
