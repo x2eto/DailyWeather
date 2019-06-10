@@ -7,92 +7,112 @@
 
         <variable
             name="gank"
-            type="com.eyow.weather.data.entity.Gank"/>
+            type="com.eyow.weather.data.entity.Gank" />
 
         <variable
             name="actionHandler"
-            type="com.eyow.weather.modules.gank.GanksItemActionHandler"/>
+            type="com.eyow.weather.modules.gank.GanksItemActionHandler" />
 
     </data>
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:layout_height="100dp"
         android:clickable="true"
+        android:foreground="?android:attr/selectableItemBackground"
         android:onClick="@{()->actionHandler.gankClicked(gank)}"
-        android:foreground="?android:attr/selectableItemBackground">
+        android:orientation="vertical">
 
-        <ImageView
-            android:id="@+id/thumbnail"
-            android:layout_width="?android:attr/listPreferredItemHeight"
-            android:layout_height="?android:attr/listPreferredItemHeight"
-            android:layout_marginLeft="@dimen/activity_margin"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="5dp"
-            android:layout_centerVertical="true"
-            android:background="@null"
-            app:imageUrl="@{gank.images.get(0)}"
-            app:error="@{@drawable/ic_photo_album_black_24dp}"
-            tools:src="@drawable/ic_photo_album_black_24dp"/>
 
-        <TextView
-            android:id="@+id/desc"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/activity_margin"
-            android:layout_marginRight="@dimen/activity_margin"
-            android:layout_alignParentTop="true"
-            android:layout_toRightOf="@id/thumbnail"
-            android:layout_marginBottom="8dp"
-            android:layout_marginTop="8dp"
-            android:maxLines="2"
-            android:textSize="16sp"
-            android:text="@{gank.desc}"
-            tools:text="描述"/>
+            android:padding="10dp">
 
-        <TextView
-            android:id="@+id/who"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_above="@+id/divider_line"
-            android:layout_toRightOf="@id/thumbnail"
-            android:layout_marginLeft="@dimen/activity_margin"
-            android:text="@{gank.who}"
-            tools:text="发布者"
-            android:textSize="12sp"/>
+            <ImageView
+                android:id="@+id/thumbnail"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@null"
+                app:error="@{@drawable/ic_photo_album_black_24dp}"
+                app:imageUrl="@{gank.images.get(0)}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/ic_img_placeholder" />
 
-        <TextView
-            android:id="@+id/publishedAt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_above="@+id/divider_line"
-            android:layout_toRightOf="@id/who"
-            android:layout_marginLeft="@dimen/activity_margin"
-            android:text="@{gank.publishedTime}"
-            tools:text="发布时间"
-            android:textSize="12sp"/>
+            <TextView
+                android:id="@+id/desc"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:maxLines="2"
+                android:text="@{gank.desc}"
+                android:textColor="#323B43"
+                android:textSize="15sp"
+                android:ellipsize="end"
+                app:layout_constraintLeft_toRightOf="@id/thumbnail"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="描述" />
 
-        <TextView
-            android:id="@+id/category"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_above="@+id/divider_line"
-            android:layout_marginRight="@dimen/activity_margin"
-            android:layout_alignParentRight="true"
-            android:text='@{String.format("#%s",gank.type)}'
-            android:textSize="12sp"
-            tools:text="类别"/>
+            <View
+                android:layout_width="wrap_content"
+                android:layout_height="15dp"
+                app:layout_constraintBottom_toTopOf="@id/who"
+                app:layout_constraintTop_toBottomOf="@id/desc"
+                app:layout_constraintLeft_toRightOf="@id/thumbnail"/>
+
+            <TextView
+                android:id="@+id/who"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="@{gank.who}"
+                android:textColor="#797F85"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toRightOf="@id/thumbnail"
+                tools:text="发布者" />
+
+            <TextView
+                android:id="@+id/publishedAt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="@{gank.publishedTime}"
+                android:textColor="#797F85"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toRightOf="@id/who"
+                tools:text="发布时间" />
+
+            <TextView
+                android:id="@+id/category"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text='@{String.format("#%s",gank.type)}'
+                android:textColor="#797F85"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                tools:text="类别" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <View
             android:id="@+id/divider_line"
             android:layout_width="match_parent"
             android:layout_height="1px"
-            android:layout_below="@id/thumbnail"
-            android:layout_alignParentBottom="true"
-            android:layout_marginTop="8dp"
-            android:background="?android:listDivider"/>
+            android:layout_gravity="bottom"
+            android:background="?android:listDivider" />
 
-    </RelativeLayout>
+    </LinearLayout>
 
 </layout>

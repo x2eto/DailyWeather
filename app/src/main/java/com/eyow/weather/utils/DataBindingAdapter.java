@@ -32,15 +32,12 @@ public class DataBindingAdapter {
      */
     @BindingAdapter({"imageUrl", "error"})
     public static void loadImage(ImageView view, String url, Drawable error) {
-        if (!TextUtils.isEmpty(url)) {
-            Glide.with(view.getContext())
-                    .asBitmap()
-                    .placeholder(R.drawable.ic_img_placeholder)
-                    .load(url)
-                    .error(error)
-                    .fitCenter()
-                    .into(view);
-        }
+        Glide.with(view.getContext())
+                .asBitmap()
+                .placeholder(R.drawable.ic_img_placeholder)
+                .load(url)
+                .fitCenter()
+                .into(view);
     }
 
 
