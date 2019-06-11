@@ -17,11 +17,35 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
 
+    signingConfigs {
+        debug {
+            storeFile file("./doc/daily.jks")
+            storePassword "2019daily"
+            keyAlias "daily"
+            keyPassword "2019daily"
+        }
+        release {
+            storeFile file("./doc/daily.jks")
+            storePassword "2019daily"
+            keyAlias "daily"
+            keyPassword "2019daily"
+        }
+    }
+
     buildTypes {
         release {
+//            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+
+            debuggable false
+            jniDebuggable false
+            renderscriptDebuggable false
+            pseudoLocalesEnabled false
+            zipAlignEnabled false
         }
+
     }
 
     dataBinding {
@@ -70,6 +94,8 @@ dependencies {
     annotationProcessor 'androidx.room:room-compiler:2.1.0-rc01'
     implementation 'androidx.room:room-runtime:2.1.0-rc01'
     implementation 'androidx.room:room-rxjava2:2.1.0-rc01'
+
+    implementation 'com.amap.api:location:4.6.0'
 }
 
 repositories {

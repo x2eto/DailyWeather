@@ -1,7 +1,6 @@
 package com.eyow.weather.data.repository;
 
 
-
 import com.eyow.weather.utils.network.HttpClientFactory;
 import com.eyow.weather.data.api.UnsplashApi;
 import com.eyow.weather.data.entity.UnSplash;
@@ -53,8 +52,8 @@ public class PicturesRepository {
     /**
      * 图片列表
      */
-    public Observable<List<UnSplash>> getPictures(int page) {
-        return unsplashService.getPictures(UNSPLASH_CLIENT_ID, page)
+    public Observable<List<UnSplash>> getPictures(int page, int pageSize) {
+        return unsplashService.getPictures(UNSPLASH_CLIENT_ID, page, pageSize)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }

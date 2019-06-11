@@ -17,7 +17,7 @@ public interface PicturesContract {
     }
 
     interface Presenter extends BasePresenter {
-        void loadPictures(int page);
+        void loadPictures(int page, int per_page);
 
         void openPictureDetails(android.view.View view, UnSplash unsplash);
     }

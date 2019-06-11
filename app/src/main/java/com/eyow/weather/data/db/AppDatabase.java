@@ -84,7 +84,6 @@ public abstract class AppDatabase extends RoomDatabase {
                 sInstance.gankDao().insertAll(ganks);
             });
         });
-
     }
 
 

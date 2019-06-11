@@ -25,7 +25,9 @@ public interface UnsplashApi {
 
     @GET("/photos")
     Observable<List<UnSplash>> getPictures(
-            @NonNull @Query("client_id") String clientId, @Query("page") int page);
+            @NonNull @Query("client_id") String clientId,
+            @Query("page") int page,
+            @Query("per_page") int per_page);
 
     @GET("/photos/{id}")
     Observable<UnSplash> getPicture(

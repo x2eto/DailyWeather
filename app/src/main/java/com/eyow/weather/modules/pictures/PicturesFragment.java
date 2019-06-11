@@ -37,6 +37,8 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
     private PicturesAdapter mAdapter;
     private boolean mIsFirstTimeTouchBottom = true;
     private int mPage = 1;
+    private int prePageSize = 5;
+    private int pageSize = 10;
 
 
     public PicturesFragment() { }
@@ -60,7 +62,7 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         new Handler().postDelayed(() -> binding.srlPicture.setRefreshing(true), 358);
-        mPresenter.loadPictures(mPage);
+        mPresenter.loadPictures(mPage, prePageSize);
     }
 
 
@@ -80,7 +82,7 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
                     if (!mIsFirstTimeTouchBottom) {
                         binding.srlPicture.setRefreshing(true);
                         mPage += 1;
-                        mPresenter.loadPictures(mPage);
+                        mPresenter.loadPictures(mPage, pageSize);
                     } else {
                         mIsFirstTimeTouchBottom = false;
                     }
@@ -122,6 +124,6 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
     @Override
     public void onRefresh() {
         mPage = 1;
-        mPresenter.loadPictures(mPage);
+        mPresenter.loadPictures(mPage, prePageSize);
     }
 }

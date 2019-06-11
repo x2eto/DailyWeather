@@ -28,8 +28,8 @@ public class PicturesPresenter implements PicturesContract.Presenter {
 
 
     @Override
-    public void loadPictures(int page) {
-        repository.getPictures(page).subscribe(new Observer<List<UnSplash>>() {
+    public void loadPictures(int page, int pageSize) {
+        repository.getPictures(page, pageSize).subscribe(new Observer<List<UnSplash>>() {
 
 
             @Override
