@@ -25,7 +25,7 @@ public class NowWeatherViewModel {
 
 
     public String getCity() {
-        return basic.getCity();
+        return basic != null ? basic.getCity() : null;
     }
 
 
@@ -35,7 +35,7 @@ public class NowWeatherViewModel {
 
 
     public String getUpdateAt() {
-        return basic.getUpdate().getLoc();
+        return basic != null ? basic.getUpdate().getLoc() : null;
     }
 
 
@@ -45,7 +45,7 @@ public class NowWeatherViewModel {
 
 
     public String getCondTxt() {
-        return nowWeather.cond.txt;
+        return nowWeather != null ? nowWeather.cond.txt : null;
     }
 
 
@@ -55,7 +55,7 @@ public class NowWeatherViewModel {
 
 
     public String getWindDir() {
-        return nowWeather.wind.dir;
+        return nowWeather != null ? nowWeather.wind.dir : null;
     }
 
 
@@ -65,7 +65,7 @@ public class NowWeatherViewModel {
 
 
     public String getTmp() {
-        return String.format("%s℃",nowWeather.tmp);
+        return String.format("%s℃", nowWeather != null ? nowWeather.tmp : "--");
     }
 
 
@@ -75,7 +75,8 @@ public class NowWeatherViewModel {
 
 
     public String getPm25() {
-        return String.format("PM25:%s", aqiEntity.city.pm25);
+        return String.format("PM25:%s", aqiEntity != null && aqiEntity.city != null
+                ? aqiEntity.city.pm25 : "--");
     }
 
 
@@ -85,7 +86,8 @@ public class NowWeatherViewModel {
 
 
     public String getQlty() {
-        return String.format("空气质量：%s", aqiEntity.city.qlty);
+        return String.format("空气质量：%s", aqiEntity != null && aqiEntity.city != null
+                ? aqiEntity.city.qlty : "--");
     }
 
 

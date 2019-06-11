@@ -41,7 +41,7 @@ public class WeathersRepository {
      * 获取城市天气
      */
     public Observable<HeWeathers> getHeWeather(String city) {
-        return weatherService.getHeWeathers(city, HEWEATHER_URL, "zh-cn")
+        return weatherService.getHeWeathers(city, HEWEATHER_URL)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }

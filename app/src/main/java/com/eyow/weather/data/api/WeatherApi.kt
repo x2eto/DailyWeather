@@ -14,5 +14,5 @@ interface WeatherApi {
 
     @GET("/v5/weather")
     fun getHeWeathers(
-            @Query("city") city: String, @Query("key") key: String, @Query("lang") lang: String): Observable<HeWeathers>
+            @Query("city") city: String, @Query("key") key: String): Observable<HeWeathers>
 }
