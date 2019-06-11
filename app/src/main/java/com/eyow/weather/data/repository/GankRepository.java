@@ -1,17 +1,16 @@
 package com.eyow.weather.data.repository;
 
 
-import com.eyow.weather.utils.network.HttpClientFactory;
 import com.eyow.weather.data.api.GankApi;
 import com.eyow.weather.data.entity.AndroidData;
 import com.eyow.weather.data.entity.GankData;
+import com.eyow.weather.utils.network.HttpClientFactory;
 
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
-
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
@@ -24,7 +23,6 @@ import static com.eyow.weather.data.ConstantsKt.GANK_BASE_URL;
 public class GankRepository {
 
     private GankApi gankService;
-
 
     public GankRepository() {
         OkHttpClient okHttpClient = HttpClientFactory.getInstance().getClient();
@@ -54,4 +52,5 @@ public class GankRepository {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
+
 }

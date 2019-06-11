@@ -1,6 +1,8 @@
 package com.eyow.weather.base
 
 import android.app.Application
+import com.eyow.weather.data.db.AppDatabase
+import com.eyow.weather.utils.AppExecutors
 
 
 /**
@@ -8,7 +10,16 @@ import android.app.Application
  */
 class BaseApp : Application() {
 
+    private var mAppExecutors: AppExecutors? = null
+
     override fun onCreate() {
         super.onCreate()
+
+        mAppExecutors = AppExecutors()
     }
+
+    fun getDatabase(): AppDatabase {
+        return AppDatabase.getInstance(this, mAppExecutors)
+    }
+
 }
