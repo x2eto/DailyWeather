@@ -2,8 +2,8 @@ package com.eyow.weather.data.api
 
 
 import com.eyow.weather.data.GANK_SIZE
-import com.eyow.weather.data.entity.AndroidData
-import com.eyow.weather.data.entity.GankData
+import com.eyow.weather.data.model.AndroidData
+import com.eyow.weather.data.model.GankData
 
 import io.reactivex.Observable
 import retrofit2.http.GET

@@ -17,25 +17,26 @@
 package com.eyow.weather.data.db;
 
 import android.content.Context;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.VisibleForTesting;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.TypeConverters;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import com.eyow.weather.data.db.converter.StringListConverter;
 import com.eyow.weather.data.db.dao.GankDao;
-import com.eyow.weather.data.entity.Gank;
+import com.eyow.weather.data.db.entity.GankEntity;
 import com.eyow.weather.utils.AppExecutors;
 
 import java.util.List;
 
 import io.reactivex.Flowable;
 
-@Database(entities = {Gank.class}, version = 1, exportSchema = false)
+@Database(entities = {GankEntity.class}, version = 1, exportSchema = false)
+@TypeConverters({StringListConverter.class})
 public abstract class AppDatabase extends RoomDatabase {
     private static final String TAG = "AppDatabase";
     private static final String DATABASE_NAME = "basic-daily-db";
@@ -73,12 +74,12 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
 
-    public Flowable<List<Gank>> loadGanks() {
+    public Flowable<List<GankEntity>> loadGanks() {
         return sInstance.gankDao().getAll();
     }
 
 
-    public void insertData(final List<Gank> ganks) {
+    public void insertData(final List<GankEntity> ganks) {
         executor.diskIO().execute(() -> {
             sInstance.runInTransaction(() -> {
                 sInstance.gankDao().insertAll(ganks);

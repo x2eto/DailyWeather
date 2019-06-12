@@ -3,7 +3,7 @@ package com.eyow.weather.data.repository;
 
 import com.eyow.weather.utils.network.HttpClientFactory;
 import com.eyow.weather.data.api.WeatherApi;
-import com.eyow.weather.data.entity.HeWeathers;
+import com.eyow.weather.data.model.HeWeathers;
 
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;

@@ -9,7 +9,7 @@ import android.view.ViewGroup;
 
 import com.eyow.weather.R;
 import com.eyow.weather.BR;
-import com.eyow.weather.data.entity.Gank;
+import com.eyow.weather.data.db.entity.GankEntity;
 
 import java.util.List;
 
@@ -19,11 +19,11 @@ import java.util.List;
  */
 public class GankAdapter extends RecyclerView.Adapter<GankAdapter.ViewHolder> {
 
-    private List<Gank> ganks;
+    private List<GankEntity> ganks;
     private GankContract.Presenter mUserActionsListener;
 
 
-    public GankAdapter(List<Gank> ganks, GankContract.Presenter userActionsListener) {
+    public GankAdapter(List<GankEntity> ganks, GankContract.Presenter userActionsListener) {
         this.ganks = ganks;
         mUserActionsListener = userActionsListener;
     }
@@ -39,7 +39,7 @@ public class GankAdapter extends RecyclerView.Adapter<GankAdapter.ViewHolder> {
 
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
-        final Gank gank = ganks.get(position);
+        final GankEntity gank = ganks.get(position);
         // Create the action handler for the view
         GanksItemActionHandler itemActionHandler = new GanksItemActionHandler(mUserActionsListener);
         holder.getBinding().setVariable(BR.actionHandler, itemActionHandler);
@@ -54,13 +54,13 @@ public class GankAdapter extends RecyclerView.Adapter<GankAdapter.ViewHolder> {
     }
 
 
-    public void setData(List<Gank> ganks) {
+    public void setData(List<GankEntity> ganks) {
         this.ganks = ganks;
         notifyDataSetChanged();
     }
 
 
-    public void addData(List<Gank> data) {
+    public void addData(List<GankEntity> data) {
         ganks.addAll(data);
         notifyDataSetChanged();
     }

@@ -2,8 +2,8 @@ package com.eyow.weather.data.repository;
 
 
 import com.eyow.weather.data.api.GankApi;
-import com.eyow.weather.data.entity.AndroidData;
-import com.eyow.weather.data.entity.GankData;
+import com.eyow.weather.data.model.AndroidData;
+import com.eyow.weather.data.model.GankData;
 import com.eyow.weather.utils.network.HttpClientFactory;
 
 import io.reactivex.Observable;

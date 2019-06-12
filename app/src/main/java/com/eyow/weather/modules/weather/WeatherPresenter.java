@@ -2,8 +2,8 @@ package com.eyow.weather.modules.weather;
 
 
 import com.eyow.weather.data.repository.WeathersRepository;
-import com.eyow.weather.data.entity.HeWeather;
-import com.eyow.weather.data.entity.HeWeathers;
+import com.eyow.weather.data.model.HeWeather;
+import com.eyow.weather.data.model.HeWeathers;
 
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;

@@ -2,8 +2,8 @@ package com.eyow.weather.modules.gank;
 
 
 import com.eyow.weather.data.db.AppDatabase;
-import com.eyow.weather.data.entity.AndroidData;
-import com.eyow.weather.data.entity.Gank;
+import com.eyow.weather.data.model.AndroidData;
+import com.eyow.weather.data.db.entity.GankEntity;
 import com.eyow.weather.data.repository.GankRepository;
 
 import io.reactivex.Observer;
@@ -86,7 +86,7 @@ public class GankPresenter implements GankContract.Presenter {
     }
 
     @Override
-    public void openGankDetails(Gank requestedGank) {
+    public void openGankDetails(GankEntity requestedGank) {
         mGankView.showGankDetailUi(requestedGank);
     }
 }

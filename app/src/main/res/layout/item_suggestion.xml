@@ -6,7 +6,7 @@
 
         <variable
             name="suggestion"
-            type="com.eyow.weather.data.entity.SuggestionEntity"/>
+            type="com.eyow.weather.data.model.SuggestionEntity"/>
 
     </data>
 

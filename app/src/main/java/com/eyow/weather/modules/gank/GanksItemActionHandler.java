@@ -1,7 +1,7 @@
 package com.eyow.weather.modules.gank;
 
 
-import com.eyow.weather.data.entity.Gank;
+import com.eyow.weather.data.db.entity.GankEntity;
 
 /**
  * Created by lsl on 2017/1/11.
@@ -20,7 +20,7 @@ public class GanksItemActionHandler {
     /**
      * Called by the Data Binding library when the row is clicked.
      */
-    public void gankClicked(Gank gank) {
+    public void gankClicked(GankEntity gank) {
         mListener.openGankDetails(gank);
     }
 }

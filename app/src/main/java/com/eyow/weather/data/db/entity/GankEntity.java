@@ -1,4 +1,4 @@
-package com.eyow.weather.data.entity;
+package com.eyow.weather.data.db.entity;
 
 /**
  * @Desc: ${desc}
@@ -8,6 +8,9 @@ package com.eyow.weather.data.entity;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
+import androidx.room.TypeConverters;
+
+import com.eyow.weather.data.db.converter.StringListConverter;
 
 import java.util.List;
 
@@ -15,7 +18,7 @@ import java.util.List;
  * Created by lsl on 2017/1/3.
  */
 @Entity(tableName = "gank")
-public class Gank {
+public class GankEntity {
     /**
      * _id : 56cc6d23421aa95caa707c52
      * createdAt : 2015-08-07T01:21:06.112Z
@@ -41,7 +44,8 @@ public class Gank {
     public boolean used;
     public String who;
     public String source;
-//    public List<String> images;
+    @TypeConverters(StringListConverter.class)
+    public List<String> images;
 
 
     public CharSequence publishedTime() {
@@ -126,5 +130,13 @@ public class Gank {
 
     public void setSource(String source) {
         this.source = source;
+    }
+
+    public List<String> getImages() {
+        return images;
+    }
+
+    public void setImages(List<String> images) {
+        this.images = images;
     }
 }

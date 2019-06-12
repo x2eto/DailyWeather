@@ -3,8 +3,8 @@ package com.eyow.weather.data.api;
 import androidx.annotation.NonNull;
 
 
-import com.eyow.weather.data.entity.RadomPicture;
-import com.eyow.weather.data.entity.UnSplash;
+import com.eyow.weather.data.model.RadomPicture;
+import com.eyow.weather.data.model.UnSplash;
 
 import java.util.List;
 

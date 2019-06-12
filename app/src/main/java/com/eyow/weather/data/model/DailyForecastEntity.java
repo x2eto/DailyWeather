@@ -1,4 +1,4 @@
-package com.eyow.weather.data.entity;
+package com.eyow.weather.data.model;
 
 import com.google.gson.annotations.SerializedName;
 

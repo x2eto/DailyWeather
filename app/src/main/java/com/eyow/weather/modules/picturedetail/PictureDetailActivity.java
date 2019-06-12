@@ -9,7 +9,7 @@ import android.os.Bundle;
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.repository.PicturesRepository;
-import com.eyow.weather.data.entity.UnSplash;
+import com.eyow.weather.data.model.UnSplash;
 import com.eyow.weather.databinding.ActivityPictureDetailBinding;
 
 

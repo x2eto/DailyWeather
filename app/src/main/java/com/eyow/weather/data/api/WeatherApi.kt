@@ -1,6 +1,6 @@
 package com.eyow.weather.data.api
 
-import com.eyow.weather.data.entity.HeWeathers
+import com.eyow.weather.data.model.HeWeathers
 
 import io.reactivex.Observable
 import retrofit2.http.GET

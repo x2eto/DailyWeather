@@ -14,7 +14,7 @@ import android.view.ViewGroup;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseFragment;
-import com.eyow.weather.data.entity.Gank;
+import com.eyow.weather.data.db.entity.GankEntity;
 import com.eyow.weather.databinding.FragmentGankBinding;
 
 import java.util.ArrayList;
@@ -68,7 +68,7 @@ public class GankFragment extends BaseFragment implements GankContract.View, Swi
 
 
     private void setupRecyclerView() {
-        mAdapter = new GankAdapter(new ArrayList<Gank>(0), mPresenter);
+        mAdapter = new GankAdapter(new ArrayList<GankEntity>(0), mPresenter);
         final LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity());
         binding.rvGank.setLayoutManager(layoutManager);
         binding.rvGank.setHasFixedSize(true);
@@ -99,7 +99,7 @@ public class GankFragment extends BaseFragment implements GankContract.View, Swi
 
 
     @Override
-    public void showGank(List<Gank> list) {
+    public void showGank(List<GankEntity> list) {
         if (mIsFirstTimeTouchBottom||isRefresh) {
             mAdapter.setData(list);
         } else {
@@ -113,7 +113,7 @@ public class GankFragment extends BaseFragment implements GankContract.View, Swi
 
 
     @Override
-    public void showGankDetailUi(Gank gank) {
+    public void showGankDetailUi(GankEntity gank) {
         Intent intent = WebActivity.newIntent(getContext(), gank.getUrl(), gank.getDesc());
         startActivity(intent);
     }

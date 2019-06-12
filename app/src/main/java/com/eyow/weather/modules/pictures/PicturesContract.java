@@ -3,7 +3,7 @@ package com.eyow.weather.modules.pictures;
 
 import com.eyow.weather.base.BasePresenter;
 import com.eyow.weather.base.BaseView;
-import com.eyow.weather.data.entity.UnSplash;
+import com.eyow.weather.data.model.UnSplash;
 
 /**
  * Created by slin on 2016/12/24.

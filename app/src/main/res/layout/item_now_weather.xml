@@ -6,7 +6,7 @@
 
         <variable
             name="weather"
-            type="com.eyow.weather.data.entity.NowWeatherViewModel"/>
+            type="com.eyow.weather.data.model.NowWeatherViewModel"/>
 
     </data>
 

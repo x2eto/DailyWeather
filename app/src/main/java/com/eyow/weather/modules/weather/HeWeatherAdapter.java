@@ -11,10 +11,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.eyow.weather.BR;
 import com.eyow.weather.R;
-import com.eyow.weather.data.entity.DailyForecastEntity;
-import com.eyow.weather.data.entity.HeWeather;
-import com.eyow.weather.data.entity.NowWeatherViewModel;
-import com.eyow.weather.data.entity.SuggestionEntity;
+import com.eyow.weather.data.model.DailyForecastEntity;
+import com.eyow.weather.data.model.HeWeather;
+import com.eyow.weather.data.model.NowWeatherViewModel;
+import com.eyow.weather.data.model.SuggestionEntity;
 
 import java.util.ArrayList;
 import java.util.List;

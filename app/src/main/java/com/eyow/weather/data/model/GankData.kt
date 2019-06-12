@@ -1,5 +1,6 @@
-package com.eyow.weather.data.entity
+package com.eyow.weather.data.model
 
+import com.eyow.weather.data.db.entity.GankEntity
 import com.google.gson.annotations.SerializedName
 
 /**
@@ -15,16 +16,16 @@ class GankData : BaseGank() {
     inner class Result {
 
         @SerializedName("Android")
-        var androidList: List<Gank>? = null
+        var androidList: List<GankEntity>? = null
         @SerializedName("iOS")
-        var iOSList: List<Gank>? = null
+        var iOSList: List<GankEntity>? = null
         @SerializedName("拓展资源")
-        var expandList: List<Gank>? = null
+        var expandList: List<GankEntity>? = null
         @SerializedName("休息视频")
-        var videoList: List<Gank>? = null
+        var videoList: List<GankEntity>? = null
         @SerializedName("瞎推荐")
-        var recommendList: List<Gank>? = null
+        var recommendList: List<GankEntity>? = null
         @SerializedName("福利")
-        var meizhiList: List<Gank>? = null
+        var meizhiList: List<GankEntity>? = null
     }
 }

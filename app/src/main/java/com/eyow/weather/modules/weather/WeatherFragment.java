@@ -12,7 +12,7 @@ import android.widget.Toast;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseFragment;
-import com.eyow.weather.data.entity.HeWeather;
+import com.eyow.weather.data.model.HeWeather;
 import com.eyow.weather.databinding.FragmentWeatherBinding;
 
 

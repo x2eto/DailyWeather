@@ -8,8 +8,8 @@ import android.view.ViewGroup;
 
 import com.eyow.weather.BR;
 import com.eyow.weather.R;
-import com.eyow.weather.data.entity.DailyForecastEntity;
-import com.eyow.weather.data.entity.ForecastViewModel;
+import com.eyow.weather.data.model.DailyForecastEntity;
+import com.eyow.weather.data.model.ForecastViewModel;
 
 import java.util.List;
 

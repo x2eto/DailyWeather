@@ -1,4 +1,4 @@
-package com.eyow.weather.data.entity;
+package com.eyow.weather.data.model;
 
 /**
  * Created by lsl on 2017/1/23.

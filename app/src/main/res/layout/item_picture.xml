@@ -6,7 +6,7 @@
 
         <variable
             name="unsplash"
-            type="com.eyow.weather.data.entity.UnSplash"/>
+            type="com.eyow.weather.data.model.UnSplash"/>
 
         <variable
             name="actionsListener"
@@ -21,7 +21,7 @@
         android:scaleType="centerCrop"
         android:clickable="true"
         android:onClick="@{(view)->actionsListener.openPictureDetails(view,unsplash)}"
-        app:imageUrl="@{unsplash.urls.regular}"
+        app:imageUrl="@{unsplash.urls.small}"
         app:error="@{@drawable/ic_photo_album_black_24dp}"/>
 
 </layout>

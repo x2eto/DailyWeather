@@ -2,7 +2,7 @@ package com.eyow.weather.modules.gank;
 
 import com.eyow.weather.base.BasePresenter;
 import com.eyow.weather.base.BaseView;
-import com.eyow.weather.data.entity.Gank;
+import com.eyow.weather.data.db.entity.GankEntity;
 
 import java.util.List;
 
@@ -13,14 +13,14 @@ import java.util.List;
  */
 public class GankContract {
     interface View extends BaseView<Presenter> {
-        void showGank(List<Gank> list);
+        void showGank(List<GankEntity> list);
 
-        void showGankDetailUi(Gank gank);
+        void showGankDetailUi(GankEntity gank);
     }
 
     interface Presenter extends BasePresenter {
         void loadData(int page);
 
-        void openGankDetails(Gank gank);
+        void openGankDetails(GankEntity gank);
     }
 }

@@ -3,7 +3,7 @@ package com.eyow.weather.modules.weather;
 
 import com.eyow.weather.base.BasePresenter;
 import com.eyow.weather.base.BaseView;
-import com.eyow.weather.data.entity.HeWeather;
+import com.eyow.weather.data.model.HeWeather;
 
 /**
  * Created by slin on 2016/7/11.

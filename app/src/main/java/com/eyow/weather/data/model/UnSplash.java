@@ -1,6 +1,8 @@
-package com.eyow.weather.data.entity;
+package com.eyow.weather.data.model;
 
 import android.net.Uri;
+
+import com.google.gson.annotations.SerializedName;
 
 import java.io.Serializable;
 import java.util.List;
@@ -52,19 +54,22 @@ public class UnSplash implements Serializable {
      */
 
     public String id;
-    public String created_at;
+    @SerializedName("created_at")
+    public String createdAt;
     public int width;
     public int height;
     public String color;
     public int downloads;
     public int likes;
-    public boolean liked_by_user;
+    @SerializedName("liked_by_user")
+    public boolean likedByUser;
     public ExifEntity exif;
     public LocationEntity location;
     public UserEntity user;
     public UrlsEntity urls;
-    public LinksEntityX links;
-    public List<?> current_user_collections;
+    public LinksEntity links;
+    @SerializedName("current_user_collections")
+    public List<?> currentUserCollections;
     public List<?> categories;
 
 
@@ -86,8 +91,8 @@ public class UnSplash implements Serializable {
     }
 
 
-    public String getCreated_at() {
-        return created_at.split("T")[0];
+    public String getCreatedAt() {
+        return createdAt.split("T")[0];
     }
 
 
@@ -281,7 +286,7 @@ public class UnSplash implements Serializable {
         public String thumb;
     }
 
-    public static class LinksEntityX implements Serializable {
+    public static class LinksEntity implements Serializable {
         /**
          * self : https://api.unsplash.com/photos/z55CR_d0ayg
          * html : http://unsplash.com/photos/z55CR_d0ayg

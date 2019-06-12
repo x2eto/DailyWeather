@@ -76,7 +76,7 @@ public class MainActivity extends BaseActivity {
         navigationView.setNavigationItemSelectedListener(menuItem -> {
             switch (menuItem.getItemId()) {
                 case R.id.nav_gank:
-                    // TODO Gank
+                    // TODO GankEntity
                     break;
                 case R.id.nav_picture:
                     //  图片

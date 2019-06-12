@@ -2,7 +2,7 @@ package com.eyow.weather.modules.picturedetail;
 
 
 import com.eyow.weather.data.repository.PicturesRepository;
-import com.eyow.weather.data.entity.UnSplash;
+import com.eyow.weather.data.model.UnSplash;
 
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;

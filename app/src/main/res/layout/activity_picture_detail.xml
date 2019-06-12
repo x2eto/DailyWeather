@@ -7,7 +7,7 @@
 
         <variable
             name="unsplash"
-            type="com.eyow.weather.data.entity.UnSplash"/>
+            type="com.eyow.weather.data.model.UnSplash"/>
 
         <variable
             name="actionsListener"
@@ -88,7 +88,7 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="15dp"
                     android:maxLines="1"
-                    android:text="@{unsplash.created_at}"
+                    android:text="@{unsplash.createdAt}"
                     android:textSize="16sp"
                     tools:text="发布时间"/>
 

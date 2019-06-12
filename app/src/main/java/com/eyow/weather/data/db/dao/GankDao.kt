@@ -1,7 +1,7 @@
 package com.eyow.weather.data.db.dao
 
 import androidx.room.*
-import com.eyow.weather.data.entity.Gank
+import com.eyow.weather.data.db.entity.GankEntity
 import io.reactivex.Flowable
 
 
@@ -14,25 +14,25 @@ import io.reactivex.Flowable
 @Dao
 interface GankDao {
     @Insert
-    fun insert(gank: Gank)
+    fun insert(gank: GankEntity)
 
     @Insert
-    fun insertAll(ganks: List<Gank>)
+    fun insertAll(ganks: List<GankEntity>)
 
     @Delete
-    fun delete(gank: Gank)
+    fun delete(gank: GankEntity)
 
     @Delete
-    fun deleteAll(ganks: List<Gank>)
+    fun deleteAll(ganks: List<GankEntity>)
 
     @Update
-    fun update(gank: Gank)
+    fun update(gank: GankEntity)
 
     @Query("SELECT * FROM gank")
-    fun getAll(): Flowable<List<Gank>>
+    fun getAll(): Flowable<List<GankEntity>>
 
     @Query("SELECT * FROM gank WHERE _id  = :_id")
-    fun getByUid(_id: Int): Gank
+    fun getByUid(_id: Int): GankEntity
 
     @Query("SELECT COUNT(*) FROM gank")
     fun count(): Int

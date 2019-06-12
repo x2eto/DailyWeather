@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 
 import com.eyow.weather.R;
 import com.eyow.weather.BR;
-import com.eyow.weather.data.entity.UnSplash;
+import com.eyow.weather.data.model.UnSplash;
 
 import java.util.List;
 

@@ -12,10 +12,9 @@ import android.widget.ImageView;
 
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.RequestOptions;
 import com.eyow.weather.R;
-import com.eyow.weather.data.entity.UnSplash;
+import com.eyow.weather.data.model.UnSplash;
 
 
 /**

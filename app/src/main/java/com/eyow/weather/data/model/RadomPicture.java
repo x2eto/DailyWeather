@@ -1,4 +1,4 @@
-package com.eyow.weather.data.entity;
+package com.eyow.weather.data.model;
 
 import java.util.List;
 
