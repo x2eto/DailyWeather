@@ -10,14 +10,14 @@ import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.base.BaseApp;
-import com.eyow.weather.data.db.AppDatabase;
+import com.eyow.weather.data.local.AppDatabase;
 import com.eyow.weather.data.repository.GankRepository;
-import com.eyow.weather.modules.about.AboutActivity;
-import com.eyow.weather.modules.gank.GankFragment;
-import com.eyow.weather.modules.gank.GankPresenter;
-import com.eyow.weather.modules.pictures.PicturesActivity;
-import com.eyow.weather.modules.setting.SettingsActivity;
-import com.eyow.weather.modules.weather.WeatherActivity;
+import com.eyow.weather.ui.about.AboutActivity;
+import com.eyow.weather.ui.gank.GankFragment;
+import com.eyow.weather.ui.gank.GankPresenter;
+import com.eyow.weather.ui.pictures.PicturesActivity;
+import com.eyow.weather.ui.setting.SettingsActivity;
+import com.eyow.weather.ui.weather.WeatherActivity;
 import com.eyow.weather.utils.ActivityUtils;
 import com.google.android.material.navigation.NavigationView;
 
@@ -57,7 +57,7 @@ public class MainActivity extends BaseActivity {
                     getSupportFragmentManager(), fragment, R.id.contentFrame);
         }
         AppDatabase database = ((BaseApp) this.getApplication()).getDatabase();
-        mGankPresenter = new GankPresenter(new GankRepository(), fragment, database);
+        mGankPresenter = new GankPresenter(new GankRepository(database), fragment);
         fragment.setPresenter(mGankPresenter);
     }
 

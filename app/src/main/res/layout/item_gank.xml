@@ -7,11 +7,11 @@
 
         <variable
             name="gank"
-            type="com.eyow.weather.data.db.entity.GankEntity" />
+            type="com.eyow.weather.data.local.entity.GankEntity" />
 
         <variable
             name="actionHandler"
-            type="com.eyow.weather.modules.gank.GanksItemActionHandler" />
+            type="com.eyow.weather.ui.gank.GanksItemActionHandler" />
 
     </data>
 

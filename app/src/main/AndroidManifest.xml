@@ -30,21 +30,21 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".modules.pictures.PicturesActivity"
+            android:name=".ui.pictures.PicturesActivity"
             android:label="@string/picture" />
         <activity
-            android:name=".modules.weather.WeatherActivity"
+            android:name=".ui.weather.WeatherActivity"
             android:label="@string/weather" />
         <activity
-            android:name=".modules.about.AboutActivity"
+            android:name=".ui.about.AboutActivity"
             android:label="@string/about" />
-        <activity android:name=".modules.gank.WebActivity" />
+        <activity android:name=".ui.gank.WebActivity" />
         <activity
-            android:name=".modules.picturedetail.PictureDetailActivity"
+            android:name=".ui.picturedetail.PictureDetailActivity"
             android:theme="@style/AppTheme.NoActionBar" />
 
         <activity
-            android:name=".modules.setting.SettingsActivity"
+            android:name=".ui.setting.SettingsActivity"
             android:label="@string/title_activity_settings" />
     </application>
 

@@ -6,11 +6,11 @@
 
         <variable
             name="unsplash"
-            type="com.eyow.weather.data.model.UnSplash"/>
+            type="com.eyow.weather.data.remote.model.UnSplash"/>
 
         <variable
             name="actionsListener"
-            type="com.eyow.weather.modules.pictures.PicturesPresenter"/>
+            type="com.eyow.weather.ui.pictures.PicturesPresenter"/>
 
     </data>
 

@@ -14,7 +14,7 @@ import android.widget.ImageView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.eyow.weather.R;
-import com.eyow.weather.data.model.UnSplash;
+import com.eyow.weather.data.remote.model.UnSplash;
 
 
 /**

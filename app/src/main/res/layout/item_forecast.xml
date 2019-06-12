@@ -7,7 +7,7 @@
 
         <variable
             name="forecast"
-            type="com.eyow.weather.data.model.ForecastViewModel"/>
+            type="com.eyow.weather.data.remote.model.ForecastViewModel"/>
 
     </data>
 

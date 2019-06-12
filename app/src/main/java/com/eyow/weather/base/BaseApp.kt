@@ -1,7 +1,7 @@
 package com.eyow.weather.base
 
 import android.app.Application
-import com.eyow.weather.data.db.AppDatabase
+import com.eyow.weather.data.local.AppDatabase
 import com.eyow.weather.utils.AppExecutors
 
 

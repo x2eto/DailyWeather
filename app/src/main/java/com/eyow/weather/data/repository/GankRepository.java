@@ -1,11 +1,20 @@
 package com.eyow.weather.data.repository;
 
 
-import com.eyow.weather.data.api.GankApi;
-import com.eyow.weather.data.model.AndroidData;
-import com.eyow.weather.data.model.GankData;
+import androidx.annotation.NonNull;
+
+import com.eyow.weather.data.NetworkBoundResource;
+import com.eyow.weather.data.Resource;
+import com.eyow.weather.data.local.AppDatabase;
+import com.eyow.weather.data.local.entity.GankEntity;
+import com.eyow.weather.data.remote.api.GankApi;
+import com.eyow.weather.data.remote.model.AndroidData;
+import com.eyow.weather.data.remote.model.GankData;
 import com.eyow.weather.utils.network.HttpClientFactory;
 
+import java.util.List;
+
+import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -23,8 +32,10 @@ import static com.eyow.weather.data.ConstantsKt.GANK_BASE_URL;
 public class GankRepository {
 
     private GankApi gankService;
+    private AppDatabase database;
 
-    public GankRepository() {
+    public GankRepository(AppDatabase db) {
+        database = db;
         OkHttpClient okHttpClient = HttpClientFactory.getInstance().getClient();
         gankService = new Retrofit.Builder()
                 .client(okHttpClient)
@@ -51,6 +62,36 @@ public class GankRepository {
         return gankService.getAndroidData(page)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    public Observable<Resource<List<GankEntity>>> getAndroid(int page) {
+        return new NetworkBoundResource<List<GankEntity>, AndroidData>() {
+
+            @Override
+            protected void saveCallResult(@NonNull AndroidData item) {
+                database.insertData(item.getResults());
+            }
+
+            @Override
+            protected boolean shouldFetch() {
+                return true;
+            }
+
+            @NonNull
+            @Override
+            protected Flowable<List<GankEntity>> loadFromDb() {
+                return database.loadGanks();
+            }
+
+            @NonNull
+            @Override
+            protected Observable<Resource<AndroidData>> createCall() {
+                return gankService.getAndroidData(page)
+                        .flatMap(androidData -> Observable.just(androidData == null
+                                ? Resource.error("", new AndroidData())
+                                : Resource.success(androidData)));
+            }
+        }.getAsObservable();
     }
 
 }

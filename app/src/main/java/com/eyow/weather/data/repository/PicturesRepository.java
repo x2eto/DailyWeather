@@ -2,8 +2,8 @@ package com.eyow.weather.data.repository;
 
 
 import com.eyow.weather.utils.network.HttpClientFactory;
-import com.eyow.weather.data.api.UnsplashApi;
-import com.eyow.weather.data.model.UnSplash;
+import com.eyow.weather.data.remote.api.UnsplashApi;
+import com.eyow.weather.data.remote.model.UnSplash;
 
 import java.util.List;
 
