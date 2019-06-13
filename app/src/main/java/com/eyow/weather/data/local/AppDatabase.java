@@ -38,7 +38,6 @@ import io.reactivex.Flowable;
 @Database(entities = {GankEntity.class}, version = 1, exportSchema = false)
 @TypeConverters({StringListConverter.class})
 public abstract class AppDatabase extends RoomDatabase {
-    private static final String TAG = "AppDatabase";
     private static final String DATABASE_NAME = "basic-daily-db";
 
     private static AppDatabase sInstance;
@@ -86,7 +85,6 @@ public abstract class AppDatabase extends RoomDatabase {
             });
         });
     }
-
 
 
     private static final Migration MIGRATION_1_2 = new Migration(1, 2) {

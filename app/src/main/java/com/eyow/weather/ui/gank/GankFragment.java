@@ -20,10 +20,15 @@ import com.eyow.weather.databinding.FragmentGankBinding;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 
 /**
  * Created by lsl on 2017/1/3.
  */
+
+@Singleton
 public class GankFragment extends BaseFragment implements GankContract.View, SwipeRefreshLayout.OnRefreshListener {
 
     private FragmentGankBinding binding;
@@ -34,6 +39,7 @@ public class GankFragment extends BaseFragment implements GankContract.View, Swi
     private int mPage = 1;
 
 
+    @Inject
     public GankFragment() {
     }
 

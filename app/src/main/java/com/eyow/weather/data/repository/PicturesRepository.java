@@ -7,6 +7,8 @@ import com.eyow.weather.data.remote.model.UnSplash;
 
 import java.util.List;
 
+import javax.inject.Singleton;
+
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -23,6 +25,7 @@ import static com.eyow.weather.ConstantsKt.UNSPLASH_CLIENT_ID;
  * Created by lsl on 2016/11/25.
  */
 
+@Singleton
 public class PicturesRepository {
     private UnsplashApi unsplashService;
 

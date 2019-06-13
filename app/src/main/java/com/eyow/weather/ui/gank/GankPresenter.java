@@ -4,9 +4,13 @@ package com.eyow.weather.ui.gank;
 import com.eyow.weather.data.local.entity.GankEntity;
 import com.eyow.weather.data.repository.GankRepository;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 /**
  * Created by slin on 2016/7/11.
  */
+@Singleton
 public class GankPresenter implements GankContract.Presenter {
     private static final String TAG = "GankPresenter";
 
@@ -14,6 +18,7 @@ public class GankPresenter implements GankContract.Presenter {
     private final GankRepository mRepository;
 
 
+    @Inject
     public GankPresenter(GankRepository repository, GankContract.View gankView) {
         mGankView = gankView;
         this.mRepository = repository;

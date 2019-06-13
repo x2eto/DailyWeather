@@ -14,6 +14,8 @@ import com.eyow.weather.utils.network.HttpClientFactory;
 
 import java.util.List;
 
+import javax.inject.Singleton;
+
 import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -29,6 +31,7 @@ import static com.eyow.weather.ConstantsKt.GANK_BASE_URL;
 /**
  * Created by lsl on 2017/1/3.
  */
+@Singleton
 public class GankRepository {
 
     private GankApi gankService;
@@ -74,7 +77,7 @@ public class GankRepository {
 
             @Override
             protected boolean shouldFetch() {
-                return true;
+                return false;
             }
 
             @NonNull

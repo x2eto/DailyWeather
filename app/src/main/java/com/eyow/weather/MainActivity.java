@@ -39,6 +39,8 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
     DispatchingAndroidInjector<Fragment> dispatchingAndroidInjector;
     @Inject
     AppDatabase database;
+    @Inject
+    GankFragment mFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,11 +66,10 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
         GankFragment fragment = (GankFragment) getSupportFragmentManager().findFragmentById(R.id.contentFrame);
         if (fragment == null) {
             // Create the fragment
-            fragment = GankFragment.newInstance();
-            ActivityUtils.addFragmentToActivity(
-                    getSupportFragmentManager(), fragment, R.id.contentFrame);
+            fragment = mFragment;
+            ActivityUtils.addFragmentToActivity(getSupportFragmentManager(),
+                    fragment, R.id.contentFrame);
         }
-//        AppDatabase database = ((BaseApp) this.getApplication()).getDatabase();
         mGankPresenter = new GankPresenter(new GankRepository(database), fragment);
         fragment.setPresenter(mGankPresenter);
     }

@@ -6,7 +6,6 @@ import com.eyow.weather.BaseApp;
 import com.eyow.weather.di.module.ActivityModule;
 import com.eyow.weather.di.module.ApiModule;
 import com.eyow.weather.di.module.DbModule;
-import com.eyow.weather.di.module.FragmentModule;
 
 import javax.inject.Singleton;
 
@@ -22,8 +21,7 @@ import dagger.android.support.AndroidSupportInjectionModule;
 
 @Singleton
 @Component(modules = {ApiModule.class, DbModule.class,
-        AndroidSupportInjectionModule.class,
-        ActivityModule.class, FragmentModule.class})
+        AndroidSupportInjectionModule.class, ActivityModule.class})
 public interface AppComponent {
     @Component.Builder
     interface Builder {

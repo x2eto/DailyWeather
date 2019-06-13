@@ -2,6 +2,7 @@ package com.eyow.weather.di.module;
 
 import android.app.Application;
 
+import com.eyow.weather.data.remote.api.GankApi;
 import com.eyow.weather.data.remote.api.UnsplashApi;
 import com.eyow.weather.utils.AppExecutors;
 import com.google.gson.Gson;
@@ -25,7 +26,6 @@ import static com.eyow.weather.ConstantsKt.BASE_URL;
 
 @Module
 public class ApiModule {
-
 
     @Provides
     @Singleton
@@ -75,7 +75,14 @@ public class ApiModule {
 
     @Provides
     @Singleton
-    UnsplashApi provideMovieApiService(Retrofit retrofit) {
+    UnsplashApi provideUnsplashApiService(Retrofit retrofit) {
         return retrofit.create(UnsplashApi.class);
     }
+
+    @Provides
+    @Singleton
+    GankApi provideGankApiService(Retrofit retrofit) {
+        return retrofit.create(GankApi.class);
+    }
+
 }
