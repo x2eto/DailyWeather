@@ -33,7 +33,7 @@ public class DataBindingAdapter {
     public static void loadImage(ImageView view, String url, Drawable error) {
         Glide.with(view.getContext())
                 .asBitmap()
-                .placeholder(R.drawable.ic_img_placeholder)
+                .placeholder(R.drawable.img_void)
                 .load(url)
                 .fitCenter()
                 .into(view);
