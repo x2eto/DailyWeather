@@ -9,7 +9,6 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.eyow.weather.base.BaseActivity;
-import com.eyow.weather.base.BaseApp;
 import com.eyow.weather.data.local.AppDatabase;
 import com.eyow.weather.data.repository.GankRepository;
 import com.eyow.weather.ui.about.AboutActivity;

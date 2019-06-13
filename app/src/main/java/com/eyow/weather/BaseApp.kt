@@ -1,4 +1,4 @@
-package com.eyow.weather.base
+package com.eyow.weather
 
 import android.app.Application
 import com.eyow.weather.data.local.AppDatabase
