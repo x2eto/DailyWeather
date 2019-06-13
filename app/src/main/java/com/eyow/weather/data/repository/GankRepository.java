@@ -14,6 +14,7 @@ import com.eyow.weather.utils.network.HttpClientFactory;
 
 import java.util.List;
 
+import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import io.reactivex.Flowable;
@@ -37,6 +38,7 @@ public class GankRepository {
     private GankApi gankService;
     private AppDatabase database;
 
+    @Inject
     public GankRepository(AppDatabase db) {
         database = db;
         OkHttpClient okHttpClient = HttpClientFactory.getInstance().getClient();

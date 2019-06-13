@@ -14,15 +14,13 @@ import javax.inject.Singleton;
 public class GankPresenter implements GankContract.Presenter {
     private static final String TAG = "GankPresenter";
 
-    private final GankContract.View mGankView;
+    private GankContract.View mGankView;
     private final GankRepository mRepository;
 
 
     @Inject
-    public GankPresenter(GankRepository repository, GankContract.View gankView) {
-        mGankView = gankView;
+    public GankPresenter(GankRepository repository) {
         this.mRepository = repository;
-        mGankView.setPresenter(this);
     }
 
 
@@ -44,5 +42,11 @@ public class GankPresenter implements GankContract.Presenter {
     @Override
     public void openGankDetails(GankEntity requestedGank) {
         mGankView.showGankDetailUi(requestedGank);
+    }
+
+    @Override
+    public void takeView(GankContract.View view) {
+        mGankView = view;
+        mGankView.setPresenter(this);
     }
 }

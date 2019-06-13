@@ -22,5 +22,7 @@ public class GankContract {
         void loadData(int page);
 
         void openGankDetails(GankEntity gank);
+
+        void takeView(GankContract.View view);
     }
 }

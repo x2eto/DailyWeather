@@ -11,7 +11,6 @@ import androidx.fragment.app.Fragment;
 
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.local.AppDatabase;
-import com.eyow.weather.data.repository.GankRepository;
 import com.eyow.weather.ui.about.AboutActivity;
 import com.eyow.weather.ui.gank.GankFragment;
 import com.eyow.weather.ui.gank.GankPresenter;
@@ -33,7 +32,6 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
 
     private static final String TAG = "MainActivity";
     private DrawerLayout mDrawerLayout;
-    private GankPresenter mGankPresenter;
 
     @Inject
     DispatchingAndroidInjector<Fragment> dispatchingAndroidInjector;
@@ -41,6 +39,8 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
     AppDatabase database;
     @Inject
     GankFragment mFragment;
+    @Inject
+    GankPresenter mGankPresenter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,7 +70,7 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
             ActivityUtils.addFragmentToActivity(getSupportFragmentManager(),
                     fragment, R.id.contentFrame);
         }
-        mGankPresenter = new GankPresenter(new GankRepository(database), fragment);
+        mGankPresenter.takeView(fragment);
         fragment.setPresenter(mGankPresenter);
     }
 
