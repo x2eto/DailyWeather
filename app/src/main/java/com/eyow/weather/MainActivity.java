@@ -7,6 +7,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
 
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.local.AppDatabase;
@@ -20,17 +21,29 @@ import com.eyow.weather.ui.weather.WeatherActivity;
 import com.eyow.weather.utils.ActivityUtils;
 import com.google.android.material.navigation.NavigationView;
 
+import javax.inject.Inject;
 
-public class MainActivity extends BaseActivity {
+import dagger.android.AndroidInjection;
+import dagger.android.AndroidInjector;
+import dagger.android.DispatchingAndroidInjector;
+import dagger.android.support.HasSupportFragmentInjector;
+
+
+public class MainActivity extends BaseActivity implements HasSupportFragmentInjector {
 
     private static final String TAG = "MainActivity";
     private DrawerLayout mDrawerLayout;
     private GankPresenter mGankPresenter;
 
+    @Inject
+    DispatchingAndroidInjector<Fragment> dispatchingAndroidInjector;
+    @Inject
+    AppDatabase database;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AndroidInjection.inject(this);
         setContentView(R.layout.activity_main);
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -55,7 +68,7 @@ public class MainActivity extends BaseActivity {
             ActivityUtils.addFragmentToActivity(
                     getSupportFragmentManager(), fragment, R.id.contentFrame);
         }
-        AppDatabase database = ((BaseApp) this.getApplication()).getDatabase();
+//        AppDatabase database = ((BaseApp) this.getApplication()).getDatabase();
         mGankPresenter = new GankPresenter(new GankRepository(database), fragment);
         fragment.setPresenter(mGankPresenter);
     }
@@ -99,5 +112,10 @@ public class MainActivity extends BaseActivity {
             mDrawerLayout.closeDrawers();
             return true;
         });
+    }
+
+    @Override
+    public AndroidInjector<Fragment> supportFragmentInjector() {
+        return dispatchingAndroidInjector;
     }
 }

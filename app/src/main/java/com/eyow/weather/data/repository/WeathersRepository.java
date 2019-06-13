@@ -14,7 +14,7 @@ import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-import static com.eyow.weather.data.ConstantsKt.HEWEATHER_URL;
+import static com.eyow.weather.ConstantsKt.HEWEATHER_URL;
 
 
 /**

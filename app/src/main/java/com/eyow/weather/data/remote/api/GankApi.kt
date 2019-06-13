@@ -1,7 +1,7 @@
 package com.eyow.weather.data.remote.api
 
 
-import com.eyow.weather.data.GANK_SIZE
+import com.eyow.weather.GANK_SIZE
 import com.eyow.weather.data.remote.model.AndroidData
 import com.eyow.weather.data.remote.model.GankData
 
