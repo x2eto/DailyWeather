@@ -3,7 +3,6 @@ package com.eyow.weather.ui.setting;
 import android.os.Bundle;
 
 import androidx.appcompat.widget.Toolbar;
-import androidx.preference.PreferenceFragmentCompat;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
@@ -18,7 +17,7 @@ public class SettingsActivity extends BaseActivity {
         bindToolbar(toolbar);
         getSupportFragmentManager()
                 .beginTransaction()
-                .replace(R.id.settings, new SettingsFragment())
+                .replace(R.id.settings, SettingsFragment.newInstance())
                 .commit();
 
     }
@@ -28,11 +27,4 @@ public class SettingsActivity extends BaseActivity {
         return true;
     }
 
-
-    public static class SettingsFragment extends PreferenceFragmentCompat {
-        @Override
-        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-            setPreferencesFromResource(R.xml.root_preferences, rootKey);
-        }
-    }
 }

@@ -1,0 +1,57 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.eyow.weather.ui.setting.SettingsFragment">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcv_settings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/sans"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="sans测试45678"
+            android:textSize="16sp"
+            android:typeface="sans"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:id="@+id/monospace"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="monospace测试45678"
+            android:textSize="16sp"
+            android:typeface="monospace"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:id="@+id/serif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="serif测试45678"
+            android:textSize="16sp"
+            android:typeface="serif"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:id="@+id/textview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="custom测试45678"
+            android:textSize="16sp"
+            android:typeface="normal"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+
+</FrameLayout>
