@@ -15,12 +15,29 @@ import retrofit2.http.Path
  */
 interface GankApi {
 
+    @GET("/xiandu/categories")
+    fun getReadCategories()
+
+    @GET("/xiandu/data/id/{channel}/count/10/page/{page}")
+    fun getReading(@Path("id") id: String, @Path("page") page: Int)
+
+    @GET("/day/history")
+    fun getDay()// 获取有效发布日期
+
+    @GET("/history/content/day")
+    fun getContentByDay() // 具体某天
+
+    @GET("/search/query/listview/category/{category}/count/{count}/page/{page}")
+    fun searchData(@Path("category") category: String, @Path("count") count: Int, @Path("page") page: Int)
+
     @GET("day/{year}/{month}/{day}")
     fun getGankData(
             @Path("year") year: Int,
             @Path("month") month: Int,
             @Path("day") day: Int): Observable<GankData>
 
+    @GET("/today")
+    fun getToday()
 
     @GET("data/Android/" + GANK_SIZE + "/{page}")
     fun getAndroidData(@Path("page") page: Int): Observable<AndroidData>
