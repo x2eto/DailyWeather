@@ -1,13 +1,33 @@
 package com.eyow.weather.ui.reading;
 
 import android.os.Bundle;
+import android.util.Log;
+import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager.widget.ViewPager;
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
+import com.eyow.weather.data.remote.model.Category;
 import com.eyow.weather.data.repository.ReadingRepository;
-import com.eyow.weather.utils.ActivityUtils;
+import com.eyow.weather.ui.reading.ui.main.PlaceholderFragment;
+import com.google.android.material.tabs.TabLayout;
+import io.reactivex.Observer;
+import io.reactivex.disposables.Disposable;
+import java.util.List;
 
 public class ReadingActivity extends BaseActivity {
+    private static final String TAG = "ReadingActivity";
+
+    ViewPager viewPager;
+    TabLayout tabLayout;
+    ReadingPagerAdapter pagerAdapter;
+    List<Category> categories;
+
+    ReadingRepository repository;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -15,20 +35,81 @@ public class ReadingActivity extends BaseActivity {
         setContentView(R.layout.activity_reading);
         Toolbar toolbar = findViewById(R.id.toolbar_reading);
         bindToolbar(toolbar);
-        ReadingFragment fragment = (ReadingFragment) getSupportFragmentManager().findFragmentById(R.id.contentFrame);
-        if (fragment == null) {
-            // Create the fragment
-            fragment = ReadingFragment.newInstance();
-            ActivityUtils.addFragmentToActivity(
-                    getSupportFragmentManager(), fragment, R.id.contentFrame);
-        }
-        ReadingPresenter presenter = new ReadingPresenter(new ReadingRepository(), fragment);
-        fragment.setPresenter(presenter);
+        initData();
+        //ReadingPresenter presenter = new ReadingPresenter(new ReadingRepository(), fragment);
+        //fragment.setPresenter(presenter);
+    }
+
+
+    private void initData() {
+        repository = new ReadingRepository();
+        repository.loadCategory().subscribe(new Observer<List<Category>>() {
+            @Override public void onSubscribe(Disposable d) {
+
+            }
+
+
+            @Override public void onNext(List<Category> categories) {
+                Log.d(TAG, "onNext: ");
+                initViewPager(categories);
+                initTabLayout();
+            }
+
+
+            @Override public void onError(Throwable e) {
+                Log.d(TAG, "onError: ");
+            }
+
+
+            @Override public void onComplete() {
+
+            }
+        });
+    }
+
+
+    private void initViewPager(List<Category> categories) {
+        this.categories = categories;
+        pagerAdapter = new ReadingPagerAdapter(getSupportFragmentManager());
+        viewPager = findViewById(R.id.view_pager);
+        viewPager.setAdapter(pagerAdapter);
+        viewPager.setOffscreenPageLimit(categories.size());
+    }
+
+
+    private void initTabLayout() {
+        tabLayout = findViewById(R.id.tabs);
+        tabLayout.setupWithViewPager(viewPager);
     }
 
 
     @Override
     public boolean canBack() {
         return true;
+    }
+
+
+    private class ReadingPagerAdapter extends FragmentPagerAdapter {
+
+        ReadingPagerAdapter(FragmentManager fm) { super(fm); }
+
+
+        @Override
+        public Fragment getItem(int position) {
+            return PlaceholderFragment.newInstance(categories.get(position).en_name);
+        }
+
+
+        @Nullable
+        @Override
+        public CharSequence getPageTitle(int position) {
+            return categories.get(position).name;
+        }
+
+
+        @Override
+        public int getCount() {
+            return categories.size();
+        }
     }
 }

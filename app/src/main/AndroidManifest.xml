@@ -18,7 +18,9 @@
         android:label="@string/app_name"
         android:networkSecurityConfig="@xml/network_config"
         android:theme="@style/AppTheme">
-        <activity android:name=".ui.reading.ReadingActivity">
+
+        <activity android:name=".ui.reading.ReadingActivity"
+            android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
 
@@ -28,9 +30,7 @@
         <activity
             android:name=".MainActivity"
             android:label="@string/gank"
-            android:theme="@style/AppTheme.NoActionBar">
-
-        </activity>
+            android:theme="@style/AppTheme.NoActionBar"></activity>
         <activity
             android:name=".ui.pictures.PicturesActivity"
             android:label="@string/picture"/>
@@ -46,7 +46,7 @@
             android:theme="@style/AppTheme.NoActionBar"/>
         <activity
             android:name=".ui.setting.SettingsActivity"
-            android:label="@string/title_activity_settings"></activity>
+            android:label="@string/title_activity_settings"/>
     </application>
 
 </manifest>
