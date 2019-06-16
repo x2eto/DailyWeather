@@ -1,6 +1,5 @@
 package com.eyow.weather.data.repository;
 
-
 import com.eyow.weather.utils.network.HttpClientFactory;
 import com.eyow.weather.data.remote.api.UnsplashApi;
 import com.eyow.weather.data.remote.model.UnSplash;
@@ -20,9 +19,10 @@ import retrofit2.converter.gson.GsonConverterFactory;
 import static com.eyow.weather.ConstantsKt.UNSPLASH_BASE_URL;
 import static com.eyow.weather.ConstantsKt.UNSPLASH_CLIENT_ID;
 
-
 /**
- * Created by lsl on 2016/11/25.
+ * File: PicturesRepository
+ * Description:
+ * Created by eyow on 2019/6/16.
  */
 
 @Singleton
@@ -47,8 +47,8 @@ public class PicturesRepository {
      */
     public Observable<UnSplash> getPicture(String pictureId) {
         return unsplashService.getPicture(pictureId, UNSPLASH_CLIENT_ID)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
+                              .subscribeOn(Schedulers.io())
+                              .observeOn(AndroidSchedulers.mainThread());
     }
 
 
@@ -57,7 +57,7 @@ public class PicturesRepository {
      */
     public Observable<List<UnSplash>> getPictures(int page, int pageSize) {
         return unsplashService.getPictures(UNSPLASH_CLIENT_ID, page, pageSize)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
+                              .subscribeOn(Schedulers.io())
+                              .observeOn(AndroidSchedulers.mainThread());
     }
 }

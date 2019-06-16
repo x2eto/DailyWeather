@@ -1,0 +1,23 @@
+package com.eyow.weather.data.remote.api;
+
+import com.eyow.weather.data.remote.model.Category;
+import com.eyow.weather.data.remote.model.Channel;
+import com.eyow.weather.data.remote.model.Feed;
+import io.reactivex.Observable;
+import java.util.List;
+import retrofit2.http.GET;
+import retrofit2.http.Path;
+
+/**
+ * Created by sl on 2019/6/16.
+ */
+public interface ReadingApi {
+    @GET("api/xiandu/categories")
+    Observable<List<Category>> getReadCategories();
+
+    @GET("api/xiandu/category/{category}")
+    Observable<List<Channel>> getSubCategory(@Path("category") String category);
+
+    @GET("api/xiandu/data/id/{channel}/count/10/page/{page}")
+    Observable<List<Feed>> getFeed(@Path("id") String id, @Path("page") int page);
+}

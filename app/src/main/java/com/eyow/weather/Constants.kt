@@ -14,6 +14,8 @@ const val DEFAULT_CITY = "hangzhou"
 
 const val GANK_BASE_URL = "http://gank.io/api/"
 
+const val XIANDU_BASE_URL = "http://gank.io/"
+
 const val HEWEATHER_URL = "https://free-api.heweather.com/"
 const val HEWEATHER_KEY = "3a78973fd51a452ab3b3b6bc39f6d0c3"
 const val BASE_URL = "http://apis.test.com/"

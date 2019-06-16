@@ -15,11 +15,7 @@ import retrofit2.http.Path
  */
 interface GankApi {
 
-    @GET("/xiandu/categories")
-    fun getReadCategories()
 
-    @GET("/xiandu/data/id/{channel}/count/10/page/{page}")
-    fun getReading(@Path("id") id: String, @Path("page") page: Int)
 
     @GET("/day/history")
     fun getDay()// 获取有效发布日期

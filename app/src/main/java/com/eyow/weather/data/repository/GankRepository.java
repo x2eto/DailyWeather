@@ -79,7 +79,7 @@ public class GankRepository {
 
             @Override
             protected boolean shouldFetch() {
-                return false;
+                return true;
             }
 
             @NonNull
