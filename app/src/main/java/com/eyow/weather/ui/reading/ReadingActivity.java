@@ -2,20 +2,25 @@ package com.eyow.weather.ui.reading;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.remote.model.Category;
 import com.eyow.weather.data.repository.ReadingRepository;
 import com.eyow.weather.ui.reading.ui.main.PlaceholderFragment;
 import com.google.android.material.tabs.TabLayout;
+
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
+
 import java.util.List;
 
 public class ReadingActivity extends BaseActivity {
@@ -44,24 +49,28 @@ public class ReadingActivity extends BaseActivity {
     private void initData() {
         repository = new ReadingRepository();
         repository.loadCategory().subscribe(new Observer<List<Category>>() {
-            @Override public void onSubscribe(Disposable d) {
+            @Override
+            public void onSubscribe(Disposable d) {
 
             }
 
 
-            @Override public void onNext(List<Category> categories) {
+            @Override
+            public void onNext(List<Category> categories) {
                 Log.d(TAG, "onNext: ");
                 initViewPager(categories);
                 initTabLayout();
             }
 
 
-            @Override public void onError(Throwable e) {
+            @Override
+            public void onError(Throwable e) {
                 Log.d(TAG, "onError: ");
             }
 
 
-            @Override public void onComplete() {
+            @Override
+            public void onComplete() {
 
             }
         });
@@ -80,12 +89,22 @@ public class ReadingActivity extends BaseActivity {
     private void initTabLayout() {
         tabLayout = findViewById(R.id.tabs);
         tabLayout.setupWithViewPager(viewPager);
-    }
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                viewPager.setCurrentItem(tab.getPosition(), false);
+            }
 
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
 
-    @Override
-    public boolean canBack() {
-        return true;
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+            }
+        });
     }
 
 

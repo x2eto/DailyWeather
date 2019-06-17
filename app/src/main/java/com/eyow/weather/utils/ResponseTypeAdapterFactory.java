@@ -41,7 +41,7 @@ public class ResponseTypeAdapterFactory implements TypeAdapterFactory {
     private static final String TAG = ResponseTypeAdapterFactory.class.getSimpleName();
 
     private static final String ERROR = "error";
-    private static final String DATA = "data";
+    private static final String DATA = "results";
 
 
     @Override
