@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Base application theme. -->
     <style name="AppTheme"
@@ -7,15 +7,27 @@
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorControlNormal">@color/colorControlNormal</item>
 
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item><!-- 使用 API Level 22 編譯的話，要拿掉前綴字android: -->
         <item name="android:windowNoTitle">true</item>
 
         <!--Window color-->
-        <item name="android:windowBackground">@color/white</item>
-        <item name="android:colorBackground">@color/white</item>
-        <!--<item name="android:fontFamily">@font/fzfsgbk</item>-->
+        <item name="android:windowBackground">@color/windowBackground</item>
+       <!-- <item name="android:colorBackground">@color/windowBackground</item>-->
+
+
+        <item name="tabIndicatorColor">@color/tabIndicatorColor</item>
+        <item name="tabBackground">@color/tabBackground</item>
+        <item name="tabTextColor">@color/tabTextColor</item>
+
+        <item name="android:navigationBarColor"
+            tools:targetApi="lollipop">@color/immersive_bars
+        </item>
+        <item name="android:windowLightStatusBar"
+            tools:targetApi="m">true
+        </item>
 
     </style>
 

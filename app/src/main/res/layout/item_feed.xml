@@ -7,22 +7,35 @@
 
         <variable
             name="feed"
-            type="com.eyow.weather.data.remote.model.Feed" />
+            type="com.eyow.weather.data.remote.model.Feed"/>
+
+        <variable
+            name="delegate"
+            type="com.eyow.weather.ui.pictures.RecyclerViewDelegate"/>
     </data>
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:clickable="true">
+        android:background="@color/white"
+        android:clickable="true"
+        android:onClick="@{()-> delegate.onItemClick(feed)}">
 
-        <ImageView
-            android:id="@+id/icon"
+        <LinearLayout
             style="@style/Widget.Rebase.FeedIcon"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            app:circleUrl="@{feed.site.icon}"
-            app:error="@{@drawable/ic_img_placeholder}"
-            tools:src="@android:color/black" />
+            android:id="@+id/icon"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:background="@drawable/shape_round_gray"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="23dp"
+                android:layout_height="23dp"
+                app:circleUrl="@{feed.site.icon}"
+                app:error="@{@drawable/ic_img_placeholder}"
+                tools:src="@android:color/black"/>
+        </LinearLayout>
 
         <TextView
             android:id="@+id/category_name"
@@ -33,7 +46,7 @@
             android:layout_alignBottom="@id/icon"
             android:layout_toEndOf="@+id/icon"
             android:text="@{feed.site.name}"
-            tools:text="利器" />
+            tools:text="利器"/>
 
         <TextView
             android:id="@+id/published_at"
@@ -44,7 +57,7 @@
             android:layout_alignBottom="@id/category_name"
             android:layout_toEndOf="@id/category_name"
             app:prettyTime="@{feed.published_at}"
-            tools:text="1 小时前" />
+            tools:text="1 小时前"/>
 
         <TextView
             android:id="@id/title"
@@ -54,12 +67,11 @@
             android:layout_below="@id/category_name"
             android:layout_alignStart="@id/category_name"
             android:text="@{feed.title}"
-            tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务" />
-
+            tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务"/>
 
         <View
             style="@style/Widget.Rebase.Divider"
-            android:layout_alignParentBottom="true" />
+            android:layout_alignParentBottom="true"/>
 
     </RelativeLayout>
 

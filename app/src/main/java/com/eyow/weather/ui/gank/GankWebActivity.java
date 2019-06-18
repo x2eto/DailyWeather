@@ -37,7 +37,7 @@ import com.eyow.weather.widget.ProgressWebView;
  * @author Drakeet
  * @see <https://github.com/drakeet/Meizhi/blob/master/app/src/main/java/me/drakeet/meizhi/ui/WebActivity.java>
  */
-public class WebActivity extends BaseActivity {
+public class GankWebActivity extends BaseActivity {
     private static final String EXTRA_URL = "extra_gank";
     private static final String EXTRA_TITLE = "extra_title";
 
@@ -48,14 +48,14 @@ public class WebActivity extends BaseActivity {
 
 
     /**
-     * Using newIntent trick, return WebActivity Intent, to avoid `public static`
+     * Using newIntent trick, return FeedWebActivity Intent, to avoid `public static`
      * constant
      * variable everywhere
      *
-     * @return Intent to start WebActivity
+     * @return Intent to start FeedWebActivity
      */
     public static Intent newIntent(Context context, String extraURL, String extraTitle) {
-        Intent intent = new Intent(context, WebActivity.class);
+        Intent intent = new Intent(context, GankWebActivity.class);
         intent.putExtra(EXTRA_URL, extraURL);
         intent.putExtra(EXTRA_TITLE, extraTitle);
         return intent;

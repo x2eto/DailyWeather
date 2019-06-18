@@ -120,7 +120,7 @@ public class GankFragment extends BaseFragment implements GankContract.View, Swi
 
     @Override
     public void showGankDetailUi(GankEntity gank) {
-        Intent intent = WebActivity.newIntent(getContext(), gank.getUrl(), gank.getDesc());
+        Intent intent = GankWebActivity.newIntent(getContext(), gank.getUrl(), gank.getDesc());
         startActivity(intent);
     }
 

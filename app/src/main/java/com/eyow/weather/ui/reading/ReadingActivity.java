@@ -29,7 +29,7 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 
 public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector {
-    private static final String TAG = "ReadingActivity";
+    private static final String TAG = "ReadingActivity   ";
 
     ViewPager viewPager;
     TabLayout tabLayout;
