@@ -9,6 +9,7 @@ import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 
 import com.bumptech.glide.Glide;
@@ -16,11 +17,22 @@ import com.bumptech.glide.request.RequestOptions;
 import com.eyow.weather.R;
 import com.eyow.weather.data.remote.model.UnSplash;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import static com.eyow.weather.utils.TimeUtil.getTimeRange;
+
 
 /**
  * Created by lsl on 2017/1/12.
  */
 public class DataBindingAdapter {
+
+    @BindingAdapter("prettyTime")
+    public static void setDate(TextView view, String time) {
+        view.setText(time != null ? getTimeRange(time) : null);
+    }
 
     /**
      * 根据url load网络图片
@@ -57,15 +69,25 @@ public class DataBindingAdapter {
 
     @BindingAdapter({"circleUrl", "error"})
     public static void displayCircleImage(ImageView view, String url, Drawable error) {
-        if (!TextUtils.isEmpty(url)) {
-            RequestOptions options = RequestOptions.circleCropTransform();
-            Glide.with(view.getContext())
-                    .load(url)
-                    .placeholder(R.drawable.ic_img_placeholder)
-                    .error(error)
-                    .apply(options)
-                    .into(view);
-        }
+        RequestOptions options = RequestOptions.circleCropTransform();
+        Glide.with(view.getContext())
+                .load(url)
+                .placeholder(R.drawable.ic_img_placeholder)
+                .error(error)
+                .apply(options)
+                .into(view);
+    }
+
+
+    @BindingAdapter("circleImage")
+    public static void displayLocalCircleImage(ImageView view, Drawable img) {
+        RequestOptions options = RequestOptions.circleCropTransform();
+        Glide.with(view.getContext())
+                .load(img)
+                .placeholder(R.drawable.ic_img_placeholder)
+                .apply(options)
+                .fitCenter()
+                .into(view);
     }
 
 

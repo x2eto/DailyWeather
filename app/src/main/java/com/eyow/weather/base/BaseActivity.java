@@ -27,6 +27,13 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void setDisplayShowTitleEnabled(boolean enabled) {
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayShowTitleEnabled(false);
+        }
+    }
+
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {

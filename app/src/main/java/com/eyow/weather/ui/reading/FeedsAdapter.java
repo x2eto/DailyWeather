@@ -1,14 +1,15 @@
-package com.eyow.weather.ui.pictures;
+package com.eyow.weather.ui.reading;
+
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
 
 import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
 import androidx.recyclerview.widget.RecyclerView;
-import android.view.LayoutInflater;
-import android.view.ViewGroup;
 
-import com.eyow.weather.R;
 import com.eyow.weather.BR;
-import com.eyow.weather.data.remote.model.UnSplash;
+import com.eyow.weather.R;
+import com.eyow.weather.data.remote.model.Feed;
 
 import java.util.List;
 
@@ -16,50 +17,47 @@ import java.util.List;
 /**
  * Created by lsl on 2016/12/24.
  */
-public class PicturesAdapter extends RecyclerView.Adapter<PicturesAdapter.ViewHolder> {
+public class FeedsAdapter extends RecyclerView.Adapter<FeedsAdapter.ViewHolder> {
 
-    private List<UnSplash> pictures;
-    private PicturesContract.Presenter mUserActionsListener;
+    private List<Feed> feeds;
 
 
-    public PicturesAdapter(List<UnSplash> list, PicturesContract.Presenter userActionsListener) {
-        pictures = list;
-        mUserActionsListener = userActionsListener;
+    public FeedsAdapter(List<Feed> list) {
+        feeds = list;
     }
 
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         ViewDataBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
-                R.layout.item_picture, parent, false);
+                R.layout.item_feed, parent, false);
         return new ViewHolder(binding);
     }
 
 
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
-        final UnSplash unsplash = pictures.get(position);
+        final Feed feed = feeds.get(position);
         ViewDataBinding viewDataBinding = holder.getViewDataBinding();
-        viewDataBinding.setVariable(BR.actionsListener, mUserActionsListener);
-        viewDataBinding.setVariable(BR.unsplash, unsplash);
+        viewDataBinding.setVariable(BR.feed, feed);
         viewDataBinding.executePendingBindings();
     }
 
 
     @Override
     public int getItemCount() {
-        return pictures != null ? pictures.size() : 0;
+        return feeds != null ? feeds.size() : 0;
     }
 
 
-    public void setData(List<UnSplash> pictures) {
-        this.pictures = pictures;
+    public void setData(List<Feed> pictures) {
+        this.feeds = pictures;
         notifyDataSetChanged();
     }
 
 
-    public void addData(List<UnSplash> data) {
-        pictures.addAll(data);
+    public void addData(List<Feed> data) {
+        feeds.addAll(data);
         notifyDataSetChanged();
     }
 

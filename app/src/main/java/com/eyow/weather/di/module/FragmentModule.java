@@ -1,7 +1,7 @@
-package com.an.trailers.di.module;
+package com.eyow.weather.di.module;
 
-import com.an.trailers.ui.main.fragment.MovieListFragment;
-import com.an.trailers.ui.main.fragment.TvListFragment;
+
+import com.eyow.weather.ui.reading.ReadingFragment;
 
 import dagger.Module;
 import dagger.android.ContributesAndroidInjector;
@@ -10,8 +10,6 @@ import dagger.android.ContributesAndroidInjector;
 public abstract class FragmentModule {
 
     @ContributesAndroidInjector
-    abstract MovieListFragment contributeMovieListFragment();
+    abstract ReadingFragment contributeReadingFragment();
 
-    @ContributesAndroidInjector
-    abstract TvListFragment contributeTvListFragment();
 }
