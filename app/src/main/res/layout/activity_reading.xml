@@ -30,6 +30,7 @@
                 app:tabIndicatorColor="@color/primaryText"
                 app:tabIndicatorFullWidth="false"
                 app:tabMode="scrollable"
+                app:tabGravity="fill"
                 app:tabSelectedTextColor="@color/primaryText"
                 app:tabTextColor="@color/secondaryText" />
 

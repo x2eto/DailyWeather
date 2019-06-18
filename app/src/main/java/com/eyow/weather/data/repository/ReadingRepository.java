@@ -1,5 +1,6 @@
 package com.eyow.weather.data.repository;
 
+import com.eyow.weather.data.local.AppDatabase;
 import com.eyow.weather.data.remote.api.ReadingApi;
 import com.eyow.weather.data.remote.model.Category;
 import com.eyow.weather.data.remote.model.Channel;
@@ -13,7 +14,12 @@ import com.google.gson.GsonBuilder;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+
 import java.util.List;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
@@ -24,6 +30,7 @@ import static com.eyow.weather.ConstantsKt.XIANDU_BASE_URL;
 /**
  * Created by sl on 2019/6/16.
  */
+@Singleton
 public class ReadingRepository {
 
     private ReadingApi readingService;
@@ -34,10 +41,8 @@ public class ReadingRepository {
             .registerTypeAdapterFactory(new ResponseTypeAdapterFactory())
             .create();
 
-
-    public ReadingRepository() {
-        OkHttpClient okHttpClient = HttpClientFactory.getInstance().getClient();
-
+    @Inject
+    public ReadingRepository(AppDatabase db, OkHttpClient okHttpClient) {
         readingService = new Retrofit.Builder()
                 .client(okHttpClient)
                 .baseUrl(XIANDU_BASE_URL)
@@ -52,8 +57,8 @@ public class ReadingRepository {
      */
     public Observable<List<Category>> loadCategory() {
         return readingService.getReadCategories()
-                             .subscribeOn(Schedulers.io())
-                             .observeOn(AndroidSchedulers.mainThread());
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
 
@@ -62,8 +67,8 @@ public class ReadingRepository {
      */
     public Observable<List<Channel>> loadChannel(String category) {
         return readingService.getSubCategory(category)
-                             .subscribeOn(Schedulers.io())
-                             .observeOn(AndroidSchedulers.mainThread());
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
 
@@ -72,7 +77,7 @@ public class ReadingRepository {
      */
     public Observable<List<Feed>> loadFeed(String id, int page) {
         return readingService.getFeed(id, page)
-                             .subscribeOn(Schedulers.io())
-                             .observeOn(AndroidSchedulers.mainThread());
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 }

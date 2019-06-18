@@ -2,7 +2,6 @@ package com.eyow.weather.ui.reading;
 
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -14,16 +13,26 @@ import androidx.viewpager.widget.ViewPager;
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.remote.model.Category;
+import com.eyow.weather.data.remote.model.Channel;
+import com.eyow.weather.data.remote.model.Feed;
 import com.eyow.weather.data.repository.ReadingRepository;
-import com.eyow.weather.ui.reading.ui.main.PlaceholderFragment;
 import com.google.android.material.tabs.TabLayout;
-
-import io.reactivex.Observer;
-import io.reactivex.disposables.Disposable;
 
 import java.util.List;
 
-public class ReadingActivity extends BaseActivity {
+import javax.inject.Inject;
+
+import dagger.android.AndroidInjection;
+import dagger.android.AndroidInjector;
+import dagger.android.DispatchingAndroidInjector;
+import dagger.android.support.HasSupportFragmentInjector;
+import io.reactivex.Observable;
+import io.reactivex.ObservableSource;
+import io.reactivex.Observer;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.functions.Function;
+
+public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector {
     private static final String TAG = "ReadingActivity";
 
     ViewPager viewPager;
@@ -31,23 +40,27 @@ public class ReadingActivity extends BaseActivity {
     ReadingPagerAdapter pagerAdapter;
     List<Category> categories;
 
+    @Inject
+    DispatchingAndroidInjector<Fragment> dispatchingAndroidInjector;
+    @Inject
     ReadingRepository repository;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AndroidInjection.inject(this);
         setContentView(R.layout.activity_reading);
         Toolbar toolbar = findViewById(R.id.toolbar_reading);
         bindToolbar(toolbar);
         initData();
-        //ReadingPresenter presenter = new ReadingPresenter(new ReadingRepository(), fragment);
-        //fragment.setPresenter(presenter);
     }
 
 
+
+
     private void initData() {
-        repository = new ReadingRepository();
+
         repository.loadCategory().subscribe(new Observer<List<Category>>() {
             @Override
             public void onSubscribe(Disposable d) {
@@ -57,7 +70,6 @@ public class ReadingActivity extends BaseActivity {
 
             @Override
             public void onNext(List<Category> categories) {
-                Log.d(TAG, "onNext: ");
                 initViewPager(categories);
                 initTabLayout();
             }
@@ -74,6 +86,32 @@ public class ReadingActivity extends BaseActivity {
 
             }
         });
+        repository.loadChannel("wow")
+                .flatMap((Function<List<Channel>, ObservableSource<Channel>>)
+                        channels -> Observable.fromIterable(channels))
+                .flatMap((Function<Channel, ObservableSource<List<Feed>>>)
+                        channel -> repository.loadFeed(channel.id, 1))
+                .subscribe(new Observer<List<Feed>>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+                    }
+
+                    @Override
+                    public void onNext(List<Feed> feeds) {
+                        Log.d(TAG, "onNext: " + feeds.size());
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        Log.d(TAG, "onError: " + e.getMessage());
+                    }
+
+                    @Override
+                    public void onComplete() {
+                        Log.d(TAG, "onComplete: ");
+                    }
+                });
+
     }
 
 
@@ -115,7 +153,7 @@ public class ReadingActivity extends BaseActivity {
 
         @Override
         public Fragment getItem(int position) {
-            return PlaceholderFragment.newInstance(categories.get(position).en_name);
+            return ReadingFragment.newInstance(categories.get(position).enName);
         }
 
 
@@ -130,5 +168,10 @@ public class ReadingActivity extends BaseActivity {
         public int getCount() {
             return categories.size();
         }
+    }
+
+    @Override
+    public AndroidInjector<Fragment> supportFragmentInjector() {
+        return dispatchingAndroidInjector;
     }
 }

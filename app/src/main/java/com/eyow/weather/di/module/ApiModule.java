@@ -3,6 +3,7 @@ package com.eyow.weather.di.module;
 import android.app.Application;
 
 import com.eyow.weather.data.remote.api.GankApi;
+import com.eyow.weather.data.remote.api.ReadingApi;
 import com.eyow.weather.data.remote.api.UnsplashApi;
 import com.eyow.weather.utils.AppExecutors;
 import com.google.gson.Gson;
@@ -57,8 +58,8 @@ public class ApiModule {
         OkHttpClient.Builder httpClient = new OkHttpClient.Builder();
         httpClient.cache(cache);
         httpClient.addInterceptor(logging);
-        httpClient.connectTimeout(30, TimeUnit.SECONDS);
-        httpClient.readTimeout(30, TimeUnit.SECONDS);
+        httpClient.connectTimeout(60, TimeUnit.SECONDS);
+        httpClient.readTimeout(60, TimeUnit.SECONDS);
         return httpClient.build();
     }
 
@@ -83,6 +84,12 @@ public class ApiModule {
     @Singleton
     GankApi provideGankApiService(Retrofit retrofit) {
         return retrofit.create(GankApi.class);
+    }
+
+    @Provides
+    @Singleton
+    ReadingApi provideReadingApiService(Retrofit retrofit) {
+        return retrofit.create(ReadingApi.class);
     }
 
 }

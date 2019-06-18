@@ -3,6 +3,8 @@ package com.eyow.weather.di.module;
 import com.eyow.weather.MainActivity;
 import com.eyow.weather.ui.gank.GankModule;
 import com.eyow.weather.ui.pictures.PicturesActivity;
+import com.eyow.weather.ui.reading.ReadingActivity;
+import com.eyow.weather.ui.reading.ReadingModule;
 
 import dagger.Module;
 import dagger.android.ContributesAndroidInjector;
@@ -14,5 +16,8 @@ public abstract class ActivityModule {
 
     @ContributesAndroidInjector()
     abstract PicturesActivity contributePicturesActivity();
+
+    @ContributesAndroidInjector(modules = ReadingModule.class)
+    abstract ReadingActivity contributeReadingActivity();
 
 }

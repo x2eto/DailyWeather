@@ -3,5 +3,5 @@
     android:id="@+id/tab_item_textview"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:gravity="bottom"
-    android:typeface="sans" />
+    android:gravity="bottom|center_horizontal"
+    android:textColor="@color/primaryText" />

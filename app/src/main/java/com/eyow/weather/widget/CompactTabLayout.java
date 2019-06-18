@@ -182,13 +182,11 @@ public class CompactTabLayout extends TabLayout {
 
 
     private void renderSelectedText(TextView textView) {
-        // textView.setTextSize(14);
         textView.setTypeface(null, Typeface.BOLD);
     }
 
 
     private void renderNormalText(TextView textView) {
-        // textView.setTextSize(14);
         textView.setTypeface(null, Typeface.NORMAL);
     }
 

@@ -19,7 +19,7 @@ public abstract class GankModule {
     @Provides
     @ActivityScoped
     @Nullable
-    static GankRepository provideTaskId(AppDatabase db) {
+    static GankRepository provideGankRepository(AppDatabase db) {
         return new GankRepository(db);
     }
 

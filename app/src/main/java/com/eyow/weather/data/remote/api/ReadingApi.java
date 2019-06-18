@@ -18,6 +18,6 @@ public interface ReadingApi {
     @GET("api/xiandu/category/{category}")
     Observable<List<Channel>> getSubCategory(@Path("category") String category);
 
-    @GET("api/xiandu/data/id/{channel}/count/10/page/{page}")
+    @GET("api/xiandu/data/id/{id}/count/10/page/{page}")
     Observable<List<Feed>> getFeed(@Path("id") String id, @Path("page") int page);
 }
