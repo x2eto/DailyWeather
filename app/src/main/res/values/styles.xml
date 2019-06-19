@@ -35,10 +35,21 @@
         parent="AppTheme"></style>
 
     <style name="AppTheme.AppBarOverlay"
-        parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
+        parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="colorControlNormal">@color/colorControlNormal</item>
+    </style>
 
     <style name="AppTheme.PopupOverlay"
-        parent="ThemeOverlay.AppCompat.Light"/>
+        parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:colorBackground">@android:color/white</item><!--设置背景颜色的-->
+        <item name="android:textColorPrimary">@color/primaryText</item><!--设置文字颜色的-->
+        <item name="android:textSize">16sp</item><!--设置文字大小的-->
+        <item name="actionOverflowMenuStyle">@style/OverflowMenuTheme</item>
+    </style>
+
+    <style name="OverflowMenuTheme" parent="Widget.AppCompat.Light.PopupMenu.Overflow">
+        <item name="overlapAnchor">false</item><!--这个属性设置为false，就能使得popup在Toolbar的下面显示-->
+    </style>
 
     <style name="AppTheme.Fullscreen"
         parent="AppTheme">

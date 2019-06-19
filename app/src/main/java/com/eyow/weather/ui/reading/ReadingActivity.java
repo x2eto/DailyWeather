@@ -2,6 +2,9 @@ package com.eyow.weather.ui.reading;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -15,6 +18,7 @@ import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.remote.model.Category;
 import com.eyow.weather.data.repository.ReadingRepository;
+import com.eyow.weather.ui.about.AboutActivity;
 import com.google.android.material.tabs.TabLayout;
 
 import java.util.List;
@@ -168,5 +172,26 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     @Override
     public AndroidInjector<Fragment> supportFragmentInjector() {
         return dispatchingAndroidInjector;
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater menuInflater = getMenuInflater();
+        menuInflater.inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.app_bar_collection:
+                return true;
+            case R.id.app_bar_about:
+                AboutActivity.start(this);
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+
     }
 }

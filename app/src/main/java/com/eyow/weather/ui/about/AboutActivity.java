@@ -6,6 +6,8 @@ package com.eyow.weather.ui.about;
  * @Date: 2019/6/11 0011 15:08
  */
 
+import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -16,11 +18,17 @@ import androidx.databinding.DataBindingUtil;
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.databinding.ActivityAboutBinding;
+import com.eyow.weather.ui.reading.FeedWebActivity;
 
 /**
  * 关于页面
  */
 public class AboutActivity extends BaseActivity {
+
+    public static void start(Context context) {
+        Intent intent = new Intent(context, FeedWebActivity.class);
+        context.startActivity(intent);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
