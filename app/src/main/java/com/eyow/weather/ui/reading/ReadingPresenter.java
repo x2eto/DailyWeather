@@ -1,7 +1,5 @@
 package com.eyow.weather.ui.reading;
 
-import com.eyow.weather.data.local.entity.CategoryEntity;
-import com.eyow.weather.data.remote.model.Channel;
 import com.eyow.weather.data.remote.model.Feed;
 import com.eyow.weather.data.repository.ReadingRepository;
 import io.reactivex.Observer;
@@ -49,13 +47,13 @@ public class ReadingPresenter implements ReadingContract.Presenter {
 
 
     @Override public void loadChannel(String category) {
-//        repository.loadChannel(category).subscribe(new Observer<List<Channel>>() {
+//        repository.loadChannel(category).subscribe(new Observer<List<ChannelEntity>>() {
 //            @Override public void onSubscribe(Disposable d) {
 //
 //            }
 //
 //
-//            @Override public void onNext(List<Channel> channels) {
+//            @Override public void onNext(List<ChannelEntity> channels) {
 //                mPicturesView.showChannel(channels);
 //            }
 //

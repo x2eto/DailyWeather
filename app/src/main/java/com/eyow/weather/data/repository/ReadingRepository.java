@@ -6,8 +6,8 @@ import com.eyow.weather.data.NetworkBoundResource;
 import com.eyow.weather.data.Resource;
 import com.eyow.weather.data.local.AppDatabase;
 import com.eyow.weather.data.local.entity.CategoryEntity;
+import com.eyow.weather.data.local.entity.ChannelEntity;
 import com.eyow.weather.data.remote.api.ReadingApi;
-import com.eyow.weather.data.remote.model.Channel;
 import com.eyow.weather.data.remote.model.Feed;
 import com.eyow.weather.utils.ResponseTypeAdapterFactory;
 import com.google.gson.FieldNamingPolicy;
@@ -94,10 +94,39 @@ public class ReadingRepository {
     /**
      * 获取子分类
      */
-    public Observable<List<Channel>> loadChannel(String category) {
+    public Observable<List<ChannelEntity>> loadChannel(String category) {
         return readingService.getSubCategory(category)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    public Observable<Resource<List<ChannelEntity>>> fetchChannel(String category) {
+        return new NetworkBoundResource<List<ChannelEntity>, List<ChannelEntity>>() {
+            @Override
+            protected void saveCallResult(@NonNull List<ChannelEntity> item) {
+                db.insertChannels(item);
+            }
+
+            @Override
+            protected boolean shouldFetch() {
+                return true;
+            }
+
+            @NonNull
+            @Override
+            protected Flowable<List<ChannelEntity>> loadFromDb() {
+                return db.loadChannelsById(category);
+            }
+
+            @NonNull
+            @Override
+            protected Observable<Resource<List<ChannelEntity>>> createCall() {
+                return readingService.getSubCategory(category)
+                        .flatMap(channels -> Observable.just(channels == null
+                                ? Resource.error("", new ArrayList())
+                                : Resource.success(channels)));
+            }
+        }.getAsObservable();
     }
 
 

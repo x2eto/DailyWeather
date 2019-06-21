@@ -12,7 +12,8 @@ import androidx.databinding.DataBindingUtil;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseFragment;
-import com.eyow.weather.data.remote.model.Channel;
+import com.eyow.weather.data.Resource;
+import com.eyow.weather.data.local.entity.ChannelEntity;
 import com.eyow.weather.data.remote.model.Feed;
 import com.eyow.weather.data.repository.ReadingRepository;
 import com.eyow.weather.databinding.FragmentReadingBinding;
@@ -62,36 +63,47 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
 
 
     private void initData() {
+        final Observer observerFeed = new Observer<List<Feed>>() {
+            @Override
+            public void onSubscribe(Disposable d) {
+
+            }
+
+
+            @Override
+            public void onNext(List<Feed> feeds) {
+                Log.d(TAG, "onNext: ");
+                adapter.setData(feeds);
+            }
+
+
+            @Override
+            public void onError(Throwable e) {
+                Log.d(TAG, "onError: " + e.getMessage());
+            }
+
+
+            @Override
+            public void onComplete() {
+                if (binding.srlReading.isRefreshing()) {
+                    binding.srlReading.setRefreshing(false);
+                }
+            }
+        };
+//        repository.loadChannel("wow")
+//                .flatMap((Function<Resource<List<ChannelEntity>>, ObservableSource<List<Feed>>>)
+//                        resource -> {
+//                            if (resource.isLoaded()) {
+//                                return repository.loadFeed(resource.data.get(0).id, 1);
+//                            } else {
+//                                return null;
+//                            }
+//                        })
+//                .subscribe(observerFeed);
         repository.loadChannel("wow")
-                .flatMap((Function<List<Channel>, ObservableSource<List<Feed>>>)
+                .flatMap((Function<List<ChannelEntity>, ObservableSource<List<Feed>>>)
                         channels -> repository.loadFeed(channels.get(0).id, 1))
-                .subscribe(new Observer<List<Feed>>() {
-                    @Override
-                    public void onSubscribe(Disposable d) {
-
-                    }
-
-
-                    @Override
-                    public void onNext(List<Feed> feeds) {
-                        Log.d(TAG, "onNext: ");
-                        adapter.setData(feeds);
-                    }
-
-
-                    @Override
-                    public void onError(Throwable e) {
-
-                    }
-
-
-                    @Override
-                    public void onComplete() {
-                        if (binding.srlReading.isRefreshing()) {
-                            binding.srlReading.setRefreshing(false);
-                        }
-                    }
-                });
+                .subscribe(observerFeed);
     }
 
 

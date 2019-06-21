@@ -65,9 +65,9 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
             }
         });
 //        repository.loadChannel("wow")
-//                .flatMap((Function<List<Channel>, ObservableSource<Channel>>)
+//                .flatMap((Function<List<ChannelEntity>, ObservableSource<ChannelEntity>>)
 //                        channels -> Observable.fromIterable(channels))
-//                .flatMap((Function<Channel, ObservableSource<List<Feed>>>)
+//                .flatMap((Function<ChannelEntity, ObservableSource<List<Feed>>>)
 //                        channel -> repository.loadFeed(channel.id, 1))
 //                .subscribe(new Observer<List<Feed>>() {
 //                    @Override
