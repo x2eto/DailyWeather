@@ -16,9 +16,8 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
-import com.eyow.weather.data.remote.model.Category;
+import com.eyow.weather.data.local.entity.CategoryEntity;
 import com.eyow.weather.data.repository.ReadingRepository;
-import com.eyow.weather.ui.about.AboutActivity;
 import com.google.android.material.tabs.TabLayout;
 
 import java.util.List;
@@ -33,12 +32,12 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 
 public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector {
-    private static final String TAG = "ReadingActivity   ";
+    private static final String TAG = "ReadingActivity";
 
     ViewPager viewPager;
     TabLayout tabLayout;
     ReadingPagerAdapter pagerAdapter;
-    List<Category> categories;
+    List<CategoryEntity> categories;
 
     @Inject
     ReadingRepository repository;
@@ -59,29 +58,10 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
 
 
     private void initData() {
-        repository.loadCategory().subscribe(new Observer<List<Category>>() {
-            @Override
-            public void onSubscribe(Disposable d) {
-
-            }
-
-
-            @Override
-            public void onNext(List<Category> categories) {
-                initViewPager(categories);
+        repository.loadCategory().subscribe(resource -> {
+            if (resource.isLoaded()) {
+                initViewPager(resource.data);
                 initTabLayout();
-            }
-
-
-            @Override
-            public void onError(Throwable e) {
-                Log.d(TAG, "onError: ");
-            }
-
-
-            @Override
-            public void onComplete() {
-
             }
         });
 //        repository.loadChannel("wow")
@@ -114,7 +94,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     }
 
 
-    private void initViewPager(List<Category> categories) {
+    private void initViewPager(List<CategoryEntity> categories) {
         this.categories = categories;
         pagerAdapter = new ReadingPagerAdapter(getSupportFragmentManager());
         viewPager = findViewById(R.id.view_pager);
@@ -187,11 +167,9 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
             case R.id.app_bar_collection:
                 return true;
             case R.id.app_bar_about:
-                AboutActivity.start(this);
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
         }
-
     }
 }

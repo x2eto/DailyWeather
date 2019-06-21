@@ -1,14 +1,16 @@
-package com.eyow.weather.data.remote.model;
+package com.eyow.weather.data.local.entity;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 
 import com.google.gson.annotations.SerializedName;
+
 
 /**
  * Created by sl on 2019/6/16.
  */
 @Entity(primaryKeys = "id")
-public class Category {
+public class CategoryEntity {
 
     /**
      * _id : 57c83777421aa97cbd81c74d
@@ -17,6 +19,7 @@ public class Category {
      * rank : 1
      */
     @SerializedName("_id")
+    @NonNull
     public String id;
     @SerializedName("en_name")
     public String enName;

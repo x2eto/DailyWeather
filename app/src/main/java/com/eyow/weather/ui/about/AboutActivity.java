@@ -18,7 +18,6 @@ import androidx.databinding.DataBindingUtil;
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.databinding.ActivityAboutBinding;
-import com.eyow.weather.ui.reading.FeedWebActivity;
 
 /**
  * 关于页面
@@ -26,7 +25,7 @@ import com.eyow.weather.ui.reading.FeedWebActivity;
 public class AboutActivity extends BaseActivity {
 
     public static void start(Context context) {
-        Intent intent = new Intent(context, FeedWebActivity.class);
+        Intent intent = new Intent(context, AboutActivity.class);
         context.startActivity(intent);
     }
 

@@ -27,7 +27,9 @@ import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.eyow.weather.data.local.converter.StringListConverter;
+import com.eyow.weather.data.local.dao.CategoryDao;
 import com.eyow.weather.data.local.dao.GankDao;
+import com.eyow.weather.data.local.entity.CategoryEntity;
 import com.eyow.weather.data.local.entity.GankEntity;
 import com.eyow.weather.utils.AppExecutors;
 
@@ -35,7 +37,7 @@ import java.util.List;
 
 import io.reactivex.Flowable;
 
-@Database(entities = {GankEntity.class}, version = 1, exportSchema = false)
+@Database(entities = {GankEntity.class, CategoryEntity.class}, version = 1, exportSchema = false)
 @TypeConverters({StringListConverter.class})
 public abstract class AppDatabase extends RoomDatabase {
     private static final String DATABASE_NAME = "basic-daily-db";
@@ -44,6 +46,8 @@ public abstract class AppDatabase extends RoomDatabase {
     private static AppExecutors executor;
 
     public abstract GankDao gankDao();
+
+    public abstract CategoryDao categoryDao();
 
 
     public static AppDatabase getInstance(final Context context, final AppExecutors executors) {
@@ -78,7 +82,7 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
 
-    public void insertData(final List<GankEntity> ganks) {
+    public void insertGanks(final List<GankEntity> ganks) {
         executor.diskIO().execute(() -> {
             sInstance.runInTransaction(() -> {
                 sInstance.gankDao().insertAll(ganks);
@@ -86,6 +90,17 @@ public abstract class AppDatabase extends RoomDatabase {
         });
     }
 
+    public void insertCategories(final List<CategoryEntity> categories) {
+        executor.diskIO().execute(() -> {
+            sInstance.runInTransaction(() -> {
+                sInstance.categoryDao().insertAll(categories);
+            });
+        });
+    }
+
+    public Flowable<List<CategoryEntity>> loadCategories() {
+        return sInstance.categoryDao().getAll();
+    }
 
     private static final Migration MIGRATION_1_2 = new Migration(1, 2) {
 

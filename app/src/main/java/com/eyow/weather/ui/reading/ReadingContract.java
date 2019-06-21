@@ -2,7 +2,7 @@ package com.eyow.weather.ui.reading;
 
 import com.eyow.weather.base.BasePresenter;
 import com.eyow.weather.base.BaseView;
-import com.eyow.weather.data.remote.model.Category;
+import com.eyow.weather.data.local.entity.CategoryEntity;
 import com.eyow.weather.data.remote.model.Channel;
 import com.eyow.weather.data.remote.model.Feed;
 import java.util.List;
@@ -13,7 +13,7 @@ import java.util.List;
 public interface ReadingContract {
     interface View extends BaseView<ReadingContract.Presenter> {
 
-        void showCategory(List<Category> categories);
+        void showCategory(List<CategoryEntity> categories);
 
         void showChannel(List<Channel> channel);
 

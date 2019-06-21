@@ -74,7 +74,7 @@ public class GankRepository {
 
             @Override
             protected void saveCallResult(@NonNull AndroidData item) {
-                database.insertData(item.getResults());
+                database.insertGanks(item.getResults());
             }
 
             @Override

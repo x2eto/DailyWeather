@@ -1,25 +1,29 @@
 package com.eyow.weather.data.repository;
 
+import androidx.annotation.NonNull;
+
+import com.eyow.weather.data.NetworkBoundResource;
+import com.eyow.weather.data.Resource;
 import com.eyow.weather.data.local.AppDatabase;
+import com.eyow.weather.data.local.entity.CategoryEntity;
 import com.eyow.weather.data.remote.api.ReadingApi;
-import com.eyow.weather.data.remote.model.Category;
 import com.eyow.weather.data.remote.model.Channel;
 import com.eyow.weather.data.remote.model.Feed;
 import com.eyow.weather.utils.ResponseTypeAdapterFactory;
-import com.eyow.weather.utils.network.HttpClientFactory;
 import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import io.reactivex.Observable;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import io.reactivex.Flowable;
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.schedulers.Schedulers;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
@@ -34,6 +38,7 @@ import static com.eyow.weather.ConstantsKt.XIANDU_BASE_URL;
 public class ReadingRepository {
 
     private ReadingApi readingService;
+    private AppDatabase db;
 
     public static final Gson GSON = new GsonBuilder()
             .setDateFormat("yyyy-MM-dd'T'HH:mm:ssZ")
@@ -43,6 +48,7 @@ public class ReadingRepository {
 
     @Inject
     public ReadingRepository(AppDatabase db, OkHttpClient okHttpClient) {
+        this.db = db;
         readingService = new Retrofit.Builder()
                 .client(okHttpClient)
                 .baseUrl(XIANDU_BASE_URL)
@@ -55,10 +61,33 @@ public class ReadingRepository {
     /**
      * 获取主分类
      */
-    public Observable<List<Category>> loadCategory() {
-        return readingService.getReadCategories()
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
+    public Observable<Resource<List<CategoryEntity>>> loadCategory() {
+        return new NetworkBoundResource<List<CategoryEntity>, List<CategoryEntity>>() {
+            @Override
+            protected void saveCallResult(@NonNull List<CategoryEntity> item) {
+                db.insertCategories(item);
+            }
+
+            @Override
+            protected boolean shouldFetch() {
+                return true;
+            }
+
+            @NonNull
+            @Override
+            protected Flowable<List<CategoryEntity>> loadFromDb() {
+                return db.loadCategories();
+            }
+
+            @NonNull
+            @Override
+            protected Observable<Resource<List<CategoryEntity>>> createCall() {
+                return readingService.getReadCategories()
+                        .flatMap(categories -> Observable.just(categories == null
+                                ? Resource.error("", new ArrayList())
+                                : Resource.success(categories)));
+            }
+        }.getAsObservable();
     }
 
 

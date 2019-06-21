@@ -6,8 +6,10 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
+
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseFragment;
 import com.eyow.weather.data.remote.model.Channel;
@@ -15,13 +17,16 @@ import com.eyow.weather.data.remote.model.Feed;
 import com.eyow.weather.data.repository.ReadingRepository;
 import com.eyow.weather.databinding.FragmentReadingBinding;
 import com.eyow.weather.ui.pictures.RecyclerViewDelegate;
+
 import dagger.android.support.AndroidSupportInjection;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
+
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
@@ -57,37 +62,36 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
 
 
     private void initData() {
-
         repository.loadChannel("wow")
-                  .flatMap((Function<List<Channel>, ObservableSource<List<Feed>>>)
-                          channels -> repository.loadFeed(channels.get(0).id, 1))
-                  .subscribe(new Observer<List<Feed>>() {
-                      @Override
-                      public void onSubscribe(Disposable d) {
+                .flatMap((Function<List<Channel>, ObservableSource<List<Feed>>>)
+                        channels -> repository.loadFeed(channels.get(0).id, 1))
+                .subscribe(new Observer<List<Feed>>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
 
-                      }
-
-
-                      @Override
-                      public void onNext(List<Feed> feeds) {
-                          Log.d(TAG, "onNext: ");
-                          adapter.setData(feeds);
-                      }
+                    }
 
 
-                      @Override
-                      public void onError(Throwable e) {
+                    @Override
+                    public void onNext(List<Feed> feeds) {
+                        Log.d(TAG, "onNext: ");
+                        adapter.setData(feeds);
+                    }
 
-                      }
+
+                    @Override
+                    public void onError(Throwable e) {
+
+                    }
 
 
-                      @Override
-                      public void onComplete() {
-                          if (binding.srlReading.isRefreshing()) {
-                              binding.srlReading.setRefreshing(false);
-                          }
-                      }
-                  });
+                    @Override
+                    public void onComplete() {
+                        if (binding.srlReading.isRefreshing()) {
+                            binding.srlReading.setRefreshing(false);
+                        }
+                    }
+                });
     }
 
 
@@ -109,13 +113,15 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
     }
 
 
-    @Override public void onItemClick(Feed feed) {
+    @Override
+    public void onItemClick(Feed feed) {
         Intent intent = FeedWebActivity.newIntent(this.getActivity(), feed.url, feed.title);
         startActivity(intent);
     }
 
 
-    @Override public void onLoadMore() {
+    @Override
+    public void onLoadMore() {
 
     }
 }

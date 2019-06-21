@@ -1,6 +1,6 @@
 package com.eyow.weather.data.remote.api;
 
-import com.eyow.weather.data.remote.model.Category;
+import com.eyow.weather.data.local.entity.CategoryEntity;
 import com.eyow.weather.data.remote.model.Channel;
 import com.eyow.weather.data.remote.model.Feed;
 import io.reactivex.Observable;
@@ -13,7 +13,7 @@ import retrofit2.http.Path;
  */
 public interface ReadingApi {
     @GET("api/xiandu/categories")
-    Observable<List<Category>> getReadCategories();
+    Observable<List<CategoryEntity>> getReadCategories();
 
     @GET("api/xiandu/category/{category}")
     Observable<List<Channel>> getSubCategory(@Path("category") String category);
