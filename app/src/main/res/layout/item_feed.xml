@@ -11,7 +11,7 @@
 
         <variable
             name="delegate"
-            type="com.eyow.weather.ui.pictures.RecyclerViewDelegate"/>
+            type="com.eyow.weather.ui.reading.ActionEvent"/>
     </data>
 
     <RelativeLayout

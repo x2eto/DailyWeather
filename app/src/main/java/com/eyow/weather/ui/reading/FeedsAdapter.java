@@ -8,39 +8,64 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.eyow.weather.BR;
 import com.eyow.weather.R;
 import com.eyow.weather.data.remote.model.Feed;
-import com.eyow.weather.ui.pictures.RecyclerViewDelegate;
+import com.eyow.weather.databinding.FeedListFooterBinding;
 import java.util.List;
 
 /**
  * Created by lsl on 2016/12/24.
  */
-public class FeedsAdapter extends RecyclerView.Adapter<FeedsAdapter.ViewHolder> {
+public class FeedsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
+    private static final int TYPE_FOOTER = 30001;
+    private static final int TYPE_ITEM = 30002;
     private List<Feed> feeds;
-    private RecyclerViewDelegate mDelegate;
+    private ActionEvent mDelegate;
+    private String footerTxt="正在加载中";
 
 
-    public FeedsAdapter(List<Feed> list, RecyclerViewDelegate delegate) {
+    public FeedsAdapter(List<Feed> list, ActionEvent delegate) {
         feeds = list;
         mDelegate = delegate;
     }
 
 
     @Override
-    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        ViewDataBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
-                R.layout.item_feed, parent, false);
-        return new ViewHolder(binding);
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        if (viewType == TYPE_ITEM) {
+            ViewDataBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
+                    R.layout.item_feed, parent, false);
+            return new RecyclerViewHolder(binding);
+        } else if (viewType == TYPE_FOOTER) {
+            FeedListFooterBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
+                    R.layout.feed_list_footer, parent, false);
+            return new FooterViewHolder(binding);
+        }
+        return null;
     }
 
 
     @Override
-    public void onBindViewHolder(ViewHolder holder, int position) {
-        final Feed feed = feeds.get(position);
-        ViewDataBinding binding = holder.getViewDataBinding();
-        binding.setVariable(BR.feed, feed);
-        binding.setVariable(BR.delegate, mDelegate);
-        binding.executePendingBindings();
+    public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
+        if (getItemViewType(position) == TYPE_ITEM) {
+            final Feed feed = feeds.get(position);
+            ViewDataBinding binding = ((RecyclerViewHolder) holder).getViewDataBinding();
+            binding.setVariable(BR.feed, feed);
+            binding.setVariable(BR.delegate, mDelegate);
+            binding.executePendingBindings();
+        } else if (getItemViewType(position) == TYPE_FOOTER) {
+            FeedListFooterBinding binding = ((FooterViewHolder) holder).getViewDataBinding();
+            binding.setVariable(BR.footText, footerTxt);
+            binding.executePendingBindings();
+        }
+    }
+
+
+    @Override public int getItemViewType(int position) {
+        if (position + 1 == getItemCount()) {
+            return TYPE_FOOTER;
+        } else {
+            return TYPE_ITEM;
+        }
     }
 
 
@@ -62,21 +87,42 @@ public class FeedsAdapter extends RecyclerView.Adapter<FeedsAdapter.ViewHolder> 
     }
 
 
+    public void setFooterTxt(String footer) {
+        this.footerTxt = footer;
+    }
+
+
     /**
      * 自定义ViewHolder
      */
-    static class ViewHolder extends RecyclerView.ViewHolder {
+    static class RecyclerViewHolder extends RecyclerView.ViewHolder {
 
         private final ViewDataBinding binding;
 
 
-        public ViewHolder(ViewDataBinding binding) {
+        public RecyclerViewHolder(ViewDataBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
 
 
         public ViewDataBinding getViewDataBinding() {
+            return binding;
+        }
+    }
+
+    static class FooterViewHolder extends RecyclerView.ViewHolder {
+
+        private final FeedListFooterBinding binding;
+
+
+        public FooterViewHolder(FeedListFooterBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
+
+
+        public FeedListFooterBinding getViewDataBinding() {
             return binding;
         }
     }

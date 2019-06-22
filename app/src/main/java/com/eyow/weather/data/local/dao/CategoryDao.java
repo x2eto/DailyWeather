@@ -3,14 +3,12 @@ package com.eyow.weather.data.local.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
-
 import com.eyow.weather.data.local.entity.CategoryEntity;
-
-import java.util.List;
-
 import io.reactivex.Flowable;
+import java.util.List;
 
 /**
  * @Desc: ${desc}
@@ -19,10 +17,10 @@ import io.reactivex.Flowable;
  */
 @Dao
 public interface CategoryDao {
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(CategoryEntity category);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(List<CategoryEntity> categories);
 
     @Delete

@@ -1,8 +1,8 @@
 package com.eyow.weather.data.local.entity;
 
 import androidx.annotation.NonNull;
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
-
 import com.google.gson.annotations.SerializedName;
 
 
@@ -22,6 +22,7 @@ public class CategoryEntity {
     @NonNull
     public String id;
     @SerializedName("en_name")
+    @ColumnInfo(name = "enName")
     public String enName;
     public String name;
     public int rank;

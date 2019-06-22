@@ -6,33 +6,26 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
-
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseFragment;
-import com.eyow.weather.data.Resource;
 import com.eyow.weather.data.local.entity.ChannelEntity;
 import com.eyow.weather.data.remote.model.Feed;
 import com.eyow.weather.data.repository.ReadingRepository;
 import com.eyow.weather.databinding.FragmentReadingBinding;
-import com.eyow.weather.ui.pictures.RecyclerViewDelegate;
-
 import dagger.android.support.AndroidSupportInjection;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 @Singleton
-public class ReadingFragment extends BaseFragment implements RecyclerViewDelegate {
+public class ReadingFragment extends BaseFragment implements ActionEvent {
     private static final String TAG = "ReadingFragment";
 
     private static final String ARG_CATEGORY = "arg_category";
@@ -40,8 +33,10 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
     @Inject
     ReadingRepository repository;
 
+    private int currentPage = 1;
     private String category;
     private FeedsAdapter adapter;
+    private List<ChannelEntity> channelList;
     private FragmentReadingBinding binding;
 
 
@@ -62,7 +57,7 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
     }
 
 
-    private void initData() {
+    private void fetchData() {
         final Observer observerFeed = new Observer<List<Feed>>() {
             @Override
             public void onSubscribe(Disposable d) {
@@ -90,20 +85,12 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
                 }
             }
         };
-//        repository.loadChannel("wow")
-//                .flatMap((Function<Resource<List<ChannelEntity>>, ObservableSource<List<Feed>>>)
-//                        resource -> {
-//                            if (resource.isLoaded()) {
-//                                return repository.loadFeed(resource.data.get(0).id, 1);
-//                            } else {
-//                                return null;
-//                            }
-//                        })
-//                .subscribe(observerFeed);
-        repository.loadChannel("wow")
-                .flatMap((Function<List<ChannelEntity>, ObservableSource<List<Feed>>>)
-                        channels -> repository.loadFeed(channels.get(0).id, 1))
-                .subscribe(observerFeed);
+        repository.loadChannel(category)
+                  .flatMap((Function<List<ChannelEntity>, ObservableSource<List<Feed>>>) channels -> {
+                      channelList = channels;
+                      return repository.loadFeed(channels.get(1).id, currentPage);
+                  })
+                  .subscribe(observerFeed);
     }
 
 
@@ -111,9 +98,14 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_reading, container, false);
         adapter = new FeedsAdapter(new ArrayList<>(), this);
+        EndlessOnScrollListener listener = new EndlessOnScrollListener(this);
         binding.rvReading.setAdapter(adapter);
         binding.rvReading.setHasFixedSize(true);
-        binding.srlReading.setOnRefreshListener(() -> initData());
+        binding.rvReading.addOnScrollListener(listener);
+        binding.srlReading.setOnRefreshListener(() -> {
+            currentPage = 1;
+            fetchData();
+        });
         return binding.getRoot();
     }
 
@@ -121,7 +113,7 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
-        initData();
+        fetchData();
     }
 
 
@@ -134,6 +126,33 @@ public class ReadingFragment extends BaseFragment implements RecyclerViewDelegat
 
     @Override
     public void onLoadMore() {
+        currentPage = currentPage + 1;
+        repository.loadFeed(channelList.get(1).id, currentPage).subscribe(new Observer<List<Feed>>() {
+            @Override
+            public void onSubscribe(Disposable d) {
 
+            }
+
+
+            @Override
+            public void onNext(List<Feed> feeds) {
+                Log.d(TAG, "onNext: ");
+                adapter.addData(feeds);
+            }
+
+
+            @Override
+            public void onError(Throwable e) {
+                Log.d(TAG, "onError: " + e.getMessage());
+            }
+
+
+            @Override
+            public void onComplete() {
+                if (binding.srlReading.isRefreshing()) {
+                    binding.srlReading.setRefreshing(false);
+                }
+            }
+        });
     }
 }

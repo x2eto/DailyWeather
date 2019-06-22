@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2015 Drakeet <drakeet.me@gmail.com>
- *
- * This file is part of Meizhi
- *
- * Meizhi is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Meizhi is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Meizhi.  If not, see <http://www.gnu.org/licenses/>.
- */
 package com.eyow.weather.ui.reading;
 
 import android.content.Context;
@@ -31,10 +13,6 @@ import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.databinding.ActivityFeedWebBinding;
 import com.eyow.weather.widget.ProgressWebView;
 
-/**
- * @author Drakeet
- * @see <https://github.com/drakeet/Meizhi/blob/master/app/src/main/java/me/drakeet/meizhi/ui/WebActivity.java>
- */
 public class FeedWebActivity extends BaseActivity {
     private static final String EXTRA_URL = "extra_url";
     private static final String EXTRA_TITLE = "extra_title";
@@ -45,13 +23,6 @@ public class FeedWebActivity extends BaseActivity {
     private ProgressWebView webView;
 
 
-    /**
-     * Using newIntent trick, return FeedWebActivity Intent, to avoid `public static`
-     * constant
-     * variable everywhere
-     *
-     * @return Intent to start FeedWebActivity
-     */
     public static Intent newIntent(Context context, String extraURL, String extraTitle) {
         Intent intent = new Intent(context, FeedWebActivity.class);
         intent.putExtra(EXTRA_URL, extraURL);

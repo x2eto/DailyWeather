@@ -1,11 +1,9 @@
 package com.eyow.weather.ui.reading;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
@@ -13,23 +11,17 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
-
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.local.entity.CategoryEntity;
 import com.eyow.weather.data.repository.ReadingRepository;
 import com.google.android.material.tabs.TabLayout;
-
-import java.util.List;
-
-import javax.inject.Inject;
-
 import dagger.android.AndroidInjection;
 import dagger.android.AndroidInjector;
 import dagger.android.DispatchingAndroidInjector;
 import dagger.android.support.HasSupportFragmentInjector;
-import io.reactivex.Observer;
-import io.reactivex.disposables.Disposable;
+import java.util.List;
+import javax.inject.Inject;
 
 public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector {
     private static final String TAG = "ReadingActivity";
@@ -64,33 +56,6 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
                 initTabLayout();
             }
         });
-//        repository.loadChannel("wow")
-//                .flatMap((Function<List<ChannelEntity>, ObservableSource<ChannelEntity>>)
-//                        channels -> Observable.fromIterable(channels))
-//                .flatMap((Function<ChannelEntity, ObservableSource<List<Feed>>>)
-//                        channel -> repository.loadFeed(channel.id, 1))
-//                .subscribe(new Observer<List<Feed>>() {
-//                    @Override
-//                    public void onSubscribe(Disposable d) {
-//                        Log.d(TAG, "onSubscribe: ");
-//                    }
-//
-//                    @Override
-//                    public void onNext(List<Feed> feeds) {
-//                        Log.d(TAG, "onNext: " + feeds.size());
-//                    }
-//
-//                    @Override
-//                    public void onError(Throwable e) {
-//                        Log.d(TAG, "onError: ");
-//                    }
-//
-//                    @Override
-//                    public void onComplete() {
-//                        Log.d(TAG, "onComplete: ");
-//                    }
-//                });
-
     }
 
 
@@ -112,10 +77,12 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
                 viewPager.setCurrentItem(tab.getPosition(), false);
             }
 
+
             @Override
             public void onTabUnselected(TabLayout.Tab tab) {
 
             }
+
 
             @Override
             public void onTabReselected(TabLayout.Tab tab) {
@@ -149,10 +116,12 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
         }
     }
 
+
     @Override
     public AndroidInjector<Fragment> supportFragmentInjector() {
         return dispatchingAndroidInjector;
     }
+
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -160,6 +129,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
         menuInflater.inflate(R.menu.menu_main, menu);
         return true;
     }
+
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
