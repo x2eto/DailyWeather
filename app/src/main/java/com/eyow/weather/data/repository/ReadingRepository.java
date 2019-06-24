@@ -138,4 +138,16 @@ public class ReadingRepository {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
+
+    public void saveFavorite(Feed feed) {
+        db.insertFeed(feed);
+    }
+
+    public Flowable<List<Feed>> loadAllFavorite() {
+        return db.loadFeeds();
+    }
+
+    public void loadFavorite(String id) {
+        db.loadFeed(id);
+    }
 }

@@ -1,4 +1,4 @@
-package com.eyow.weather.ui.reading;
+package com.eyow.weather.ui.favorite;
 
 
 import android.os.Bundle;

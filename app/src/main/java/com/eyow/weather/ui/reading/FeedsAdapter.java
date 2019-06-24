@@ -2,13 +2,16 @@ package com.eyow.weather.ui.reading;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+
 import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.eyow.weather.BR;
 import com.eyow.weather.R;
 import com.eyow.weather.data.remote.model.Feed;
 import com.eyow.weather.databinding.FeedListFooterBinding;
+
 import java.util.List;
 
 /**
@@ -20,7 +23,7 @@ public class FeedsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private static final int TYPE_ITEM = 30002;
     private List<Feed> feeds;
     private ActionEvent mDelegate;
-    private String footerTxt="正在加载中";
+    private String footerTxt = "正在加载中";
 
 
     public FeedsAdapter(List<Feed> list, ActionEvent delegate) {
@@ -54,13 +57,14 @@ public class FeedsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             binding.executePendingBindings();
         } else if (getItemViewType(position) == TYPE_FOOTER) {
             FeedListFooterBinding binding = ((FooterViewHolder) holder).getViewDataBinding();
-            binding.setVariable(BR.footText, footerTxt);
+            binding.setVariable(BR.footText, getItemCount() > 20 ? footerTxt : "");
             binding.executePendingBindings();
         }
     }
 
 
-    @Override public int getItemViewType(int position) {
+    @Override
+    public int getItemViewType(int position) {
         if (position + 1 == getItemCount()) {
             return TYPE_FOOTER;
         } else {

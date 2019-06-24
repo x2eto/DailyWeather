@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
@@ -11,16 +12,21 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.local.entity.CategoryEntity;
 import com.eyow.weather.data.repository.ReadingRepository;
+import com.eyow.weather.ui.favorite.FavoriteActivity;
 import com.google.android.material.tabs.TabLayout;
+
 import dagger.android.AndroidInjection;
 import dagger.android.AndroidInjector;
 import dagger.android.DispatchingAndroidInjector;
 import dagger.android.support.HasSupportFragmentInjector;
+
 import java.util.List;
+
 import javax.inject.Inject;
 
 public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector {
@@ -135,6 +141,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.app_bar_collection:
+                FavoriteActivity.start(this);
                 return true;
             case R.id.app_bar_about:
                 return true;
