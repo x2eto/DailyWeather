@@ -79,6 +79,7 @@ public class FeedsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     }
 
 
+
     public void setData(List<Feed> pictures) {
         this.feeds = pictures;
         notifyDataSetChanged();

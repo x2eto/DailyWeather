@@ -7,6 +7,7 @@ import android.util.Log;
 
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
+import androidx.recyclerview.widget.ItemTouchHelper;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
@@ -16,7 +17,6 @@ import com.eyow.weather.databinding.ActivityFavoriteBinding;
 import com.eyow.weather.ui.reading.ActionEvent;
 import com.eyow.weather.ui.reading.EndlessOnScrollListener;
 import com.eyow.weather.ui.reading.FeedWebActivity;
-import com.eyow.weather.ui.reading.FeedsAdapter;
 
 import java.util.ArrayList;
 
@@ -31,7 +31,8 @@ public class FavoriteActivity extends BaseActivity implements ActionEvent {
 
     @Inject
     ReadingRepository repository;
-    private FeedsAdapter adapter;
+
+    private FavoriteAdapter adapter;
     private ActivityFavoriteBinding binding;
 
 
@@ -57,11 +58,16 @@ public class FavoriteActivity extends BaseActivity implements ActionEvent {
     }
 
     private void initView() {
-        adapter = new FeedsAdapter(new ArrayList<>(), this);
+        adapter = new FavoriteAdapter(new ArrayList<>(), this);
         EndlessOnScrollListener listener = new EndlessOnScrollListener(this);
         binding.rvFavorite.setAdapter(adapter);
         binding.rvFavorite.setHasFixedSize(true);
         binding.rvFavorite.addOnScrollListener(listener);
+
+        ItemTouchHelper.Callback callback = new RecycleItemTouchHelper(adapter);
+        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
+        itemTouchHelper.attachToRecyclerView(binding.rvFavorite);
+
         binding.srlFavorite.setOnRefreshListener(() -> {
             if (binding.srlFavorite.isRefreshing()) {
                 binding.srlFavorite.setRefreshing(false);
@@ -86,7 +92,7 @@ public class FavoriteActivity extends BaseActivity implements ActionEvent {
 
     @Override
     public void onItemClick(Feed feed) {
-        Intent intent = FeedWebActivity.newIntent(this, feed,true);
+        Intent intent = FeedWebActivity.newIntent(this, feed, true);
         startActivity(intent);
     }
 
