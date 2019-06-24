@@ -19,13 +19,11 @@ import com.eyow.weather.ui.reading.FeedWebActivity;
 import com.eyow.weather.ui.reading.FeedsAdapter;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import javax.inject.Inject;
 
 import dagger.android.AndroidInjection;
 import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.functions.Consumer;
 import io.reactivex.schedulers.Schedulers;
 
 public class FavoriteActivity extends BaseActivity implements ActionEvent {
@@ -65,7 +63,9 @@ public class FavoriteActivity extends BaseActivity implements ActionEvent {
         binding.rvFavorite.setHasFixedSize(true);
         binding.rvFavorite.addOnScrollListener(listener);
         binding.srlFavorite.setOnRefreshListener(() -> {
-
+            if (binding.srlFavorite.isRefreshing()) {
+                binding.srlFavorite.setRefreshing(false);
+            }
         });
     }
 
@@ -73,18 +73,10 @@ public class FavoriteActivity extends BaseActivity implements ActionEvent {
         repository.loadAllFavorite()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(new Consumer<List<Feed>>() {
-                    @Override
-                    public void accept(List<Feed> feeds) throws Exception {
-                        Log.d(TAG, "accept: ");
-                        adapter.setData(feeds);
-                    }
-                }, new Consumer<Throwable>() {
-                    @Override
-                    public void accept(Throwable throwable) throws Exception {
-                        Log.d(TAG, "accept: " + throwable.getMessage());
-                    }
-                });
+                .subscribe(feeds -> {
+                    Log.d(TAG, "accept: ");
+                    adapter.setData(feeds);
+                }, throwable -> Log.d(TAG, "accept: " + throwable.getMessage()));
     }
 
     @Override
@@ -94,7 +86,7 @@ public class FavoriteActivity extends BaseActivity implements ActionEvent {
 
     @Override
     public void onItemClick(Feed feed) {
-        Intent intent = FeedWebActivity.newIntent(this, feed);
+        Intent intent = FeedWebActivity.newIntent(this, feed,true);
         startActivity(intent);
     }
 

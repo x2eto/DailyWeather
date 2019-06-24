@@ -124,7 +124,7 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
 
     @Override
     public void onItemClick(Feed feed) {
-        Intent intent = FeedWebActivity.newIntent(this.getActivity(), feed);
+        Intent intent = FeedWebActivity.newIntent(this.getActivity(), feed, false);
         startActivity(intent);
     }
 

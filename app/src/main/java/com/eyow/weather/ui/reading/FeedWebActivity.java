@@ -2,7 +2,9 @@ package com.eyow.weather.ui.reading;
 
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.StrictMode;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -25,19 +27,22 @@ import javax.inject.Inject;
 import dagger.android.AndroidInjection;
 
 public class FeedWebActivity extends BaseActivity {
-    private static final String EXTRA_FEED = "extra_title";
+    private static final String EXTRA_FEED = "extra_feed";
+    private static final String EXTRA_FAVORITE = "extra_favorite";
 
     private ActivityFeedWebBinding binding;
     private ProgressWebView webView;
     private Feed feed;
+    private boolean isFavorite;
 
     @Inject
     ReadingRepository repository;
 
 
-    public static Intent newIntent(Context context, Feed feed) {
+    public static Intent newIntent(Context context, Feed feed, boolean isFavorite) {
         Intent intent = new Intent(context, FeedWebActivity.class);
         intent.putExtra(EXTRA_FEED, feed);
+        intent.putExtra(EXTRA_FAVORITE, isFavorite);
         return intent;
     }
 
@@ -47,7 +52,7 @@ public class FeedWebActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         AndroidInjection.inject(this);
         feed = getIntent().getParcelableExtra(EXTRA_FEED);
-
+        isFavorite = getIntent().getBooleanExtra(EXTRA_FAVORITE, false);
         binding = DataBindingUtil.setContentView(this, R.layout.activity_feed_web);
         bindToolbar(binding.toolbarFeed);
         webView = binding.webView;
@@ -134,6 +139,13 @@ public class FeedWebActivity extends BaseActivity {
     }
 
     @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        menu.findItem(R.id.web_bar_favorite).setVisible(!isFavorite);
+
+        return super.onPrepareOptionsMenu(menu);
+    }
+
+    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.web_bar_favorite:
@@ -143,6 +155,10 @@ public class FeedWebActivity extends BaseActivity {
                 webView.refresh();
                 return true;
             case R.id.web_bar_share:
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/plain");
+                intent.putExtra(Intent.EXTRA_TEXT, feed.url);
+                startActivity(Intent.createChooser(intent, "分享"));
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
@@ -152,5 +168,16 @@ public class FeedWebActivity extends BaseActivity {
     @Override
     public boolean canBack() {
         return true;
+    }
+
+    /**
+     * 分享前必须执行本代码，主要用于兼容SDK18以上的系统
+     */
+    private static void checkFileUriExposure() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
+            StrictMode.setVmPolicy(builder.build());
+            builder.detectFileUriExposure();
+        }
     }
 }
