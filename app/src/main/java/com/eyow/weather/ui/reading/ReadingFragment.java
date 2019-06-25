@@ -18,6 +18,7 @@ import com.eyow.weather.data.repository.ReadingRepository;
 import com.eyow.weather.databinding.FragmentReadingBinding;
 
 import dagger.android.support.AndroidSupportInjection;
+import io.reactivex.Observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
@@ -90,11 +91,20 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
                 }
             }
         };
+//        repository.loadChannel(category)
+//                .flatMap((Function<List<ChannelEntity>, ObservableSource<List<Feed>>>) channels -> {
+//                    channelList = channels;
+//                    Observable<List<Feed>> observa1 = repository.loadFeed(channels.get(1).id, currentPage);
+//                    Observable<List<Feed>> observa2 = repository.loadFeed(channels.get(2).id, currentPage);
+//                    return Observable.merge(observa1, observa2);
+//                })
+//                .subscribe(observerFeed);
+
         repository.loadChannel(category)
-                .flatMap((Function<List<ChannelEntity>, ObservableSource<List<Feed>>>) channels -> {
-                    channelList = channels;
-                    return repository.loadFeed(channels.get(1).id, currentPage);
-                })
+                .flatMap((Function<List<ChannelEntity>, ObservableSource<ChannelEntity>>)
+                        channels -> Observable.fromIterable(channels))
+                .flatMap((Function<ChannelEntity, ObservableSource<List<Feed>>>)
+                        channel -> repository.loadFeed(channel.id, currentPage))
                 .subscribe(observerFeed);
     }
 
