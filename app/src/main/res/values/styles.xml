@@ -47,7 +47,7 @@
     </style>
 
     <style name="OverflowMenuTheme" parent="Widget.AppCompat.Light.PopupMenu.Overflow">
-        <item name="overlapAnchor">false</item><!--这个属性设置为false，就能使得popup在Toolbar的下面显示-->
+        <item name="overlapAnchor">true</item><!--这个属性设置为false，就能使得popup在Toolbar的下面显示-->
     </style>
 
     <style name="AppTheme.Fullscreen"

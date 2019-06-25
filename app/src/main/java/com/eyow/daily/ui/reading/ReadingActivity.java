@@ -18,6 +18,7 @@ import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.repository.ReadingRepository;
+import com.eyow.daily.ui.about.AboutActivity;
 import com.eyow.daily.ui.favorite.FavoriteActivity;
 import com.google.android.material.tabs.TabLayout;
 
@@ -145,6 +146,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
                 FavoriteActivity.start(this);
                 return true;
             case R.id.app_bar_about:
+                AboutActivity.start(this);
                 return true;
             default:
                 return super.onOptionsItemSelected(item);

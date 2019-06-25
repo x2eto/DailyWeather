@@ -17,7 +17,7 @@
 
         <activity
             android:name=".ui.reading.ReadingActivity"
-            android:theme="@style/AppTheme">
+            android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -26,6 +26,7 @@
         </activity>
         <activity android:name=".ui.favorite.FavoriteActivity" />
         <activity android:name=".ui.reading.FeedWebActivity" />
+        <activity android:name=".ui.about.AboutActivity" />
     </application>
 
 </manifest>
