@@ -1,0 +1,24 @@
+package com.eyow.daily.di.module;
+
+
+import com.eyow.daily.ui.favorite.FavoriteActivity;
+import com.eyow.daily.ui.reading.FeedWebActivity;
+import com.eyow.daily.ui.reading.ReadingActivity;
+import com.eyow.daily.ui.reading.ReadingModule;
+
+import dagger.Module;
+import dagger.android.ContributesAndroidInjector;
+
+@Module
+public abstract class ActivityModule {
+
+    @ContributesAndroidInjector(modules = ReadingModule.class)
+    abstract ReadingActivity contributeReadingActivity();
+
+    @ContributesAndroidInjector()
+    abstract FeedWebActivity contributeFeedWebActivity();
+
+    @ContributesAndroidInjector()
+    abstract FavoriteActivity contributeFavoriteActivity();
+
+}

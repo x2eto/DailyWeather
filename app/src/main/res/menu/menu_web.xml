@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <item
+        android:id="@+id/web_bar_favorite"
+        android:icon="@drawable/ic_favorite_border_black_24dp"
+        android:title=""
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/web_bar_refresh"
+        android:icon="@drawable/ic_refresh_black_24dp"
+        android:title="刷新"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/web_bar_share"
+        android:icon="@drawable/ic_refresh_black_24dp"
+        android:title="分享"
+        app:showAsAction="never" />
+
+</menu>

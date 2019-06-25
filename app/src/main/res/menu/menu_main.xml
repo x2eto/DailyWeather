@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/app_bar_collection"
+        android:title=""
+        android:icon="@drawable/ic_turned_in_black_24dp"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/app_bar_about"
+        android:title="关于"
+        app:showAsAction="never" />
+</menu>
