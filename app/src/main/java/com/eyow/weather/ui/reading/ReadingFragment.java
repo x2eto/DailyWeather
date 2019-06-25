@@ -74,7 +74,7 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
             @Override
             public void onNext(List<Feed> feeds) {
                 Log.d(TAG, "onNext: ");
-                adapter.setData(feeds);
+                adapter.addData(feeds);
             }
 
 
@@ -102,7 +102,10 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
 
         repository.loadChannel(category)
                 .flatMap((Function<List<ChannelEntity>, ObservableSource<ChannelEntity>>)
-                        channels -> Observable.fromIterable(channels))
+                        channels -> {
+                            channelList = channels;
+                            return Observable.fromIterable(channels);
+                        })
                 .flatMap((Function<ChannelEntity, ObservableSource<List<Feed>>>)
                         channel -> repository.loadFeed(channel.id, currentPage))
                 .subscribe(observerFeed);
