@@ -7,72 +7,103 @@
 
         <variable
             name="feed"
-            type="com.eyow.daily.data.remote.model.Feed"/>
+            type="com.eyow.daily.data.remote.model.Feed" />
 
         <variable
             name="delegate"
-            type="com.eyow.daily.ui.reading.ActionEvent"/>
+            type="com.eyow.daily.ui.favorite.OnSlidingListener" />
     </data>
 
-    <RelativeLayout
+    <com.eyow.daily.ui.favorite.RecyclerItemView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:clickable="true"
-        android:onClick="@{()-> delegate.onItemClick(feed)}">
+        android:background="@android:color/white">
 
-        <LinearLayout
-            style="@style/Widget.Rebase.FeedIcon"
-            android:id="@+id/icon"
-            android:layout_width="25dp"
-            android:layout_height="25dp"
-            android:background="@drawable/shape_round_gray"
-            android:gravity="center">
-
-            <ImageView
-                android:layout_width="23dp"
-                android:layout_height="23dp"
-                app:circleUrl="@{feed.site.icon}"
-                app:error="@{@drawable/ic_img_placeholder}"
-                tools:src="@android:color/black"/>
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/category_name"
-            style="@style/Widget.Rebase.CategoryName"
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignTop="@+id/icon"
-            android:layout_alignBottom="@id/icon"
-            android:layout_toEndOf="@+id/icon"
-            android:text="@{feed.site.name}"
-            tools:text="利器"/>
+            android:background="@color/white"
+            android:clickable="true">
 
-        <TextView
-            android:id="@+id/published_at"
-            style="@style/Widget.Rebase.FeedTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignTop="@id/category_name"
-            android:layout_alignBottom="@id/category_name"
-            android:layout_toEndOf="@id/category_name"
-            app:prettyTime="@{feed.published_at}"
-            tools:text="1 小时前"/>
 
-        <TextView
-            android:id="@id/title"
-            style="@style/Widget.Rebase.FeedTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/category_name"
-            android:layout_alignStart="@id/category_name"
-            android:text="@{feed.title}"
-            tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务"/>
+            <LinearLayout
+                android:id="@+id/slide"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_toRightOf="@+id/layout_left"
+                android:orientation="horizontal">
 
-        <View
-            style="@style/Widget.Rebase.Divider"
-            android:layout_alignParentBottom="true"/>
 
-    </RelativeLayout>
+                <TextView
+                    android:id="@+id/delete"
+                    android:layout_width="80dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/button_red"
+                    android:gravity="center"
+                    android:text="删 除" />
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/layout_left"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+
+                <LinearLayout
+                    android:id="@+id/icon"
+                    style="@style/Widget.Rebase.FeedIcon"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:background="@drawable/shape_round_gray"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
+                        app:circleUrl="@{feed.site.icon}"
+                        app:error="@{@drawable/ic_img_placeholder}"
+                        tools:src="@android:color/black" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/category_name"
+                    style="@style/Widget.Rebase.CategoryName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignTop="@+id/icon"
+                    android:layout_alignBottom="@id/icon"
+                    android:layout_toEndOf="@+id/icon"
+                    android:text="@{feed.site.name}"
+                    tools:text="利器" />
+
+                <TextView
+                    android:id="@+id/published_at"
+                    style="@style/Widget.Rebase.FeedTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignTop="@id/category_name"
+                    android:layout_alignBottom="@id/category_name"
+                    android:layout_toEndOf="@id/category_name"
+                    app:prettyTime="@{feed.published_at}"
+                    tools:text="1 小时前" />
+
+                <TextView
+                    android:id="@id/title"
+                    style="@style/Widget.Rebase.FeedTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/category_name"
+                    android:layout_alignStart="@id/category_name"
+                    android:text="@{feed.title}"
+                    tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务" />
+            </RelativeLayout>
+
+            <View
+                style="@style/Widget.Rebase.Divider"
+                android:layout_alignParentBottom="true" />
+
+        </RelativeLayout>
+    </com.eyow.daily.ui.favorite.RecyclerItemView>
 
 </layout>

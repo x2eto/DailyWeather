@@ -4,20 +4,15 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
-import androidx.recyclerview.widget.ItemTouchHelper;
-
 
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
-import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.ActivityFavoriteBinding;
-import com.eyow.daily.ui.reading.ActionEvent;
-import com.eyow.daily.ui.reading.EndlessOnScrollListener;
-import com.eyow.daily.ui.reading.FeedWebActivity;
 
 import java.util.ArrayList;
 
@@ -27,7 +22,7 @@ import dagger.android.AndroidInjection;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 
-public class FavoriteActivity extends BaseActivity implements ActionEvent {
+public class FavoriteActivity extends BaseActivity implements FavoriteAdapter.OnSlidingClickListener {
     private static final String TAG = "FavoriteActivity";
 
     @Inject
@@ -59,16 +54,10 @@ public class FavoriteActivity extends BaseActivity implements ActionEvent {
     }
 
     private void initView() {
-        adapter = new FavoriteAdapter(new ArrayList<>(), this);
-        EndlessOnScrollListener listener = new EndlessOnScrollListener(this);
+        adapter = new FavoriteAdapter(new ArrayList<>());
         binding.rvFavorite.setAdapter(adapter);
         binding.rvFavorite.setHasFixedSize(true);
-        binding.rvFavorite.addOnScrollListener(listener);
-
-        ItemTouchHelper.Callback callback = new RecycleItemTouchHelper(adapter);
-        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
-        itemTouchHelper.attachToRecyclerView(binding.rvFavorite);
-
+        adapter.setOnSlidListener(this);
         binding.srlFavorite.setOnRefreshListener(() -> {
             if (binding.srlFavorite.isRefreshing()) {
                 binding.srlFavorite.setRefreshing(false);
@@ -92,13 +81,14 @@ public class FavoriteActivity extends BaseActivity implements ActionEvent {
     }
 
     @Override
-    public void onItemClick(Feed feed) {
-        Intent intent = FeedWebActivity.newIntent(this, feed, true);
-        startActivity(intent);
+    public void onItemClick(View view, int position) {
+
     }
 
     @Override
-    public void onLoadMore() {
+    public void onDeleteCilck(View view, int position) {
 
     }
+
+
 }
