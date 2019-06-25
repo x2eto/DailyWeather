@@ -44,6 +44,7 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
     private FeedsAdapter adapter;
     private List<ChannelEntity> channelList;
     private FragmentReadingBinding binding;
+    private List<Feed> preFeeds;
 
 
     public static ReadingFragment newInstance(String category) {
@@ -74,7 +75,8 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
             @Override
             public void onNext(List<Feed> feeds) {
                 Log.d(TAG, "onNext: ");
-                adapter.addData(feeds);
+                preFeeds.addAll(feeds);
+                adapter.setData(preFeeds);
             }
 
 
@@ -122,6 +124,7 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
         binding.rvReading.addOnScrollListener(listener);
         binding.srlReading.setOnRefreshListener(() -> {
             currentPage = 1;
+            preFeeds = new ArrayList<>();
             fetchData();
         });
         return binding.getRoot();
@@ -131,6 +134,8 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
+        currentPage = 1;
+        preFeeds = new ArrayList<>();
         fetchData();
     }
 
@@ -145,7 +150,13 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
     @Override
     public void onLoadMore() {
         currentPage = currentPage + 1;
-        repository.loadFeed(channelList.get(1).id, currentPage)
+        Observable.fromIterable(channelList)
+                .flatMap(new Function<ChannelEntity, ObservableSource<List<Feed>>>() {
+                    @Override
+                    public ObservableSource<List<Feed>> apply(ChannelEntity channel) throws Exception {
+                        return repository.loadFeed(channel.id, currentPage);
+                    }
+                })
                 .subscribe(new Observer<List<Feed>>() {
                     @Override
                     public void onSubscribe(Disposable d) {
