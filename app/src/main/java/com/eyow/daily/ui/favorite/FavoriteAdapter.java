@@ -38,7 +38,7 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         if (viewType == TYPE_ITEM) {
             ViewDataBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
-                    R.layout.item_feed, parent, false);
+                    R.layout.item_favorite, parent, false);
             return new RecyclerViewHolder(binding);
         } else if (viewType == TYPE_FOOTER) {
             FeedListFooterBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
@@ -80,7 +80,6 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         return feeds != null ? feeds.size() : 0;
     }
 
-    
 
     public void setData(List<Feed> pictures) {
         this.feeds = pictures;
@@ -116,12 +115,10 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
         private final ViewDataBinding binding;
 
-
         public RecyclerViewHolder(ViewDataBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
-
 
         public ViewDataBinding getViewDataBinding() {
             return binding;
@@ -132,12 +129,10 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
         private final FeedListFooterBinding binding;
 
-
         public FooterViewHolder(FeedListFooterBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
-
 
         public FeedListFooterBinding getViewDataBinding() {
             return binding;
