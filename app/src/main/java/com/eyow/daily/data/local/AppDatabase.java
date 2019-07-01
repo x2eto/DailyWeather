@@ -44,6 +44,7 @@ import com.eyow.daily.utils.AppExecutors;
 
 import java.util.List;
 
+import io.reactivex.Completable;
 import io.reactivex.Flowable;
 
 @Database(entities = {
@@ -128,12 +129,13 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
 
-    public void insertFeed(Feed feed) {
-        executor.diskIO().execute(() -> {
-            sInstance.runInTransaction(() -> {
-                sInstance.feedDao().insert(feed);
-            });
-        });
+    public Completable insertFeed(Feed feed) {
+        return sInstance.feedDao().insert(feed);
+//        executor.diskIO().execute(() -> {
+//            sInstance.runInTransaction(() -> {
+//                sInstance.feedDao().insert(feed);
+//            });
+//        });
     }
 
     public Flowable<Feed> loadFeed(String id) {

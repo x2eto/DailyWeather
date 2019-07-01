@@ -66,7 +66,7 @@ public class FeedsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
     @Override
     public int getItemViewType(int position) {
-        if (position + 1 == getItemCount()) {
+        if (position == feeds.size()) {
             return TYPE_FOOTER;
         } else {
             return TYPE_ITEM;
@@ -76,9 +76,8 @@ public class FeedsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
     @Override
     public int getItemCount() {
-        return feeds != null ? feeds.size() : 0;
+        return feeds != null ? feeds.size() + 1 : 0;
     }
-
 
 
     public void setData(List<Feed> pictures) {

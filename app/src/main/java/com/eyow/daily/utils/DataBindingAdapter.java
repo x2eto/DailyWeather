@@ -26,31 +26,24 @@ public class DataBindingAdapter {
     /**
      * 根据url load网络图片
      *
-     * @param view  添加图片的ImageView
-     * @param url   网络图片路径
-     * @param error 加载错误时显示的图片
+     * @param view 添加图片的ImageView
+     * @param url  网络图片路径
      */
-    @BindingAdapter({"imageUrl", "error"})
-    public static void loadImage(ImageView view, String url, Drawable error) {
+    @BindingAdapter("imageUrl")
+    public static void loadImage(ImageView view, String url) {
         Glide.with(view.getContext())
                 .asBitmap()
-
                 .load(url)
                 .fitCenter()
                 .into(view);
     }
 
 
-
-
-
-    @BindingAdapter({"circleUrl", "error"})
-    public static void displayCircleImage(ImageView view, String url, Drawable error) {
+    @BindingAdapter("circleUrl")
+    public static void displayCircleImage(ImageView view, String url) {
         RequestOptions options = RequestOptions.circleCropTransform();
         Glide.with(view.getContext())
                 .load(url)
-
-                .error(error)
                 .apply(options)
                 .into(view);
     }
@@ -61,7 +54,6 @@ public class DataBindingAdapter {
         RequestOptions options = RequestOptions.circleCropTransform();
         Glide.with(view.getContext())
                 .load(img)
-
                 .apply(options)
                 .fitCenter()
                 .into(view);
@@ -74,7 +66,5 @@ public class DataBindingAdapter {
         layoutParams.height = height;
         view.setLayoutParams(layoutParams);
     }
-
-
 
 }

@@ -26,7 +26,6 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     private static final int TYPE_FOOTER = 30001;
     private static final int TYPE_ITEM = 30002;
     private List<Feed> feeds;
-    private OnSlidingClickListener listener;
     private String footerTxt = "正在加载中";
     private RecyclerItemView recyclers;
     private Context context;
@@ -71,7 +70,7 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
     @Override
     public int getItemViewType(int position) {
-        if (position + 1 == getItemCount()) {
+        if (position == feeds.size()) {
             return TYPE_FOOTER;
         } else {
             return TYPE_ITEM;
@@ -81,7 +80,7 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
     @Override
     public int getItemCount() {
-        return feeds != null ? feeds.size() : 0;
+        return feeds != null ? feeds.size() + 1 : 0;
     }
 
 
@@ -140,7 +139,6 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
         public RecyclerViewHolder(ItemFavoriteBinding binding) {
             super(binding.getRoot());
-//            ((RecyclerItemView) binding.getRoot()).setSlidingButtonListener(FavoriteAdapter.this);
             this.binding = binding;
         }
 

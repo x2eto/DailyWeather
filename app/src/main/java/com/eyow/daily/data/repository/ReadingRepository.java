@@ -20,6 +20,7 @@ import java.util.List;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import io.reactivex.Completable;
 import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -140,8 +141,10 @@ public class ReadingRepository {
                 .observeOn(AndroidSchedulers.mainThread());
     }
 
-    public void saveFavorite(Feed feed) {
-        db.insertFeed(feed);
+    public Completable saveFavorite(Feed feed) {
+        return db.insertFeed(feed)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
     public Flowable<List<Feed>> loadAllFavorite() {

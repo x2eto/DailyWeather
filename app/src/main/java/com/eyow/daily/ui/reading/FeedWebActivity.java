@@ -12,6 +12,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.widget.Toast;
 
 import androidx.databinding.DataBindingUtil;
 
@@ -26,6 +27,8 @@ import com.eyow.daily.widget.ProgressWebView;
 import javax.inject.Inject;
 
 import dagger.android.AndroidInjection;
+import io.reactivex.functions.Action;
+import io.reactivex.functions.Consumer;
 
 public class FeedWebActivity extends BaseActivity {
     private static final String EXTRA_FEED = "extra_feed";
@@ -150,7 +153,7 @@ public class FeedWebActivity extends BaseActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.web_bar_favorite:
-                repository.saveFavorite(feed);
+                onSaveDb();
                 return true;
             case R.id.web_bar_refresh:
                 webView.refresh();
@@ -164,6 +167,24 @@ public class FeedWebActivity extends BaseActivity {
             default:
                 return super.onOptionsItemSelected(item);
         }
+    }
+
+    private void onSaveDb() {
+        repository.saveFavorite(feed).subscribe(new Action() {
+            @Override
+            public void run() throws Exception {
+                toast("收藏成功！");
+            }
+        }, new Consumer<Throwable>() {
+            @Override
+            public void accept(Throwable throwable) throws Exception {
+
+            }
+        });
+    }
+
+    private void toast(String txt) {
+        Toast.makeText(FeedWebActivity.this, txt, Toast.LENGTH_SHORT).show();
     }
 
     @Override

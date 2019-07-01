@@ -12,7 +12,9 @@ import com.eyow.daily.data.remote.model.Feed;
 
 import java.util.List;
 
+import io.reactivex.Completable;
 import io.reactivex.Flowable;
+import io.reactivex.Single;
 
 /**
  * @Desc: ${desc}
@@ -23,10 +25,13 @@ import io.reactivex.Flowable;
 public interface FeedDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    void insert(Feed feed);
+    Completable insert(Feed feed);
 
     @Delete
     void delete(Feed feed);
+
+    @Delete
+    Single<Integer> deleteAll(List<Feed> feeds);
 
     @Update
     void update(Feed feed);

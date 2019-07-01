@@ -33,7 +33,6 @@
                 android:layout_width="23dp"
                 android:layout_height="23dp"
                 app:circleUrl="@{feed.site.icon}"
-                app:error="@{@drawable/ic_img_placeholder}"
                 tools:src="@android:color/black"/>
         </LinearLayout>
 
