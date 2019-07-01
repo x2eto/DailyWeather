@@ -3,28 +3,21 @@
     <color name="colorPrimary">#fff</color>
     <color name="colorPrimaryDark">#455A64</color>
     <color name="colorAccent">#000000</color>
-    <color name="colorPrimaryLight">#CFD8DC</color>
     <color name="colorControlNormal">#000000</color>
 
     <color name="windowBackground">#f1f1f1</color>
 
     <color name="primaryText">#222231</color>
     <color name="secondaryText">#757575</color>
-    <color name="divider_color">#BDBDBD</color>
 
     <color name="white">#FFFFFF</color>
     <color name="transparent">#00000000</color>
-
-    <color name="colorTextLight">#fafafa</color>
-    <color name="colorTextDark2nd">#757575</color>
 
     <color name="immersive_bars">#ff292929</color>
     <!--default colorful-->
     <color name="toolbarBackground">@color/white</color>
     <color name="toolbarTextColor">@android:color/black</color>
-    <color name="toolbarMenuTint">@android:color/black</color>
     <color name="tabIndicatorColor">@android:color/black</color>
     <color name="tabBackground">@color/toolbarBackground</color>
     <color name="tabTextColor">@color/toolbarTextColor</color>
-    <color name="line_divider">#E5E0E0</color>
 </resources>

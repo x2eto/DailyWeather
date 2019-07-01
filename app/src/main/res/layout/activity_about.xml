@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
@@ -42,14 +43,20 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:drawableTop="@mipmap/ic_launcher"
-                    android:gravity="center_horizontal" />
+                    android:drawableTop="@mipmap/ic_launcher_round"
+                    android:gravity="center_horizontal"
+                    android:drawablePadding="4dp"
+                    tools:text="@string/app_name"
+                    android:textColor="@color/primaryText"/>
 
                 <TextView
                     android:id="@+id/version_code"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal" />
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="4dp"
+                    tools:text="v1.0"
+                    android:textColor="@color/primaryText"/>
 
             </LinearLayout>
 

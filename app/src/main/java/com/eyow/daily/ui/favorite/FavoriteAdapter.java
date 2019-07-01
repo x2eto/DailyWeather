@@ -21,7 +21,7 @@ import java.util.List;
 /**
  * Created by lsl on 2016/12/24.
  */
-public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> implements OnSlidingListener {
+public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private static final int TYPE_FOOTER = 30001;
     private static final int TYPE_ITEM = 30002;
@@ -107,19 +107,6 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         this.footerTxt = footer;
     }
 
-    @Override
-    public void onMenuIsOpen(View view) {
-        recyclers = (RecyclerItemView) view;
-    }
-
-    @Override
-    public void onDownOrMove(RecyclerItemView recycler) {
-        if (menuIsOpen()) {
-            if (recyclers != recycler) {
-                closeMenu();
-            }
-        }
-    }
 
     //关闭菜单
     public void closeMenu() {
@@ -136,10 +123,6 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         return false;
     }
 
-    //设置在滑动侦听器上
-    public void setOnSlidListener(OnSlidingClickListener listener) {
-        this.listener = listener;
-    }
 
     // 在滑动视图上单击侦听器
     public interface OnSlidingClickListener {

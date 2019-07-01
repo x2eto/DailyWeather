@@ -57,7 +57,6 @@ public class FavoriteActivity extends BaseActivity implements FavoriteAdapter.On
         adapter = new FavoriteAdapter(new ArrayList<>());
         binding.rvFavorite.setAdapter(adapter);
         binding.rvFavorite.setHasFixedSize(true);
-        adapter.setOnSlidListener(this);
         binding.srlFavorite.setOnRefreshListener(() -> {
             if (binding.srlFavorite.isRefreshing()) {
                 binding.srlFavorite.setRefreshing(false);
