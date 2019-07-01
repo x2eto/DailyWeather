@@ -2,9 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.eyow.daily">
 
-    <uses-permission android:name="android.permission.INTERNET" /> <!-- Leak canary needs access to External storage to save heap dumps -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET"/> <!-- Leak canary needs access to External storage to save heap dumps -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
 
     <application
         android:name=".BaseApp"
@@ -19,15 +19,17 @@
         <activity
             android:name=".ui.reading.ReadingActivity"
             android:theme="@style/AppTheme.NoActionBar">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
+        </activity>
+        <activity android:name=".ui.favorite.FavoriteActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name=".ui.favorite.FavoriteActivity" />
-        <activity android:name=".ui.reading.FeedWebActivity" />
-        <activity android:name=".ui.about.AboutActivity" />
+        <activity android:name=".ui.reading.FeedWebActivity"/>
+        <activity android:name=".ui.about.AboutActivity"/>
     </application>
 
 </manifest>

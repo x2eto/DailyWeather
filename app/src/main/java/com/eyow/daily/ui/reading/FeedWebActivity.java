@@ -13,22 +13,15 @@ import android.view.MenuItem;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.Toast;
-
 import androidx.databinding.DataBindingUtil;
-
-
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.ActivityFeedWebBinding;
 import com.eyow.daily.widget.ProgressWebView;
-
-import javax.inject.Inject;
-
 import dagger.android.AndroidInjection;
-import io.reactivex.functions.Action;
-import io.reactivex.functions.Consumer;
+import javax.inject.Inject;
 
 public class FeedWebActivity extends BaseActivity {
     private static final String EXTRA_FEED = "extra_feed";
@@ -68,7 +61,6 @@ public class FeedWebActivity extends BaseActivity {
                 setTitle(feed.title);
             }
         }
-
     }
 
 
@@ -135,6 +127,7 @@ public class FeedWebActivity extends BaseActivity {
         super.onResume();
     }
 
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater menuInflater = getMenuInflater();
@@ -142,12 +135,14 @@ public class FeedWebActivity extends BaseActivity {
         return true;
     }
 
+
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         menu.findItem(R.id.web_bar_favorite).setVisible(!isFavorite);
 
         return super.onPrepareOptionsMenu(menu);
     }
+
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -169,28 +164,18 @@ public class FeedWebActivity extends BaseActivity {
         }
     }
 
+
     private void onSaveDb() {
-        repository.saveFavorite(feed).subscribe(new Action() {
-            @Override
-            public void run() throws Exception {
-                toast("收藏成功！");
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-
-            }
-        });
-    }
-
-    private void toast(String txt) {
-        Toast.makeText(FeedWebActivity.this, txt, Toast.LENGTH_SHORT).show();
+        repository.saveFavorite(feed)
+                  .subscribe(() -> toast("收藏成功！"),
+                          throwable -> toast("收藏失败！"));
     }
 
     @Override
     public boolean canBack() {
         return true;
     }
+
 
     /**
      * 分享前必须执行本代码，主要用于兼容SDK18以上的系统
@@ -201,5 +186,9 @@ public class FeedWebActivity extends BaseActivity {
             StrictMode.setVmPolicy(builder.build());
             builder.detectFileUriExposure();
         }
+    }
+
+    private void toast(String txt) {
+        Toast.makeText(FeedWebActivity.this, txt, Toast.LENGTH_SHORT).show();
     }
 }

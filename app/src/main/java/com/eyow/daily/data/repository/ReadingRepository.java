@@ -32,7 +32,6 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 import static com.eyow.daily.Constants.XIANDU_BASE_URL;
 
-
 /**
  * Created by sl on 2019/6/16.
  */
@@ -47,6 +46,7 @@ public class ReadingRepository {
             .setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
             .registerTypeAdapterFactory(new ResponseTypeAdapterFactory())
             .create();
+
 
     @Inject
     public ReadingRepository(AppDatabase db, OkHttpClient okHttpClient) {
@@ -70,10 +70,12 @@ public class ReadingRepository {
                 db.insertCategories(item);
             }
 
+
             @Override
             protected boolean shouldFetch() {
                 return true;
             }
+
 
             @NonNull
             @Override
@@ -81,13 +83,14 @@ public class ReadingRepository {
                 return db.loadCategories();
             }
 
+
             @NonNull
             @Override
             protected Observable<Resource<List<CategoryEntity>>> createCall() {
                 return readingService.getReadCategories()
-                        .flatMap(categories -> Observable.just(categories == null
-                                ? Resource.error("", new ArrayList())
-                                : Resource.success(categories)));
+                                     .flatMap(categories -> Observable.just(categories == null
+                                                                            ? Resource.error("", new ArrayList())
+                                                                            : Resource.success(categories)));
             }
         }.getAsObservable();
     }
@@ -98,9 +101,10 @@ public class ReadingRepository {
      */
     public Observable<List<ChannelEntity>> loadChannel(String category) {
         return readingService.getSubCategory(category)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
+                             .subscribeOn(Schedulers.io())
+                             .observeOn(AndroidSchedulers.mainThread());
     }
+
 
     public Observable<Resource<List<ChannelEntity>>> fetchChannel(String category) {
         return new NetworkBoundResource<List<ChannelEntity>, List<ChannelEntity>>() {
@@ -109,10 +113,12 @@ public class ReadingRepository {
                 db.insertChannels(item);
             }
 
+
             @Override
             protected boolean shouldFetch() {
                 return true;
             }
+
 
             @NonNull
             @Override
@@ -120,13 +126,14 @@ public class ReadingRepository {
                 return db.loadChannelsById(category);
             }
 
+
             @NonNull
             @Override
             protected Observable<Resource<List<ChannelEntity>>> createCall() {
                 return readingService.getSubCategory(category)
-                        .flatMap(channels -> Observable.just(channels == null
-                                ? Resource.error("", new ArrayList())
-                                : Resource.success(channels)));
+                                     .flatMap(channels -> Observable.just(channels == null
+                                                                          ? Resource.error("", new ArrayList())
+                                                                          : Resource.success(channels)));
             }
         }.getAsObservable();
     }
@@ -137,19 +144,24 @@ public class ReadingRepository {
      */
     public Observable<List<Feed>> loadFeed(String id, int page) {
         return readingService.getFeed(id, page)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
+                             .subscribeOn(Schedulers.io())
+                             .observeOn(AndroidSchedulers.mainThread());
     }
+
 
     public Completable saveFavorite(Feed feed) {
         return db.insertFeed(feed)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
+                 .subscribeOn(Schedulers.io())
+                 .observeOn(AndroidSchedulers.mainThread());
     }
 
+
     public Flowable<List<Feed>> loadAllFavorite() {
-        return db.loadFeeds();
+        return db.loadFeeds()
+                 .subscribeOn(Schedulers.io())
+                 .observeOn(AndroidSchedulers.mainThread());
     }
+
 
     public void loadFavorite(String id) {
         db.loadFeed(id);

@@ -1,21 +1,14 @@
 package com.eyow.daily.ui.favorite;
 
-import android.content.Context;
-import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
-
 import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.eyow.daily.BR;
 import com.eyow.daily.R;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.databinding.FeedListFooterBinding;
 import com.eyow.daily.databinding.ItemFavoriteBinding;
-
 import java.util.List;
 
 /**
@@ -27,18 +20,17 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     private static final int TYPE_ITEM = 30002;
     private List<Feed> feeds;
     private String footerTxt = "正在加载中";
-    private RecyclerItemView recyclers;
-    private Context context;
+    private RecyclerDelegate mDelegate;
 
 
-    public FavoriteAdapter(List<Feed> list) {
+    public FavoriteAdapter(List<Feed> list, RecyclerDelegate delegate) {
         feeds = list;
+        mDelegate = delegate;
     }
 
 
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        context = parent.getContext();
         if (viewType == TYPE_ITEM) {
             ItemFavoriteBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
                     R.layout.item_favorite, parent, false);
@@ -57,7 +49,8 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         if (getItemViewType(position) == TYPE_ITEM) {
             final Feed feed = feeds.get(position);
             ItemFavoriteBinding binding = ((RecyclerViewHolder) holder).getViewDataBinding();
-            binding.layoutLeft.getLayoutParams().width = getScreenWidth(context);
+            binding.setPosition(position);
+            binding.setDelegate(mDelegate);
             binding.setVariable(BR.feed, feed);
             binding.executePendingBindings();
         } else if (getItemViewType(position) == TYPE_FOOTER) {
@@ -90,6 +83,7 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         notifyItemRemoved(position);
     }
 
+
     public void setData(List<Feed> pictures) {
         this.feeds = pictures;
         notifyDataSetChanged();
@@ -102,33 +96,16 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     }
 
 
+    public void selectItem(int position, boolean selected) {
+        Feed feed = feeds.get(position).setSelected(selected);
+        notifyItemChanged(position, feed);
+    }
+
+
     public void setFooterTxt(String footer) {
         this.footerTxt = footer;
     }
 
-
-    //关闭菜单
-    public void closeMenu() {
-        recyclers.closeMenu();
-        recyclers = null;
-
-    }
-
-    // 判断是否有菜单打开
-    public Boolean menuIsOpen() {
-        if (recyclers != null) {
-            return true;
-        }
-        return false;
-    }
-
-
-    // 在滑动视图上单击侦听器
-    public interface OnSlidingClickListener {
-        void onItemClick(View view, int position);
-
-        void onDeleteCilck(View view, int position);
-    }
 
     /**
      * 自定义ViewHolder
@@ -137,10 +114,12 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
         private final ItemFavoriteBinding binding;
 
+
         public RecyclerViewHolder(ItemFavoriteBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
+
 
         public ItemFavoriteBinding getViewDataBinding() {
             return binding;
@@ -151,22 +130,15 @@ public class FavoriteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
         private final FeedListFooterBinding binding;
 
+
         public FooterViewHolder(FeedListFooterBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
 
+
         public FeedListFooterBinding getViewDataBinding() {
             return binding;
         }
-    }
-
-    public int getScreenWidth(Context context) {
-        //窗口管理器
-        WindowManager windowManager = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
-        //显示度量
-        DisplayMetrics displayMetrics = new DisplayMetrics();
-        windowManager.getDefaultDisplay().getMetrics(displayMetrics);
-        return displayMetrics.widthPixels; //返回屏幕宽度像素
     }
 }

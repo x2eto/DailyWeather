@@ -8,7 +8,6 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.TypeConverters;
 
-
 import com.eyow.daily.data.local.converter.SiteConverter;
 import com.google.gson.annotations.SerializedName;
 
@@ -50,98 +49,135 @@ public class Feed implements Parcelable {
     public String title;
     public String uid;
     public String url;
+    @Ignore
+    public boolean selected;
+
 
     @NonNull
     public String getId() {
         return id;
     }
 
+
     public void setId(@NonNull String id) {
         this.id = id;
     }
+
 
     public String getContent() {
         return content;
     }
 
+
     public void setContent(String content) {
         this.content = content;
     }
+
 
     public long getCrawled() {
         return crawled;
     }
 
+
     public void setCrawled(long crawled) {
         this.crawled = crawled;
     }
+
 
     public String getCreated_at() {
         return created_at;
     }
 
+
     public void setCreated_at(String created_at) {
         this.created_at = created_at;
     }
+
 
     public boolean isDeleted() {
         return deleted;
     }
 
+
     public void setDeleted(boolean deleted) {
         this.deleted = deleted;
     }
+
 
     public String getPublished_at() {
         return published_at;
     }
 
+
     public void setPublished_at(String published_at) {
         this.published_at = published_at;
     }
+
 
     public String getRaw() {
         return raw;
     }
 
+
     public void setRaw(String raw) {
         this.raw = raw;
     }
+
 
     public Site getSite() {
         return site;
     }
 
+
     public void setSite(Site site) {
         this.site = site;
     }
+
 
     public String getTitle() {
         return title;
     }
 
+
     public void setTitle(String title) {
         this.title = title;
     }
+
 
     public String getUid() {
         return uid;
     }
 
+
     public void setUid(String uid) {
         this.uid = uid;
     }
+
 
     public String getUrl() {
         return url;
     }
 
+
     public void setUrl(String url) {
         this.url = url;
     }
 
+
+    public boolean isSelected() {
+        return selected;
+    }
+
+
+    public Feed setSelected(boolean selected) {
+        this.selected = selected;
+        return this;
+    }
+
+
     @Override
     public int describeContents() { return 0; }
+
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
@@ -158,7 +194,9 @@ public class Feed implements Parcelable {
         dest.writeString(this.url);
     }
 
+
     public Feed() {}
+
 
     @Ignore
     protected Feed(Parcel in) {
@@ -175,10 +213,12 @@ public class Feed implements Parcelable {
         this.url = in.readString();
     }
 
+
     @Ignore
     public static final Parcelable.Creator<Feed> CREATOR = new Creator<Feed>() {
         @Override
         public Feed createFromParcel(Parcel source) {return new Feed(source);}
+
 
         @Override
         public Feed[] newArray(int size) {return new Feed[size];}

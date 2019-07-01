@@ -4,38 +4,44 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
-
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
-
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
+import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.ActivityFavoriteBinding;
-
+import com.eyow.daily.ui.reading.FeedWebActivity;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import dagger.android.AndroidInjection;
 import java.util.ArrayList;
-
+import java.util.List;
 import javax.inject.Inject;
 
-import dagger.android.AndroidInjection;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-
-public class FavoriteActivity extends BaseActivity implements FavoriteAdapter.OnSlidingClickListener {
+public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
     private static final String TAG = "FavoriteActivity";
 
     @Inject
     ReadingRepository repository;
+    @Inject
+    Gson gson;
 
     private FavoriteAdapter adapter;
     private ActivityFavoriteBinding binding;
+    private boolean isLongClick;
+    private List<Feed> originalList;
+    private List<Feed> selectedList = new ArrayList<>();
 
 
     public static void start(Context context) {
         Intent intent = new Intent(context, FavoriteActivity.class);
         context.startActivity(intent);
     }
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,14 +53,16 @@ public class FavoriteActivity extends BaseActivity implements FavoriteAdapter.On
         initData();
     }
 
+
     private void initToolbar() {
         Toolbar toolbar = binding.toolbarFavorite;
         toolbar.setTitle("");
         bindToolbar(toolbar);
     }
 
+
     private void initView() {
-        adapter = new FavoriteAdapter(new ArrayList<>());
+        adapter = new FavoriteAdapter(new ArrayList<>(), this);
         binding.rvFavorite.setAdapter(adapter);
         binding.rvFavorite.setHasFixedSize(true);
         binding.srlFavorite.setOnRefreshListener(() -> {
@@ -64,30 +72,88 @@ public class FavoriteActivity extends BaseActivity implements FavoriteAdapter.On
         });
     }
 
+
     private void initData() {
         repository.loadAllFavorite()
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(feeds -> {
-                    Log.d(TAG, "accept: ");
-                    adapter.setData(feeds);
-                }, throwable -> Log.d(TAG, "accept: " + throwable.getMessage()));
+                  .subscribe(feeds -> {
+                      Log.d(TAG, "accept: ");
+                      originalList = gson.fromJson(gson.toJson(feeds), new TypeToken<List<Feed>>() {}.getType());
+                      adapter.setData(feeds);
+                  }, throwable -> Log.d(TAG, "accept: " + throwable.getMessage()));
     }
+
+
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        menu.findItem(R.id.app_bar_delete).setVisible(isLongClick);
+
+        return super.onPrepareOptionsMenu(menu);
+    }
+
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater menuInflater = getMenuInflater();
+        menuInflater.inflate(R.menu.menu_favorite, menu);
+        return true;
+    }
+
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.app_bar_delete:
+                showDeleteMenu(false);
+                selectedList.clear();
+                return true;
+            case android.R.id.home:
+                if (isLongClick) {
+                    showDeleteMenu(false);
+                    selectedList.clear();
+                    adapter.setData(originalList);
+                } else {
+                    onBackPressed();
+                }
+
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }
+
+
+    @Override public void onItemClick(int position, Feed feed) {
+        if (isLongClick) {
+            if (selectedList.contains(feed)) {
+                selectedList.remove(feed);
+                adapter.selectItem(position, false);
+            } else {
+                selectedList.add(feed);
+                adapter.selectItem(position, true);
+            }
+        } else {
+            Intent intent = FeedWebActivity.newIntent(this, feed, true);
+            startActivity(intent);
+        }
+    }
+
+
+    @Override public boolean onItemLongClick(int position, Feed feed) {
+        showDeleteMenu(true);
+        selectedList.add(feed);
+        adapter.selectItem(position, true);
+        return true;
+    }
+
+
+    private void showDeleteMenu(boolean b) {
+        isLongClick = b;
+        invalidateOptionsMenu();
+    }
+
 
     @Override
     public boolean canBack() {
         return true;
     }
-
-    @Override
-    public void onItemClick(View view, int position) {
-
-    }
-
-    @Override
-    public void onDeleteCilck(View view, int position) {
-
-    }
-
-
 }

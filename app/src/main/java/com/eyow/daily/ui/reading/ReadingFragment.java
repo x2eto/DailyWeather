@@ -6,33 +6,24 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
-
-
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseFragment;
 import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.FragmentReadingBinding;
-
-
-import java.util.ArrayList;
-import java.util.List;
-
-import javax.inject.Inject;
-import javax.inject.Singleton;
-
 import dagger.android.support.AndroidSupportInjection;
 import io.reactivex.Observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
+import java.util.ArrayList;
+import java.util.List;
+import javax.inject.Inject;
 
-@Singleton
 public class ReadingFragment extends BaseFragment implements ActionEvent {
     private static final String TAG = "ReadingFragment";
 
@@ -95,14 +86,7 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
                 }
             }
         };
-//        repository.loadChannel(category)
-//                .flatMap((Function<List<ChannelEntity>, ObservableSource<List<Feed>>>) channels -> {
-//                    channelList = channels;
-//                    Observable<List<Feed>> observa1 = repository.loadFeed(channels.get(1).id, currentPage);
-//                    Observable<List<Feed>> observa2 = repository.loadFeed(channels.get(2).id, currentPage);
-//                    return Observable.merge(observa1, observa2);
-//                })
-//                .subscribe(observerFeed);
+
 
         repository.loadChannel(category)
                 .flatMap((Function<List<ChannelEntity>, ObservableSource<ChannelEntity>>)

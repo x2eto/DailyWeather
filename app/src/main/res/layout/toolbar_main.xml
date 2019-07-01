@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:tools="http://schemas.android.com/tools">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+    <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar_reading"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
@@ -26,12 +26,11 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:id="@+id/logo"
-                    android:layout_height="20dp"
-                    android:layout_width="20dp"
+                    android:layout_height="28dp"
+                    android:layout_width="28dp"
                     android:background="@null"
-                    app:circleImage="@{@drawable/ic_logo}"
-                    tools:src="@android:color/black"/>
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/ic_launcher_round"/>
             </LinearLayout>
 
             <TextView
