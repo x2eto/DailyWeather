@@ -7,8 +7,11 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.widget.Toast;
+
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
+
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.remote.model.Feed;
@@ -17,9 +20,13 @@ import com.eyow.daily.databinding.ActivityFavoriteBinding;
 import com.eyow.daily.ui.reading.FeedWebActivity;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+
 import dagger.android.AndroidInjection;
+import io.reactivex.functions.Consumer;
+
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.inject.Inject;
 
 public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
@@ -75,18 +82,17 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
 
     private void initData() {
         repository.loadAllFavorite()
-                  .subscribe(feeds -> {
-                      Log.d(TAG, "accept: ");
-                      originalList = gson.fromJson(gson.toJson(feeds), new TypeToken<List<Feed>>() {}.getType());
-                      adapter.setData(feeds);
-                  }, throwable -> Log.d(TAG, "accept: " + throwable.getMessage()));
+                .subscribe(feeds -> {
+                    Log.d(TAG, "accept: ");
+                    originalList = gson.fromJson(gson.toJson(feeds), new TypeToken<List<Feed>>() {}.getType());
+                    adapter.setData(feeds);
+                }, throwable -> Log.d(TAG, "accept: " + throwable.getMessage()));
     }
 
 
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         menu.findItem(R.id.app_bar_delete).setVisible(isLongClick);
-
         return super.onPrepareOptionsMenu(menu);
     }
 
@@ -103,26 +109,42 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.app_bar_delete:
-                showDeleteMenu(false);
-                selectedList.clear();
+                onDelete();
                 return true;
             case android.R.id.home:
                 if (isLongClick) {
-                    showDeleteMenu(false);
-                    selectedList.clear();
-                    adapter.setData(originalList);
+                    restoreData();
                 } else {
                     onBackPressed();
                 }
-
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
         }
     }
 
+    private void restoreData() {
+        showDeleteMenu(false);
+        selectedList.clear();
+        adapter.setData(originalList);
+    }
 
-    @Override public void onItemClick(int position, Feed feed) {
+    private void onDelete() {
+        repository.deleteFeeds(selectedList).subscribe(integer -> {
+            if (integer > 0) {
+                selectedList.clear();
+                showDeleteMenu(false);
+            }
+        }, throwable -> toast("操作失败，请重试！"));
+    }
+
+    private void toast(String txt) {
+        Toast.makeText(FavoriteActivity.this, txt, Toast.LENGTH_SHORT).show();
+    }
+
+
+    @Override
+    public void onItemClick(int position, Feed feed) {
         if (isLongClick) {
             if (selectedList.contains(feed)) {
                 selectedList.remove(feed);
@@ -138,7 +160,8 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
     }
 
 
-    @Override public boolean onItemLongClick(int position, Feed feed) {
+    @Override
+    public boolean onItemLongClick(int position, Feed feed) {
         showDeleteMenu(true);
         selectedList.add(feed);
         adapter.selectItem(position, true);

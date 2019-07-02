@@ -13,14 +13,18 @@ import android.view.MenuItem;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.Toast;
+
 import androidx.databinding.DataBindingUtil;
+
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.ActivityFeedWebBinding;
 import com.eyow.daily.widget.ProgressWebView;
+
 import dagger.android.AndroidInjection;
+
 import javax.inject.Inject;
 
 public class FeedWebActivity extends BaseActivity {
@@ -139,7 +143,6 @@ public class FeedWebActivity extends BaseActivity {
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         menu.findItem(R.id.web_bar_favorite).setVisible(!isFavorite);
-
         return super.onPrepareOptionsMenu(menu);
     }
 
@@ -167,8 +170,8 @@ public class FeedWebActivity extends BaseActivity {
 
     private void onSaveDb() {
         repository.saveFavorite(feed)
-                  .subscribe(() -> toast("收藏成功！"),
-                          throwable -> toast("收藏失败！"));
+                .subscribe(() -> toast("收藏成功！"),
+                        throwable -> toast("收藏失败！"));
     }
 
     @Override

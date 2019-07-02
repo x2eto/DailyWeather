@@ -50,40 +50,40 @@
         <item name="overlapAnchor">true</item><!--这个属性设置为false，就能使得popup在Toolbar的下面显示-->
     </style>
 
-    <style name="Widget.Rebase" parent="android:Widget"/>
+    <style name="Widget.Daily" parent="android:Widget"/>
 
-    <style name="Widget.Rebase.MainPage"/>
+    <style name="Widget.Daily.MainPage"/>
 
-    <style name="Widget.Rebase.MainPage.Title">
+    <style name="Widget.Daily.MainPage.Title">
         <item name="android:layout_marginStart">10dp</item>
         <item name="android:textSize">18sp</item>
         <item name="android:textColor">@color/primaryText</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Widget.Rebase.Divider">
+    <style name="Widget.Daily.Divider">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1px</item>
         <item name="android:background">#E5E0E0</item>
     </style>
 
-    <style name="Widget.Rebase.FeedIcon">
+    <style name="Widget.Daily.FeedIcon">
         <item name="android:layout_margin">15dp</item>
     </style>
 
-    <style name="Widget.Rebase.CategoryName">
+    <style name="Widget.Daily.CategoryName">
         <item name="android:gravity">center</item>
         <item name="android:textSize">11dp</item>
         <item name="android:textColor">@color/secondaryText</item>
         <item name="android:singleLine">true</item>
     </style>
 
-    <style name="Widget.Rebase.FeedTime"
-        parent="Widget.Rebase.CategoryName">
+    <style name="Widget.Daily.FeedTime"
+        parent="Widget.Daily.CategoryName">
         <item name="android:layout_marginStart">8dp</item>
     </style>
 
-    <style name="Widget.Rebase.FeedTitle">
+    <style name="Widget.Daily.FeedTitle">
         <item name="android:layout_marginEnd">15dp</item>
         <item name="android:paddingBottom">18dp</item>
         <item name="android:textSize">14dp</item>

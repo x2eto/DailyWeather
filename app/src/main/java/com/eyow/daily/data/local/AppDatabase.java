@@ -46,6 +46,7 @@ import java.util.List;
 
 import io.reactivex.Completable;
 import io.reactivex.Flowable;
+import io.reactivex.Single;
 
 @Database(entities = {
         Feed.class,
@@ -131,13 +132,11 @@ public abstract class AppDatabase extends RoomDatabase {
 
     public Completable insertFeed(Feed feed) {
         return sInstance.feedDao().insert(feed);
-//        executor.diskIO().execute(() -> {
-//            sInstance.runInTransaction(() -> {
-//                sInstance.feedDao().insert(feed);
-//            });
-//        });
     }
 
+    public Single<Integer> deleteFeeds(List<Feed> feeds) {
+        return sInstance.feedDao().deleteAll(feeds);
+    }
     public Flowable<Feed> loadFeed(String id) {
         return sInstance.feedDao().getFeedById(id);
     }

@@ -23,6 +23,7 @@ import javax.inject.Singleton;
 import io.reactivex.Completable;
 import io.reactivex.Flowable;
 import io.reactivex.Observable;
+import io.reactivex.Single;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import okhttp3.OkHttpClient;
@@ -88,9 +89,9 @@ public class ReadingRepository {
             @Override
             protected Observable<Resource<List<CategoryEntity>>> createCall() {
                 return readingService.getReadCategories()
-                                     .flatMap(categories -> Observable.just(categories == null
-                                                                            ? Resource.error("", new ArrayList())
-                                                                            : Resource.success(categories)));
+                        .flatMap(categories -> Observable.just(categories == null
+                                ? Resource.error("", new ArrayList())
+                                : Resource.success(categories)));
             }
         }.getAsObservable();
     }
@@ -101,8 +102,8 @@ public class ReadingRepository {
      */
     public Observable<List<ChannelEntity>> loadChannel(String category) {
         return readingService.getSubCategory(category)
-                             .subscribeOn(Schedulers.io())
-                             .observeOn(AndroidSchedulers.mainThread());
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
 
@@ -131,9 +132,9 @@ public class ReadingRepository {
             @Override
             protected Observable<Resource<List<ChannelEntity>>> createCall() {
                 return readingService.getSubCategory(category)
-                                     .flatMap(channels -> Observable.just(channels == null
-                                                                          ? Resource.error("", new ArrayList())
-                                                                          : Resource.success(channels)));
+                        .flatMap(channels -> Observable.just(channels == null
+                                ? Resource.error("", new ArrayList())
+                                : Resource.success(channels)));
             }
         }.getAsObservable();
     }
@@ -144,22 +145,27 @@ public class ReadingRepository {
      */
     public Observable<List<Feed>> loadFeed(String id, int page) {
         return readingService.getFeed(id, page)
-                             .subscribeOn(Schedulers.io())
-                             .observeOn(AndroidSchedulers.mainThread());
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
 
     public Completable saveFavorite(Feed feed) {
         return db.insertFeed(feed)
-                 .subscribeOn(Schedulers.io())
-                 .observeOn(AndroidSchedulers.mainThread());
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
+    public Single<Integer> deleteFeeds(List<Feed> feeds) {
+        return db.deleteFeeds(feeds)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
 
     public Flowable<List<Feed>> loadAllFavorite() {
         return db.loadFeeds()
-                 .subscribeOn(Schedulers.io())
-                 .observeOn(AndroidSchedulers.mainThread());
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
 

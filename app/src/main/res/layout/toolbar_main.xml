@@ -35,7 +35,7 @@
 
             <TextView
                 android:id="@android:id/title"
-                style="@style/Widget.Rebase.MainPage.Title"
+                style="@style/Widget.Daily.MainPage.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.28"

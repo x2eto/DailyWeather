@@ -30,7 +30,7 @@
 
         <LinearLayout
             android:id="@+id/icon"
-            style="@style/Widget.Rebase.FeedIcon"
+            style="@style/Widget.Daily.FeedIcon"
             android:layout_width="25dp"
             android:layout_height="25dp"
             android:background="@drawable/shape_round_gray"
@@ -45,7 +45,7 @@
 
         <TextView
             android:id="@+id/category_name"
-            style="@style/Widget.Rebase.CategoryName"
+            style="@style/Widget.Daily.CategoryName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignTop="@+id/icon"
@@ -56,7 +56,7 @@
 
         <TextView
             android:id="@+id/published_at"
-            style="@style/Widget.Rebase.FeedTime"
+            style="@style/Widget.Daily.FeedTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignTop="@id/category_name"
@@ -67,7 +67,7 @@
 
         <TextView
             android:id="@id/title"
-            style="@style/Widget.Rebase.FeedTitle"
+            style="@style/Widget.Daily.FeedTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/category_name"
@@ -76,7 +76,7 @@
             tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务"/>
 
         <View
-            style="@style/Widget.Rebase.Divider"
+            style="@style/Widget.Daily.Divider"
             android:layout_alignParentBottom="true"/>
 
     </RelativeLayout>
