@@ -2,11 +2,13 @@ package com.eyow.weather;
 
 import android.content.Intent;
 import android.os.Bundle;
+
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
+
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.local.AppDatabase;
 import com.eyow.weather.ui.about.AboutActivity;
@@ -16,10 +18,12 @@ import com.eyow.weather.ui.pictures.PicturesActivity;
 import com.eyow.weather.ui.setting.SettingsActivity;
 import com.eyow.weather.utils.ActivityUtils;
 import com.google.android.material.navigation.NavigationView;
+
 import dagger.android.AndroidInjection;
 import dagger.android.AndroidInjector;
 import dagger.android.DispatchingAndroidInjector;
 import dagger.android.support.HasSupportFragmentInjector;
+
 import javax.inject.Inject;
 
 
@@ -89,10 +93,6 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
                 case R.id.nav_picture:
                     //  图片
                     startActivity(new Intent(MainActivity.this, PicturesActivity.class));
-                    break;
-                case R.id.nav_weather:
-                    //  天气
-                    //startActivity(new Intent(MainActivity.this, WeatherActivity.class));
                     break;
                 case R.id.nav_set:
                     startActivity(new Intent(MainActivity.this, SettingsActivity.class));

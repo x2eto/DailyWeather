@@ -3,7 +3,6 @@ package com.eyow.weather.di.module;
 import android.app.Application;
 
 import com.eyow.weather.data.remote.api.GankApi;
-import com.eyow.weather.data.remote.api.ReadingApi;
 import com.eyow.weather.data.remote.api.UnsplashApi;
 import com.eyow.weather.utils.AppExecutors;
 import com.google.gson.Gson;
@@ -86,10 +85,5 @@ public class ApiModule {
         return retrofit.create(GankApi.class);
     }
 
-    @Provides
-    @Singleton
-    ReadingApi provideReadingApiService(Retrofit retrofit) {
-        return retrofit.create(ReadingApi.class);
-    }
 
 }
