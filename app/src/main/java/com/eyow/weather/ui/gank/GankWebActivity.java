@@ -24,6 +24,8 @@ import androidx.databinding.DataBindingUtil;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
@@ -143,6 +145,13 @@ public class GankWebActivity extends BaseActivity {
         super.onResume();
     }
 
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater=getMenuInflater();
+        inflater.inflate(R.menu.menu_web,menu);
+        return true;
+    }
 
     @Override
     public boolean canBack() {

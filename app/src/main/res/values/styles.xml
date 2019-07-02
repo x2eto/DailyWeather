@@ -51,61 +51,9 @@
         <item name="overlapAnchor">false</item><!--这个属性设置为false，就能使得popup在Toolbar的下面显示-->
     </style>
 
-    <style name="AppTheme.Fullscreen"
-        parent="AppTheme">
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:windowContentOverlay">@null</item>
-    </style>
-
     <style name="CollapsingToolbarTitleStyle"
         parent="@android:style/TextAppearance">
         <item name="android:textColor">@android:color/transparent</item>
     </style>
 
-    <style name="Widget.Rebase" parent="android:Widget"/>
-
-    <style name="Widget.Rebase.MainPage"/>
-
-    <style name="Widget.Rebase.MainPage.Logo">
-        <item name="android:layout_width">20dp</item>
-        <item name="android:layout_height">20dp</item>
-    </style>
-
-    <style name="Widget.Rebase.MainPage.Title">
-        <item name="android:layout_marginStart">10dp</item>
-        <item name="android:textSize">18sp</item>
-        <item name="android:textColor">@color/primaryText</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
-    <style name="Widget.Rebase.Divider">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">1px</item>
-        <item name="android:background">#E5E0E0</item>
-    </style>
-
-    <style name="Widget.Rebase.FeedIcon">
-        <item name="android:layout_margin">15dp</item>
-    </style>
-
-    <style name="Widget.Rebase.CategoryName">
-        <item name="android:gravity">center</item>
-        <item name="android:textSize">11dp</item>
-        <item name="android:textColor">@color/secondaryText</item>
-        <item name="android:singleLine">true</item>
-    </style>
-
-    <style name="Widget.Rebase.FeedTime"
-        parent="Widget.Rebase.CategoryName">
-        <item name="android:layout_marginStart">8dp</item>
-    </style>
-
-    <style name="Widget.Rebase.FeedTitle">
-        <item name="android:layout_marginEnd">15dp</item>
-        <item name="android:paddingBottom">18dp</item>
-        <item name="android:textSize">14dp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:maxLines">12</item>
-        <item name="android:textColor">@color/primaryText</item>
-    </style>
 </resources>
