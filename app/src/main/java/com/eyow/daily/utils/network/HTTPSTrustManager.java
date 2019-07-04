@@ -26,7 +26,7 @@ import javax.net.ssl.X509TrustManager;
 public class HTTPSTrustManager implements X509TrustManager {
 
     private static final X509Certificate[] ACCEPTED_ISSUERS
-            = new X509Certificate[] {};
+            = new X509Certificate[]{};
 
 
     @Override
@@ -53,8 +53,8 @@ public class HTTPSTrustManager implements X509TrustManager {
     public static SSLSocketFactory allowAllSSLSocketFactory() {
         SSLSocketFactory sslSocketFactory = null;
         try {
-            SSLContext sc= SSLContext.getInstance("TLS");
-            sc.init(null, new TrustManager[] { new X509TrustManager() {
+            SSLContext sc = SSLContext.getInstance("TLS");
+            sc.init(null, new TrustManager[]{new X509TrustManager() {
                 @Override
                 public void checkClientTrusted(X509Certificate[] chain, String authType)
                         throws CertificateException {
@@ -73,7 +73,7 @@ public class HTTPSTrustManager implements X509TrustManager {
                 public X509Certificate[] getAcceptedIssuers() {
                     return ACCEPTED_ISSUERS;
                 }
-            } }, new SecureRandom());
+            }}, new SecureRandom());
             sslSocketFactory = sc.getSocketFactory();
         } catch (NoSuchAlgorithmException e) {
             e.printStackTrace();

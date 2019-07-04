@@ -48,14 +48,14 @@
             tools:text="利器"/>
 
         <TextView
-            android:id="@+id/published_at"
+            android:id="@+id/publishedAt"
             style="@style/Widget.Daily.FeedTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignTop="@id/category_name"
             android:layout_alignBottom="@id/category_name"
             android:layout_toEndOf="@id/category_name"
-            app:prettyTime="@{feed.published_at}"
+            app:prettyTime="@{feed.publishedAt}"
             tools:text="1 小时前"/>
 
         <TextView

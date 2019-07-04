@@ -40,9 +40,11 @@ public class Feed implements Parcelable {
     @Ignore
     public Object cover;
     public long crawled;
-    public String created_at;
+    @SerializedName("created_at")
+    public String createdAt;
     public boolean deleted;
-    public String published_at;
+    @SerializedName("published_at")
+    public String publishedAt;
     public String raw;
     @TypeConverters(SiteConverter.class)
     public Site site;
@@ -84,13 +86,13 @@ public class Feed implements Parcelable {
     }
 
 
-    public String getCreated_at() {
-        return created_at;
+    public String getCreatedAt() {
+        return createdAt;
     }
 
 
-    public void setCreated_at(String created_at) {
-        this.created_at = created_at;
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
     }
 
 
@@ -104,13 +106,13 @@ public class Feed implements Parcelable {
     }
 
 
-    public String getPublished_at() {
-        return published_at;
+    public String getPublishedAt() {
+        return publishedAt;
     }
 
 
-    public void setPublished_at(String published_at) {
-        this.published_at = published_at;
+    public void setPublishedAt(String publishedAt) {
+        this.publishedAt = publishedAt;
     }
 
 
@@ -184,9 +186,9 @@ public class Feed implements Parcelable {
         dest.writeString(this.id);
         dest.writeString(this.content);
         dest.writeLong(this.crawled);
-        dest.writeString(this.created_at);
+        dest.writeString(this.createdAt);
         dest.writeByte(this.deleted ? (byte) 1 : (byte) 0);
-        dest.writeString(this.published_at);
+        dest.writeString(this.publishedAt);
         dest.writeString(this.raw);
         dest.writeParcelable(this.site, flags);
         dest.writeString(this.title);
@@ -203,9 +205,9 @@ public class Feed implements Parcelable {
         this.id = in.readString();
         this.content = in.readString();
         this.crawled = in.readLong();
-        this.created_at = in.readString();
+        this.createdAt = in.readString();
         this.deleted = in.readByte() != 0;
-        this.published_at = in.readString();
+        this.publishedAt = in.readString();
         this.raw = in.readString();
         this.site = in.readParcelable(Site.class.getClassLoader());
         this.title = in.readString();

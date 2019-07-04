@@ -9,7 +9,6 @@ import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-import static com.eyow.daily.utils.network.HttpHelper.BASE_URL;
 
 
 /**
@@ -17,6 +16,7 @@ import static com.eyow.daily.utils.network.HttpHelper.BASE_URL;
  */
 
 public class ServiceFactory {
+    public static final String BASE_URL = "http://apis.baidu.com/";
 
     private static final int DEFAULT_TIMEOUT = 30;
     private static ServiceFactory mInstance;

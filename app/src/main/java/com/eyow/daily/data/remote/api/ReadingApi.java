@@ -1,9 +1,9 @@
 package com.eyow.daily.data.remote.api;
 
 
-
 import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.local.entity.ChannelEntity;
+import com.eyow.daily.data.remote.model.Article;
 import com.eyow.daily.data.remote.model.Feed;
 
 import java.util.List;
@@ -24,4 +24,8 @@ public interface ReadingApi {
 
     @GET("api/xiandu/data/id/{id}/count/5/page/{page}")
     Observable<List<Feed>> getFeed(@Path("id") String id, @Path("page") int page);
+
+    @GET("api/data/{type}/10/{page}")
+    Observable<List<Article>> getCategoryData(@Path("type") String type, @Path("page") int page);
+
 }

@@ -51,9 +51,7 @@ public class HttpClientFactory {
                 .connectTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS)
                 .writeTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS)
                 .readTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS);
-        //if (BuildConfig.DEBUG) {
-        //    builder.addNetworkInterceptor(new StethoInterceptor());
-        //}
+
     }
 
 

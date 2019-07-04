@@ -21,11 +21,11 @@ import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-import static com.eyow.daily.utils.network.HttpHelper.BASE_URL;
-
 
 @Module
 public class ApiModule {
+
+    public static final String BASE_URL = "http://apis.baidu.com/";
 
     @Provides
     @Singleton
