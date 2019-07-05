@@ -58,7 +58,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
 
 
     private void initData() {
-        repository.loadCategory().subscribe(resource -> {
+        repository.loadCategory(false).subscribe(resource -> {
             if (resource.isLoaded()) {
                 initViewPager(resource.data);
                 initTabLayout();

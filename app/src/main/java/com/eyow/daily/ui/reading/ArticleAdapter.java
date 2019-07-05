@@ -57,7 +57,7 @@ public class ArticleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             binding.executePendingBindings();
         } else if (getItemViewType(position) == TYPE_FOOTER) {
             FeedListFooterBinding binding = ((FooterViewHolder) holder).getViewDataBinding();
-            binding.setVariable(BR.footText, getItemCount() > 10 ? footerTxt : "");
+            binding.setVariable(BR.footText, getItemCount() > 20 ? footerTxt : "");
             binding.executePendingBindings();
         }
     }

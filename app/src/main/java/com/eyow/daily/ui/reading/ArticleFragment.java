@@ -61,7 +61,7 @@ public class ArticleFragment extends BaseFragment implements ActionEvent<Article
 
     private void fetchData(int pageNumber, boolean isLoadMore) {
         currentPage = pageNumber;
-        repository.loadArticles(Constants.categories[0], pageNumber).subscribe(new Observer<List<Article>>() {
+        repository.loadArticles(category, pageNumber).subscribe(new Observer<List<Article>>() {
             @Override
             public void onSubscribe(Disposable d) {
 

@@ -2,6 +2,7 @@ package com.eyow.daily.data.repository;
 
 import androidx.annotation.NonNull;
 
+import com.eyow.daily.Constants;
 import com.eyow.daily.data.NetworkBoundResource;
 import com.eyow.daily.data.Resource;
 import com.eyow.daily.data.local.AppDatabase;
@@ -17,6 +18,7 @@ import com.google.gson.GsonBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -66,7 +68,7 @@ public class ReadingRepository {
     /**
      * 获取主分类
      */
-    public Observable<Resource<List<CategoryEntity>>> loadCategory() {
+    public Observable<Resource<List<CategoryEntity>>> loadCategory(boolean isFeed) {
         return new NetworkBoundResource<List<CategoryEntity>, List<CategoryEntity>>() {
             @Override
             protected void saveCallResult(@NonNull List<CategoryEntity> item) {
@@ -90,10 +92,11 @@ public class ReadingRepository {
             @NonNull
             @Override
             protected Observable<Resource<List<CategoryEntity>>> createCall() {
-                return readingService.getReadCategories()
+                return isFeed ? readingService.getReadCategories()
                         .flatMap(categories -> Observable.just(categories == null
                                 ? Resource.error("", new ArrayList())
-                                : Resource.success(categories)));
+                                : Resource.success(categories)))
+                        : Observable.just(Resource.success(createCategories()));
             }
         }.getAsObservable();
     }
@@ -175,5 +178,18 @@ public class ReadingRepository {
         return readingService.getCategoryData(type, page)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    private List<CategoryEntity> createCategories() {
+        List<CategoryEntity> list = new ArrayList<>();
+        for (String s : Constants.categories) {
+            CategoryEntity category = new CategoryEntity();
+            category.id = UUID.randomUUID().toString();
+            category.name = s;
+            category.enName = s;
+            category.rank = 0;
+            list.add(category);
+        }
+        return list;
     }
 }
