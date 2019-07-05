@@ -10,4 +10,7 @@ public abstract class ReadingModule {
     @ContributesAndroidInjector
     abstract ReadingFragment contributeReadingFragment();
 
+    @ContributesAndroidInjector
+    abstract ArticleFragment contributeArticleFragment();
+
 }

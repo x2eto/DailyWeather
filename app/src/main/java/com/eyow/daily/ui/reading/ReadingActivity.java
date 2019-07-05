@@ -107,7 +107,8 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
 
         @Override
         public Fragment getItem(int position) {
-            return ReadingFragment.newInstance(categories.get(position).enName);
+//            return ReadingFragment.newInstance(categories.get(position).enName);
+            return ArticleFragment.newInstance(categories.get(position).enName);
         }
 
 

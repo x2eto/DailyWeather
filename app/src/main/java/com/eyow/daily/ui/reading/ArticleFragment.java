@@ -1,0 +1,121 @@
+package com.eyow.daily.ui.reading;
+
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.Nullable;
+import androidx.databinding.DataBindingUtil;
+
+import com.eyow.daily.Constants;
+import com.eyow.daily.R;
+import com.eyow.daily.base.BaseFragment;
+import com.eyow.daily.data.remote.model.Article;
+import com.eyow.daily.data.remote.model.Feed;
+import com.eyow.daily.data.repository.ReadingRepository;
+import com.eyow.daily.databinding.FragmentArticleBinding;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.inject.Inject;
+
+import dagger.android.support.AndroidSupportInjection;
+import io.reactivex.Observer;
+import io.reactivex.disposables.Disposable;
+
+
+public class ArticleFragment extends BaseFragment implements ActionEvent {
+
+    private static final String TAG = "ArticleFragment";
+
+    private static final String ARG_CATEGORY = "arg_category";
+
+    @Inject
+    ReadingRepository repository;
+
+    private int currentPage = 1;
+    private String category;
+    private ArticleAdapter adapter;
+    private FragmentArticleBinding binding;
+    private List<Article> preArticles = new ArrayList<>();
+
+
+    public static ArticleFragment newInstance(String category) {
+        ArticleFragment fragment = new ArticleFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(ARG_CATEGORY, category);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        AndroidSupportInjection.inject(this);
+        category = getArguments().getString(ARG_CATEGORY);
+    }
+
+    private void fetchData() {
+        repository.loadArticles(Constants.categories[0], currentPage).subscribe(new Observer<List<Article>>() {
+            @Override
+            public void onSubscribe(Disposable d) {
+
+            }
+
+            @Override
+            public void onNext(List<Article> articles) {
+                adapter.setData(articles);
+            }
+
+            @Override
+            public void onError(Throwable e) {
+
+            }
+
+            @Override
+            public void onComplete() {
+                if (binding.srlArticle.isRefreshing()) {
+                    binding.srlArticle.setRefreshing(false);
+                }
+            }
+        });
+    }
+
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_article, container, false);
+        adapter = new ArticleAdapter(new ArrayList<>(), this);
+        EndlessOnScrollListener listener = new EndlessOnScrollListener(this);
+        binding.rvArticle.setAdapter(adapter);
+        binding.rvArticle.setHasFixedSize(true);
+        binding.rvArticle.addOnScrollListener(listener);
+        binding.srlArticle.setOnRefreshListener(() -> {
+            currentPage = 1;
+            preArticles.clear();
+            fetchData();
+        });
+        return binding.getRoot();
+    }
+
+    @Override
+    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+        currentPage = 1;
+        preArticles.clear();
+        fetchData();
+    }
+    @Override
+    public void onItemClick(Feed feed) {
+
+    }
+
+    @Override
+    public void onLoadMore() {
+
+    }
+}

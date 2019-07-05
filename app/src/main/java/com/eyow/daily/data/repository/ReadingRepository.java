@@ -8,6 +8,7 @@ import com.eyow.daily.data.local.AppDatabase;
 import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.remote.api.ReadingApi;
+import com.eyow.daily.data.remote.model.Article;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.utils.ResponseTypeAdapterFactory;
 import com.google.gson.FieldNamingPolicy;
@@ -30,6 +31,7 @@ import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
+import retrofit2.http.Path;
 
 import static com.eyow.daily.Constants.XIANDU_BASE_URL;
 
@@ -169,7 +171,9 @@ public class ReadingRepository {
     }
 
 
-    public void loadFavorite(String id) {
-        db.loadFeed(id);
+    public Observable<List<Article>> loadArticles(String type, int page) {
+        return readingService.getCategoryData(type, page)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 }

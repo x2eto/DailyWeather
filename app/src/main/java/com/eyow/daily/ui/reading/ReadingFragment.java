@@ -6,22 +6,27 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
+
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseFragment;
 import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.FragmentReadingBinding;
+
 import dagger.android.support.AndroidSupportInjection;
 import io.reactivex.Observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
+
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.inject.Inject;
 
 public class ReadingFragment extends BaseFragment implements ActionEvent {
@@ -37,7 +42,7 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
     private FeedsAdapter adapter;
     private List<ChannelEntity> channelList;
     private FragmentReadingBinding binding;
-    private List<Feed> preFeeds;
+    private List<Feed> preFeeds = new ArrayList<>();
 
 
     public static ReadingFragment newInstance(String category) {
@@ -110,7 +115,7 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
         binding.rvReading.addOnScrollListener(listener);
         binding.srlReading.setOnRefreshListener(() -> {
             currentPage = 1;
-            preFeeds = new ArrayList<>();
+            preFeeds.clear();
             fetchData();
         });
         return binding.getRoot();
@@ -121,7 +126,7 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         currentPage = 1;
-        preFeeds = new ArrayList<>();
+        preFeeds.clear();
         fetchData();
     }
 
@@ -137,12 +142,8 @@ public class ReadingFragment extends BaseFragment implements ActionEvent {
     public void onLoadMore() {
         currentPage = currentPage + 1;
         Observable.fromIterable(channelList)
-                .flatMap(new Function<ChannelEntity, ObservableSource<List<Feed>>>() {
-                    @Override
-                    public ObservableSource<List<Feed>> apply(ChannelEntity channel) throws Exception {
-                        return repository.loadFeed(channel.id, currentPage);
-                    }
-                })
+                .flatMap((Function<ChannelEntity, ObservableSource<List<Feed>>>)
+                        channel -> repository.loadFeed(channel.id, currentPage))
                 .subscribe(new Observer<List<Feed>>() {
                     @Override
                     public void onSubscribe(Disposable d) {

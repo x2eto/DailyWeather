@@ -137,9 +137,7 @@ public abstract class AppDatabase extends RoomDatabase {
     public Single<Integer> deleteFeeds(List<Feed> feeds) {
         return sInstance.feedDao().deleteAll(feeds);
     }
-    public Flowable<Feed> loadFeed(String id) {
-        return sInstance.feedDao().getFeedById(id);
-    }
+
 
     public Flowable<List<Feed>> loadFeeds() {
         return sInstance.feedDao().getAll();
