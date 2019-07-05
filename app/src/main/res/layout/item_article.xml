@@ -15,7 +15,7 @@
     </data>
 
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/shape_list_divider"
@@ -29,6 +29,7 @@
             android:layout_height="25dp"
             android:background="@drawable/shape_round_gray"
             android:gravity="center"
+            app:layout_constraintHorizontal_chainStyle="spread_inside"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -39,44 +40,40 @@
                 tools:text="A" />
         </LinearLayout>
 
+
         <TextView
             android:id="@+id/who"
             style="@style/Widget.Daily.CategoryName"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:singleLine="true"
+            android:layout_alignTop="@+id/icon"
+            android:layout_alignBottom="@id/icon"
+            android:layout_toEndOf="@+id/icon"
             android:text="@{article.who}"
-            app:layout_constraintLeft_toRightOf="@id/icon"
-            app:layout_constraintTop_toTopOf="parent"
             tools:text="发布者" />
 
         <TextView
             android:id="@+id/publishedAt"
             style="@style/Widget.Daily.FeedTime"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:singleLine="true"
-            app:layout_constraintLeft_toRightOf="@id/who"
-            app:layout_constraintTop_toTopOf="parent"
+            android:layout_alignTop="@id/who"
+            android:layout_alignBottom="@id/who"
+            android:layout_toEndOf="@id/who"
             app:prettyTime="@{article.publishedAt}"
             tools:text="发布时间" />
 
         <TextView
             android:id="@+id/desc"
             style="@style/Widget.Daily.FeedTitle"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="15dp"
+            android:layout_below="@id/who"
+            android:layout_alignStart="@id/who"
             android:text="@{article.desc}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toRightOf="@id/icon"
-            app:layout_constraintTop_toBottomOf="@id/desc"
-            tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务" />
+            tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务清空垃圾邮件后，他们用邮箱订阅了这些有用的服务" />
 
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
 
 
 </layout>
