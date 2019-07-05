@@ -7,23 +7,23 @@
 
         <variable
             name="feed"
-            type="com.eyow.daily.data.remote.model.Feed"/>
+            type="com.eyow.daily.data.remote.model.Feed" />
 
         <variable
             name="delegate"
-            type="com.eyow.daily.ui.reading.ActionEvent"/>
+            type="com.eyow.daily.ui.reading.ActionEvent" />
     </data>
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@drawable/shape_list_divider"
         android:clickable="true"
         android:onClick="@{()-> delegate.onItemClick(feed)}">
 
         <LinearLayout
-            style="@style/Widget.Daily.FeedIcon"
             android:id="@+id/icon"
+            style="@style/Widget.Daily.FeedIcon"
             android:layout_width="25dp"
             android:layout_height="25dp"
             android:background="@drawable/shape_round_gray"
@@ -33,7 +33,7 @@
                 android:layout_width="23dp"
                 android:layout_height="23dp"
                 app:circleUrl="@{feed.site.icon}"
-                tools:src="@android:color/black"/>
+                tools:src="@android:color/black" />
         </LinearLayout>
 
         <TextView
@@ -45,7 +45,7 @@
             android:layout_alignBottom="@id/icon"
             android:layout_toEndOf="@+id/icon"
             android:text="@{feed.site.name}"
-            tools:text="利器"/>
+            tools:text="利器" />
 
         <TextView
             android:id="@+id/publishedAt"
@@ -56,7 +56,7 @@
             android:layout_alignBottom="@id/category_name"
             android:layout_toEndOf="@id/category_name"
             app:prettyTime="@{feed.publishedAt}"
-            tools:text="1 小时前"/>
+            tools:text="1 小时前" />
 
         <TextView
             android:id="@id/title"
@@ -66,11 +66,8 @@
             android:layout_below="@id/category_name"
             android:layout_alignStart="@id/category_name"
             android:text="@{feed.title}"
-            tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务"/>
+            tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务" />
 
-        <View
-            style="@style/Widget.Daily.Divider"
-            android:layout_alignParentBottom="true"/>
 
     </RelativeLayout>
 

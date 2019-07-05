@@ -29,7 +29,7 @@ import java.util.List;
 
 import javax.inject.Inject;
 
-public class ReadingFragment extends BaseFragment implements ActionEvent {
+public class ReadingFragment extends BaseFragment implements ActionEvent<Feed> {
     private static final String TAG = "ReadingFragment";
 
     private static final String ARG_CATEGORY = "arg_category";

@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
@@ -13,7 +14,6 @@ import com.eyow.daily.Constants;
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseFragment;
 import com.eyow.daily.data.remote.model.Article;
-import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.FragmentArticleBinding;
 
@@ -27,11 +27,12 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 
 
-public class ArticleFragment extends BaseFragment implements ActionEvent {
+public class ArticleFragment extends BaseFragment implements ActionEvent<Article> {
 
     private static final String TAG = "ArticleFragment";
 
     private static final String ARG_CATEGORY = "arg_category";
+    private static final int INITIAL_PAGE = 1;
 
     @Inject
     ReadingRepository repository;
@@ -40,7 +41,6 @@ public class ArticleFragment extends BaseFragment implements ActionEvent {
     private String category;
     private ArticleAdapter adapter;
     private FragmentArticleBinding binding;
-    private List<Article> preArticles = new ArrayList<>();
 
 
     public static ArticleFragment newInstance(String category) {
@@ -59,8 +59,9 @@ public class ArticleFragment extends BaseFragment implements ActionEvent {
         category = getArguments().getString(ARG_CATEGORY);
     }
 
-    private void fetchData() {
-        repository.loadArticles(Constants.categories[0], currentPage).subscribe(new Observer<List<Article>>() {
+    private void fetchData(int pageNumber, boolean isLoadMore) {
+        currentPage = pageNumber;
+        repository.loadArticles(Constants.categories[0], pageNumber).subscribe(new Observer<List<Article>>() {
             @Override
             public void onSubscribe(Disposable d) {
 
@@ -68,7 +69,11 @@ public class ArticleFragment extends BaseFragment implements ActionEvent {
 
             @Override
             public void onNext(List<Article> articles) {
-                adapter.setData(articles);
+                if (isLoadMore) {
+                    adapter.addData(articles);
+                } else {
+                    adapter.setData(articles);
+                }
             }
 
             @Override
@@ -95,9 +100,7 @@ public class ArticleFragment extends BaseFragment implements ActionEvent {
         binding.rvArticle.setHasFixedSize(true);
         binding.rvArticle.addOnScrollListener(listener);
         binding.srlArticle.setOnRefreshListener(() -> {
-            currentPage = 1;
-            preArticles.clear();
-            fetchData();
+            fetchData(INITIAL_PAGE, false);
         });
         return binding.getRoot();
     }
@@ -105,17 +108,16 @@ public class ArticleFragment extends BaseFragment implements ActionEvent {
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
-        currentPage = 1;
-        preArticles.clear();
-        fetchData();
+        fetchData(INITIAL_PAGE, false);
     }
-    @Override
-    public void onItemClick(Feed feed) {
 
+    @Override
+    public void onItemClick(Article article) {
+        Toast.makeText(getContext(), article.who != null ? article.who : "测试", Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void onLoadMore() {
-
+        fetchData(currentPage + 1, true);
     }
 }

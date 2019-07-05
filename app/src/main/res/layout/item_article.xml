@@ -20,7 +20,8 @@
         android:layout_height="wrap_content"
         android:background="@drawable/shape_list_divider"
         android:clickable="true"
-        android:foreground="?android:attr/selectableItemBackground">
+        android:foreground="?android:attr/selectableItemBackground"
+        android:onClick="@{()-> delegate.onItemClick(article)}">
 
         <LinearLayout
             android:id="@+id/icon"
@@ -36,7 +37,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="A"
+                app:indexUpperText="@{article.who}"
                 tools:text="A" />
         </LinearLayout>
 
@@ -70,7 +71,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/who"
             android:layout_alignStart="@id/who"
-            android:text="@{article.desc}"
+            android:text="@{article.title}"
             tools:text="清空垃圾邮件后，他们用邮箱订阅了这些有用的服务清空垃圾邮件后，他们用邮箱订阅了这些有用的服务" />
 
     </RelativeLayout>

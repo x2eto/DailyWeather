@@ -59,6 +59,15 @@ public class DataBindingAdapter {
                 .into(view);
     }
 
+    @BindingAdapter("indexUpperText")
+    public static void indexUpperText(TextView view, String txt) {
+        if (txt != null) {
+            String word = txt.trim().substring(0, 1).toUpperCase();
+            view.setText(word);
+        }
+    }
+
+
 
     @BindingAdapter({"android:layout_height"})
     public static void setLayoutParams(ImageView view, int height) {

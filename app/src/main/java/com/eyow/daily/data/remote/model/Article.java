@@ -29,7 +29,7 @@ public class Article {
     @SerializedName("createdAt")
     public String createdAt;
     @SerializedName("desc")
-    public String desc;
+    public String title;
     @SerializedName("publishedAt")
     public String publishedAt;
     @SerializedName("source")
@@ -42,4 +42,18 @@ public class Article {
     public boolean used;
     @SerializedName("who")
     public String who;
+    public String icon;
+
+    public Article() {}
+
+    public Article(@NonNull Feed feed) {
+        if (feed != null) {
+            this.id = feed.id;
+            this.title = feed.title;
+            this.publishedAt = feed.publishedAt;
+            this.url = feed.url;
+            this.icon = feed.site.icon;
+            this.who = feed.site.name;
+        }
+    }
 }
