@@ -9,6 +9,8 @@ import com.eyow.daily.R;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.databinding.FeedListFooterBinding;
 import com.eyow.daily.databinding.ItemFavoriteBinding;
+import com.eyow.daily.widget.RecyclerDelegate;
+
 import java.util.List;
 
 /**

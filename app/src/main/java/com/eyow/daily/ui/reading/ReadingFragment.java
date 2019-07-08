@@ -16,6 +16,8 @@ import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.FragmentReadingBinding;
+import com.eyow.daily.widget.RecyclerDelegate;
+import com.eyow.daily.widget.EndlessOnScrollListener;
 
 import dagger.android.support.AndroidSupportInjection;
 import io.reactivex.Observable;
@@ -29,7 +31,7 @@ import java.util.List;
 
 import javax.inject.Inject;
 
-public class ReadingFragment extends BaseFragment implements ActionEvent<Feed> {
+public class ReadingFragment extends BaseFragment implements RecyclerDelegate<Feed> {
     private static final String TAG = "ReadingFragment";
 
     private static final String ARG_CATEGORY = "arg_category";
@@ -131,12 +133,17 @@ public class ReadingFragment extends BaseFragment implements ActionEvent<Feed> {
     }
 
 
+
     @Override
-    public void onItemClick(Feed feed) {
-        Intent intent = FeedWebActivity.newIntent(this.getActivity(), feed, false);
+    public void onItemClick(int position, Feed item) {
+        Intent intent = FeedWebActivity.newIntent(this.getActivity(), item, false);
         startActivity(intent);
     }
 
+    @Override
+    public boolean onItemLongClick(int position, Feed item) {
+        return false;
+    }
 
     @Override
     public void onLoadMore() {

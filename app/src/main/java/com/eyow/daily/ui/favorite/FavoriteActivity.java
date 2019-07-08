@@ -18,18 +18,18 @@ import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.ActivityFavoriteBinding;
 import com.eyow.daily.ui.reading.FeedWebActivity;
+import com.eyow.daily.widget.RecyclerDelegate;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-
-import dagger.android.AndroidInjection;
-import io.reactivex.functions.Consumer;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.inject.Inject;
 
-public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
+import dagger.android.AndroidInjection;
+
+public class FavoriteActivity extends BaseActivity implements RecyclerDelegate<Feed> {
     private static final String TAG = "FavoriteActivity";
 
     @Inject
@@ -138,10 +138,6 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
         }, throwable -> toast("操作失败，请重试！"));
     }
 
-    private void toast(String txt) {
-        Toast.makeText(FavoriteActivity.this, txt, Toast.LENGTH_SHORT).show();
-    }
-
 
     @Override
     public void onItemClick(int position, Feed feed) {
@@ -168,6 +164,9 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
         return true;
     }
 
+    @Override
+    public void onLoadMore() { }
+
 
     private void showDeleteMenu(boolean b) {
         isLongClick = b;
@@ -178,5 +177,9 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate {
     @Override
     public boolean canBack() {
         return true;
+    }
+
+    private void toast(String txt) {
+        Toast.makeText(FavoriteActivity.this, txt, Toast.LENGTH_SHORT).show();
     }
 }

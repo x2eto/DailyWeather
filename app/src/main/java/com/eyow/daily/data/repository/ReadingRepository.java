@@ -154,6 +154,23 @@ public class ReadingRepository {
                 .observeOn(AndroidSchedulers.mainThread());
     }
 
+    public Completable saveArticle(Article article) {
+        return db.insertArticle(article)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    public Single<Integer> deleteArticles(List<Article> list) {
+        return db.deleteArticles(list)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    public Flowable<List<Article>> loadAllArticle() {
+        return db.loadArticles()
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
 
     public Completable saveFavorite(Feed feed) {
         return db.insertFeed(feed)
@@ -182,12 +199,12 @@ public class ReadingRepository {
 
     private List<CategoryEntity> createCategories() {
         List<CategoryEntity> list = new ArrayList<>();
-        for (String s : Constants.categories) {
+        for (int i = 0; i < Constants.categories.length; i++) {
             CategoryEntity category = new CategoryEntity();
-            category.id = UUID.randomUUID().toString();
-            category.name = s;
-            category.enName = s;
-            category.rank = 0;
+            category.id = String.valueOf(i);
+            category.name = Constants.categories[i];
+            category.enName = Constants.categories[i];
+            category.rank = i;
             list.add(category);
         }
         return list;

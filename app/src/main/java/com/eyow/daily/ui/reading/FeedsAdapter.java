@@ -7,11 +7,11 @@ import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
 import androidx.recyclerview.widget.RecyclerView;
 
-
-import com.eyow.daily.R;
 import com.eyow.daily.BR;
+import com.eyow.daily.R;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.databinding.FeedListFooterBinding;
+import com.eyow.daily.widget.RecyclerDelegate;
 
 import java.util.List;
 
@@ -23,11 +23,11 @@ public class FeedsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private static final int TYPE_FOOTER = 30001;
     private static final int TYPE_ITEM = 30002;
     private List<Feed> feeds;
-    private ActionEvent mDelegate;
+    private RecyclerDelegate mDelegate;
     private String footerTxt = "正在加载中";
 
 
-    public FeedsAdapter(List<Feed> list, ActionEvent delegate) {
+    public FeedsAdapter(List<Feed> list, RecyclerDelegate delegate) {
         feeds = list;
         mDelegate = delegate;
     }

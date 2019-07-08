@@ -11,7 +11,7 @@
 
         <variable
             name="delegate"
-            type="com.eyow.daily.ui.favorite.RecyclerDelegate"/>
+            type="com.eyow.daily.widget.RecyclerDelegate"/>
 
         <variable
             name="position"

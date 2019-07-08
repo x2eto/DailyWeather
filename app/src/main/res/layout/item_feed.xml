@@ -11,7 +11,7 @@
 
         <variable
             name="delegate"
-            type="com.eyow.daily.ui.reading.ActionEvent" />
+            type="com.eyow.daily.widget.RecyclerDelegate" />
     </data>
 
     <RelativeLayout
@@ -19,7 +19,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/shape_list_divider"
         android:clickable="true"
-        android:onClick="@{()-> delegate.onItemClick(feed)}">
+        android:onClick="@{()-> delegate.onItemClick(0,feed)}">
 
         <LinearLayout
             android:id="@+id/icon"

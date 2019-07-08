@@ -1,4 +1,4 @@
-package com.eyow.daily.ui.reading;
+package com.eyow.daily.widget;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -10,11 +10,11 @@ public class EndlessOnScrollListener extends RecyclerView.OnScrollListener {
 
     //用来标记是否正在向上滑动
     private boolean isSlidingUpward = false;
-    private ActionEvent actionEvent;
+    private RecyclerDelegate delegate;
 
 
-    public EndlessOnScrollListener(ActionEvent actionEvent) {
-        this.actionEvent = actionEvent;
+    public EndlessOnScrollListener(RecyclerDelegate delegate) {
+        this.delegate = delegate;
     }
 
 
@@ -31,7 +31,7 @@ public class EndlessOnScrollListener extends RecyclerView.OnScrollListener {
             // 判断是否滑动到了最后一个item，并且是向上滑动
             if (lastItemPosition == (itemCount - 1) && isSlidingUpward) {
                 //加载更多
-                actionEvent.onLoadMore();
+                delegate.onLoadMore();
             }
         }
     }

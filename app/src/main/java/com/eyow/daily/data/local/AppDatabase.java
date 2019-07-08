@@ -29,6 +29,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.eyow.daily.data.local.converter.DateConverter;
 import com.eyow.daily.data.local.converter.SiteConverter;
 import com.eyow.daily.data.local.converter.StringListConverter;
+import com.eyow.daily.data.local.dao.ArticleDao;
 import com.eyow.daily.data.local.dao.CategoryDao;
 import com.eyow.daily.data.local.dao.ChannelDao;
 import com.eyow.daily.data.local.dao.FeedDao;
@@ -36,10 +37,9 @@ import com.eyow.daily.data.local.dao.UserDao;
 import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.local.entity.UserEntity;
+import com.eyow.daily.data.remote.model.Article;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.utils.AppExecutors;
-
-
 
 
 import java.util.List;
@@ -50,6 +50,7 @@ import io.reactivex.Single;
 
 @Database(entities = {
         Feed.class,
+        Article.class,
         UserEntity.class,
         ChannelEntity.class,
         CategoryEntity.class
@@ -73,6 +74,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract UserDao userDao();
 
     public abstract FeedDao feedDao();
+
+    public abstract ArticleDao articleDao();
 
 
     public static AppDatabase getInstance(final Context context, final AppExecutors executors) {
@@ -100,9 +103,6 @@ public abstract class AppDatabase extends RoomDatabase {
                 })
                 .build();
     }
-
-
-
 
 
     public void insertCategories(final List<CategoryEntity> categories) {
@@ -138,6 +138,18 @@ public abstract class AppDatabase extends RoomDatabase {
         return sInstance.feedDao().deleteAll(feeds);
     }
 
+
+    public Completable insertArticle(Article article) {
+        return sInstance.articleDao().insert(article);
+    }
+
+    public Single<Integer> deleteArticles(List<Article> list) {
+        return sInstance.articleDao().deleteAll(list);
+    }
+
+    public Flowable<List<Article>> loadArticles() {
+        return sInstance.articleDao().getAll();
+    }
 
     public Flowable<List<Feed>> loadFeeds() {
         return sInstance.feedDao().getAll();

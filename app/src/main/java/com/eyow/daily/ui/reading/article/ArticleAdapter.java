@@ -1,4 +1,4 @@
-package com.eyow.daily.ui.reading;
+package com.eyow.daily.ui.reading.article;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
@@ -11,6 +11,7 @@ import com.eyow.daily.BR;
 import com.eyow.daily.R;
 import com.eyow.daily.data.remote.model.Article;
 import com.eyow.daily.databinding.FeedListFooterBinding;
+import com.eyow.daily.widget.RecyclerDelegate;
 
 import java.util.List;
 
@@ -22,11 +23,11 @@ public class ArticleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private static final int TYPE_FOOTER = 30001;
     private static final int TYPE_ITEM = 30002;
     private List<Article> articles;
-    private ActionEvent mDelegate;
+    private RecyclerDelegate mDelegate;
     private String footerTxt = "正在加载中";
 
 
-    public ArticleAdapter(List<Article> list, ActionEvent delegate) {
+    public ArticleAdapter(List<Article> list, RecyclerDelegate delegate) {
         articles = list;
         mDelegate = delegate;
     }

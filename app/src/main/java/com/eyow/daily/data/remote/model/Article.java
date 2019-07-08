@@ -1,6 +1,10 @@
 package com.eyow.daily.data.remote.model;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import androidx.annotation.NonNull;
+import androidx.room.Entity;
 
 import com.google.gson.annotations.SerializedName;
 
@@ -9,7 +13,8 @@ import com.google.gson.annotations.SerializedName;
  * @author: lsl
  * @Date: 2019/7/4 0004
  */
-public class Article {
+@Entity(primaryKeys = "id")
+public class Article implements Parcelable {
 
     /**
      * _id : 5d19f32b9d2122774f0cd8d2
@@ -56,4 +61,42 @@ public class Article {
             this.who = feed.site.name;
         }
     }
+
+    @Override
+    public int describeContents() { return 0; }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(this.id);
+        dest.writeString(this.createdAt);
+        dest.writeString(this.title);
+        dest.writeString(this.publishedAt);
+        dest.writeString(this.source);
+        dest.writeString(this.type);
+        dest.writeString(this.url);
+        dest.writeByte(this.used ? (byte) 1 : (byte) 0);
+        dest.writeString(this.who);
+        dest.writeString(this.icon);
+    }
+
+    protected Article(Parcel in) {
+        this.id = in.readString();
+        this.createdAt = in.readString();
+        this.title = in.readString();
+        this.publishedAt = in.readString();
+        this.source = in.readString();
+        this.type = in.readString();
+        this.url = in.readString();
+        this.used = in.readByte() != 0;
+        this.who = in.readString();
+        this.icon = in.readString();
+    }
+
+    public static final Parcelable.Creator<Article> CREATOR = new Parcelable.Creator<Article>() {
+        @Override
+        public Article createFromParcel(Parcel source) {return new Article(source);}
+
+        @Override
+        public Article[] newArray(int size) {return new Article[size];}
+    };
 }

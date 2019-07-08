@@ -1,6 +1,7 @@
-package com.eyow.daily.ui.reading;
+package com.eyow.daily.ui.reading.article;
 
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,12 +11,13 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 
-import com.eyow.daily.Constants;
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseFragment;
 import com.eyow.daily.data.remote.model.Article;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.FragmentArticleBinding;
+import com.eyow.daily.widget.RecyclerDelegate;
+import com.eyow.daily.widget.EndlessOnScrollListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +29,7 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 
 
-public class ArticleFragment extends BaseFragment implements ActionEvent<Article> {
+public class ArticleFragment extends BaseFragment implements RecyclerDelegate<Article> {
 
     private static final String TAG = "ArticleFragment";
 
@@ -111,9 +113,16 @@ public class ArticleFragment extends BaseFragment implements ActionEvent<Article
         fetchData(INITIAL_PAGE, false);
     }
 
+
     @Override
-    public void onItemClick(Article article) {
-        Toast.makeText(getContext(), article.who != null ? article.who : "测试", Toast.LENGTH_SHORT).show();
+    public void onItemClick(int position, Article item) {
+        Intent intent = ArticleWebActivity.newIntent(getContext(), item, false);
+        startActivity(intent);
+    }
+
+    @Override
+    public boolean onItemLongClick(int position, Article item) {
+        return false;
     }
 
     @Override

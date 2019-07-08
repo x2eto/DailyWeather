@@ -20,6 +20,7 @@ import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.ui.about.AboutActivity;
 import com.eyow.daily.ui.favorite.FavoriteActivity;
+import com.eyow.daily.ui.reading.article.ArticleFragment;
 import com.google.android.material.tabs.TabLayout;
 
 import java.util.List;
