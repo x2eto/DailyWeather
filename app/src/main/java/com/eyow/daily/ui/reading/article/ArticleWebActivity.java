@@ -170,16 +170,12 @@ public class ArticleWebActivity extends BaseActivity {
 
     private void onSaveDb() {
         repository.saveArticle(article)
-                .subscribe(() -> toast("收藏成功！"),
-                        throwable -> toast("收藏失败！"));
+                .subscribe(() -> toast(this, "收藏成功！"),
+                        throwable -> toast(this, "收藏失败！"));
     }
 
     @Override
     public boolean canBack() {
         return true;
-    }
-
-    private void toast(String txt) {
-        Toast.makeText(ArticleWebActivity.this, txt, Toast.LENGTH_SHORT).show();
     }
 }

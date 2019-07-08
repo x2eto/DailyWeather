@@ -1,6 +1,8 @@
 package com.eyow.daily.base;
 
+import android.content.Context;
 import android.view.MenuItem;
+import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,5 +43,9 @@ public abstract class BaseActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    public void toast(Context context, String txt) {
+        Toast.makeText(context, txt, Toast.LENGTH_SHORT).show();
     }
 }
