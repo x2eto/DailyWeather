@@ -30,7 +30,7 @@ import javax.inject.Inject;
 import dagger.android.AndroidInjection;
 
 public class FavoriteActivity extends BaseActivity implements RecyclerDelegate<Feed> {
-    private static final String TAG = "FavoriteActivity";
+    private static final String TAG = "FavoriteArticleActivity";
 
     @Inject
     ReadingRepository repository;

@@ -29,6 +29,7 @@
         <activity android:name=".ui.reading.FeedWebActivity" />
         <activity android:name=".ui.reading.article.ArticleWebActivity" />
         <activity android:name=".ui.about.AboutActivity" />
+        <activity android:name=".ui.favorite.article.FavoriteArticleActivity" />
     </application>
 
 </manifest>

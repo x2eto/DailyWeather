@@ -5,6 +5,7 @@ import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 
 import com.google.gson.annotations.SerializedName;
 
@@ -48,6 +49,8 @@ public class Article implements Parcelable {
     @SerializedName("who")
     public String who;
     public String icon;
+    @Ignore
+    public boolean selected;
 
     public Article() {}
 
@@ -60,6 +63,16 @@ public class Article implements Parcelable {
             this.icon = feed.site.icon;
             this.who = feed.site.name;
         }
+    }
+
+    public boolean isSelected() {
+        return selected;
+    }
+
+
+    public Article setSelected(boolean selected) {
+        this.selected = selected;
+        return this;
     }
 
     @Override
