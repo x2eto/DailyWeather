@@ -17,7 +17,7 @@ import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.ActivityFavoriteBinding;
-import com.eyow.daily.ui.reading.FeedWebActivity;
+import com.eyow.daily.ui.web.FeedWebActivity;
 import com.eyow.daily.widget.RecyclerDelegate;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -135,7 +135,7 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate<F
                 selectedList.clear();
                 showDeleteMenu(false);
             }
-        }, throwable -> toast("操作失败，请重试！"));
+        }, throwable -> toast(this, "操作失败，请重试！"));
     }
 
 
@@ -164,22 +164,16 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate<F
         return true;
     }
 
-    @Override
-    public void onLoadMore() { }
-
-
     private void showDeleteMenu(boolean b) {
         isLongClick = b;
         invalidateOptionsMenu();
     }
 
+    @Override
+    public void onLoadMore() { }
 
     @Override
     public boolean canBack() {
         return true;
-    }
-
-    private void toast(String txt) {
-        Toast.makeText(FavoriteActivity.this, txt, Toast.LENGTH_SHORT).show();
     }
 }

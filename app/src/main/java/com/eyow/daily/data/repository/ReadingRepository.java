@@ -2,7 +2,6 @@ package com.eyow.daily.data.repository;
 
 import androidx.annotation.NonNull;
 
-import com.eyow.daily.Constants;
 import com.eyow.daily.data.NetworkBoundResource;
 import com.eyow.daily.data.Resource;
 import com.eyow.daily.data.local.AppDatabase;
@@ -43,22 +42,10 @@ public class ReadingRepository {
     private ReadingApi readingService;
     private AppDatabase db;
 
-    public static final Gson GSON = new GsonBuilder()
-            .setDateFormat("yyyy-MM-dd'T'HH:mm:ssZ")
-            .setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
-            .registerTypeAdapterFactory(new ResponseTypeAdapterFactory())
-            .create();
-
-
     @Inject
-    public ReadingRepository(AppDatabase db, OkHttpClient okHttpClient) {
+    public ReadingRepository(AppDatabase db, ReadingApi readingService) {
         this.db = db;
-        readingService = new Retrofit.Builder()
-                .client(okHttpClient)
-                .baseUrl(XIANDU_BASE_URL)
-                .addConverterFactory(GsonConverterFactory.create(GSON))
-                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
-                .build().create(ReadingApi.class);
+        this.readingService = readingService;
     }
 
 

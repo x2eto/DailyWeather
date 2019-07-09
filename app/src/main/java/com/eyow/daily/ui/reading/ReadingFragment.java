@@ -16,6 +16,7 @@ import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.FragmentReadingBinding;
+import com.eyow.daily.ui.web.FeedWebActivity;
 import com.eyow.daily.widget.RecyclerDelegate;
 import com.eyow.daily.widget.EndlessOnScrollListener;
 
@@ -131,7 +132,6 @@ public class ReadingFragment extends BaseFragment implements RecyclerDelegate<Fe
         preFeeds.clear();
         fetchData();
     }
-
 
 
     @Override

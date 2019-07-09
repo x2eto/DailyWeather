@@ -2,7 +2,7 @@ package com.eyow.daily.di.module;
 
 
 import com.eyow.daily.ui.favorite.FavoriteActivity;
-import com.eyow.daily.ui.reading.FeedWebActivity;
+import com.eyow.daily.ui.web.FeedWebActivity;
 import com.eyow.daily.ui.reading.ReadingActivity;
 import com.eyow.daily.ui.reading.ReadingModule;
 

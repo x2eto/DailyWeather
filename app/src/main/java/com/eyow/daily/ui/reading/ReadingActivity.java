@@ -5,12 +5,9 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 
-import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.eyow.daily.R;
@@ -30,8 +27,7 @@ import dagger.android.AndroidInjector;
 import dagger.android.DispatchingAndroidInjector;
 import dagger.android.support.HasSupportFragmentInjector;
 
-public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector {
-    private static final String TAG = "ReadingActivity";
+public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector, TabDelegate.Listener {
 
     ViewPager viewPager;
     TabLayout tabLayout;
@@ -68,7 +64,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
 
     private void initViewPager(List<CategoryEntity> categories) {
         this.categories = categories;
-        pagerAdapter = new ReadingPagerAdapter(getSupportFragmentManager());
+        pagerAdapter = new ReadingPagerAdapter(getSupportFragmentManager(), categories);
         viewPager = findViewById(R.id.view_pager);
         viewPager.setAdapter(pagerAdapter);
         viewPager.setOffscreenPageLimit(categories.size());
@@ -78,57 +74,8 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     private void initTabLayout() {
         tabLayout = findViewById(R.id.tabs);
         tabLayout.setupWithViewPager(viewPager);
-        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                viewPager.setCurrentItem(tab.getPosition(), false);
-            }
-
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {
-
-            }
-
-
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {
-
-            }
-        });
+        tabLayout.addOnTabSelectedListener(new TabDelegate(this));
     }
-
-
-    private class ReadingPagerAdapter extends FragmentPagerAdapter {
-
-        ReadingPagerAdapter(FragmentManager fm) { super(fm); }
-
-
-        @Override
-        public Fragment getItem(int position) {
-            return ReadingFragment.newInstance(categories.get(position).enName);
-        }
-
-
-        @Nullable
-        @Override
-        public CharSequence getPageTitle(int position) {
-            return categories.get(position).name;
-        }
-
-
-        @Override
-        public int getCount() {
-            return categories.size();
-        }
-    }
-
-
-    @Override
-    public AndroidInjector<Fragment> supportFragmentInjector() {
-        return dispatchingAndroidInjector;
-    }
-
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -150,5 +97,15 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
             default:
                 return super.onOptionsItemSelected(item);
         }
+    }
+
+    @Override
+    public AndroidInjector<Fragment> supportFragmentInjector() {
+        return dispatchingAndroidInjector;
+    }
+
+    @Override
+    public void onTabSelected(TabLayout.Tab tab) {
+        viewPager.setCurrentItem(tab.getPosition(), false);
     }
 }

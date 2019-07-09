@@ -5,7 +5,10 @@ import android.app.Application;
 
 import com.eyow.daily.data.remote.api.ReadingApi;
 import com.eyow.daily.utils.AppExecutors;
+import com.eyow.daily.utils.ResponseTypeAdapterFactory;
+import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import java.io.File;
 import java.util.concurrent.TimeUnit;
@@ -21,11 +24,11 @@ import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
 
+import static com.eyow.daily.Constants.XIANDU_BASE_URL;
+
 
 @Module
 public class ApiModule {
-
-    public static final String BASE_URL = "http://apis.baidu.com/";
 
     @Provides
     @Singleton
@@ -36,7 +39,11 @@ public class ApiModule {
     @Provides
     @Singleton
     Gson provideGson() {
-        return new Gson();
+        return new GsonBuilder()
+                .setDateFormat("yyyy-MM-dd'T'HH:mm:ssZ")
+                .setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
+                .registerTypeAdapterFactory(new ResponseTypeAdapterFactory())
+                .create();
     }
 
     @Provides
@@ -66,10 +73,10 @@ public class ApiModule {
     @Singleton
     Retrofit provideRetrofit(Gson gson, OkHttpClient okHttpClient) {
         return new Retrofit.Builder()
+                .baseUrl(XIANDU_BASE_URL)
+                .client(okHttpClient)
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
-                .baseUrl(BASE_URL)
-                .client(okHttpClient)
                 .build();
     }
 

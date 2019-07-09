@@ -1,4 +1,4 @@
-package com.eyow.daily.ui.reading;
+package com.eyow.daily.ui.web;
 
 import android.content.Context;
 import android.content.Intent;
@@ -12,7 +12,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.widget.Toast;
 
 import androidx.databinding.DataBindingUtil;
 
@@ -23,18 +22,18 @@ import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.databinding.ActivityFeedWebBinding;
 import com.eyow.daily.widget.ProgressWebView;
 
-import dagger.android.AndroidInjection;
-
 import javax.inject.Inject;
+
+import dagger.android.AndroidInjection;
 
 public class FeedWebActivity extends BaseActivity {
     private static final String EXTRA_FEED = "extra_feed";
     private static final String EXTRA_FAVORITE = "extra_favorite";
 
-    private ActivityFeedWebBinding binding;
-    private ProgressWebView webView;
     private Feed feed;
     private boolean isFavorite;
+    private ProgressWebView webView;
+    private ActivityFeedWebBinding binding;
 
     @Inject
     ReadingRepository repository;
@@ -170,8 +169,8 @@ public class FeedWebActivity extends BaseActivity {
 
     private void onSaveDb() {
         repository.saveFavorite(feed)
-                .subscribe(() -> toast("收藏成功！"),
-                        throwable -> toast("收藏失败！"));
+                .subscribe(() -> toast(this, "收藏成功！"),
+                        throwable -> toast(this, "收藏失败！"));
     }
 
     @Override
@@ -189,9 +188,5 @@ public class FeedWebActivity extends BaseActivity {
             StrictMode.setVmPolicy(builder.build());
             builder.detectFileUriExposure();
         }
-    }
-
-    private void toast(String txt) {
-        Toast.makeText(FeedWebActivity.this, txt, Toast.LENGTH_SHORT).show();
     }
 }
