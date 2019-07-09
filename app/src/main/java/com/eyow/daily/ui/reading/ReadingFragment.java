@@ -25,6 +25,8 @@ import io.reactivex.Observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
+import io.reactivex.functions.Action;
+import io.reactivex.functions.Consumer;
 import io.reactivex.functions.Function;
 
 import java.util.ArrayList;
@@ -66,45 +68,27 @@ public class ReadingFragment extends BaseFragment implements RecyclerDelegate<Fe
 
 
     private void fetchData() {
-        final Observer observerFeed = new Observer<List<Feed>>() {
-            @Override
-            public void onSubscribe(Disposable d) {
-
-            }
-
-
-            @Override
-            public void onNext(List<Feed> feeds) {
-                Log.d(TAG, "onNext: ");
-                preFeeds.addAll(feeds);
-                adapter.setData(preFeeds);
-            }
-
-
-            @Override
-            public void onError(Throwable e) {
-                Log.d(TAG, "onError: " + e.getMessage());
-            }
-
-
-            @Override
-            public void onComplete() {
-                if (binding.srlReading.isRefreshing()) {
-                    binding.srlReading.setRefreshing(false);
-                }
-            }
-        };
-
 
         repository.loadChannel(category)
-                .flatMap((Function<List<ChannelEntity>, ObservableSource<ChannelEntity>>)
-                        channels -> {
-                            channelList = channels;
-                            return Observable.fromIterable(channels);
-                        })
-                .flatMap((Function<ChannelEntity, ObservableSource<List<Feed>>>)
-                        channel -> repository.loadFeed(channel.id, currentPage))
-                .subscribe(observerFeed);
+                .flatMap((Function<List<ChannelEntity>, ObservableSource<ChannelEntity>>) channels -> {
+                    channelList = channels;
+                    return Observable.fromIterable(channels);
+                })
+                .flatMap((Function<ChannelEntity, ObservableSource<List<Feed>>>) channel ->
+                        repository.loadFeed(channel.id, currentPage))
+                .subscribe(feeds -> {
+                    preFeeds.addAll(feeds);
+                    adapter.setData(preFeeds);
+                }, e -> {
+                    Log.d(TAG, "onError: " + e.getMessage());
+                    if (binding.srlReading.isRefreshing()) {
+                        binding.srlReading.setRefreshing(false);
+                    }
+                }, () -> {
+                    if (binding.srlReading.isRefreshing()) {
+                        binding.srlReading.setRefreshing(false);
+                    }
+                });
     }
 
 
@@ -151,32 +135,7 @@ public class ReadingFragment extends BaseFragment implements RecyclerDelegate<Fe
         Observable.fromIterable(channelList)
                 .flatMap((Function<ChannelEntity, ObservableSource<List<Feed>>>)
                         channel -> repository.loadFeed(channel.id, currentPage))
-                .subscribe(new Observer<List<Feed>>() {
-                    @Override
-                    public void onSubscribe(Disposable d) {
-
-                    }
-
-
-                    @Override
-                    public void onNext(List<Feed> feeds) {
-                        Log.d(TAG, "onNext: ");
-                        adapter.addData(feeds);
-                    }
-
-
-                    @Override
-                    public void onError(Throwable e) {
-                        Log.d(TAG, "onError: " + e.getMessage());
-                    }
-
-
-                    @Override
-                    public void onComplete() {
-                        if (binding.srlReading.isRefreshing()) {
-                            binding.srlReading.setRefreshing(false);
-                        }
-                    }
-                });
+                .subscribe(feeds -> adapter.addData(feeds),
+                        e -> Log.d(TAG, "onError: " + e.getMessage()));
     }
 }

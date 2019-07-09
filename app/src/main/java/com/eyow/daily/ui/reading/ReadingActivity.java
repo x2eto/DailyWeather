@@ -1,6 +1,7 @@
 package com.eyow.daily.ui.reading;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -26,9 +27,10 @@ import dagger.android.AndroidInjection;
 import dagger.android.AndroidInjector;
 import dagger.android.DispatchingAndroidInjector;
 import dagger.android.support.HasSupportFragmentInjector;
+import io.reactivex.functions.Consumer;
 
 public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector, TabDelegate.Listener {
-
+    private static final String TAG = "ReadingActivity";
     ViewPager viewPager;
     TabLayout tabLayout;
     ReadingPagerAdapter pagerAdapter;
@@ -58,7 +60,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
                 initViewPager(resource.data);
                 initTabLayout();
             }
-        });
+        }, e -> Log.e(TAG, "accept: " + e.getMessage()));
     }
 
 
