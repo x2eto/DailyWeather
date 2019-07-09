@@ -11,13 +11,11 @@
 
     <item
         android:id="@+id/web_bar_refresh"
-        android:icon="@drawable/ic_refresh_black_24dp"
         android:title="刷新"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/web_bar_share"
-        android:icon="@drawable/ic_refresh_black_24dp"
         android:title="分享"
         app:showAsAction="never" />
 

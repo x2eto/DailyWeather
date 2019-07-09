@@ -103,7 +103,6 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
                 default:
                     break;
             }
-            // Close the navigation drawer when an item is selected.
             menuItem.setChecked(true);
             mDrawerLayout.closeDrawers();
             return true;
