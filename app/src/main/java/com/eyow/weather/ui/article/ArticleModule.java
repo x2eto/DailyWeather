@@ -1,10 +1,10 @@
-package com.eyow.weather.ui.gank;
+package com.eyow.weather.ui.article;
 
 
 import androidx.annotation.Nullable;
 
 import com.eyow.weather.data.local.AppDatabase;
-import com.eyow.weather.data.repository.GankRepository;
+import com.eyow.weather.data.repository.ArticleRepository;
 import com.eyow.weather.di.module.ActivityScoped;
 import com.eyow.weather.di.module.FragmentScoped;
 
@@ -14,20 +14,20 @@ import dagger.Provides;
 import dagger.android.ContributesAndroidInjector;
 
 @Module
-public abstract class GankModule {
+public abstract class ArticleModule {
 
     @Provides
     @ActivityScoped
     @Nullable
-    static GankRepository provideGankRepository(AppDatabase db) {
-        return new GankRepository(db);
+    static ArticleRepository provideArticleRepository(AppDatabase db) {
+        return new ArticleRepository(db);
     }
 
     @FragmentScoped
     @ContributesAndroidInjector
-    abstract GankFragment contributeGankFragment();
+    abstract ArticleFragment contributeArticleFragment();
 
     @ActivityScoped
     @Binds
-    abstract GankContract.Presenter gankPresenter(GankPresenter presenter);
+    abstract ArticleContract.Presenter articlePresenter(ArticlePresenter presenter);
 }

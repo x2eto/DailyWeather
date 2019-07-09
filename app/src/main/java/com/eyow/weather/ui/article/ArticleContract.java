@@ -1,4 +1,4 @@
-package com.eyow.weather.ui.gank;
+package com.eyow.weather.ui.article;
 
 import com.eyow.weather.base.BasePresenter;
 import com.eyow.weather.base.BaseView;
@@ -11,7 +11,7 @@ import java.util.List;
  * @author: lsl
  * @Date: 2019/6/11 0011 15:20
  */
-public class GankContract {
+public class ArticleContract {
     interface View extends BaseView<Presenter> {
         void showGank(List<GankEntity> list);
 
@@ -23,6 +23,6 @@ public class GankContract {
 
         void openGankDetails(GankEntity gank);
 
-        void takeView(GankContract.View view);
+        void takeView(ArticleContract.View view);
     }
 }

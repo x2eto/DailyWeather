@@ -12,8 +12,8 @@ import androidx.fragment.app.Fragment;
 import com.eyow.weather.base.BaseActivity;
 import com.eyow.weather.data.local.AppDatabase;
 import com.eyow.weather.ui.about.AboutActivity;
-import com.eyow.weather.ui.gank.GankFragment;
-import com.eyow.weather.ui.gank.GankPresenter;
+import com.eyow.weather.ui.article.ArticleFragment;
+import com.eyow.weather.ui.article.ArticlePresenter;
 import com.eyow.weather.ui.pictures.PicturesActivity;
 import com.eyow.weather.ui.setting.SettingsActivity;
 import com.eyow.weather.utils.ActivityUtils;
@@ -37,9 +37,9 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
     @Inject
     AppDatabase database;
     @Inject
-    GankFragment mFragment;
+    ArticleFragment mFragment;
     @Inject
-    GankPresenter mGankPresenter;
+    ArticlePresenter articlePresenter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,15 +62,15 @@ public class MainActivity extends BaseActivity implements HasSupportFragmentInje
             setupDrawerContent(navigationView);
         }
 
-        GankFragment fragment = (GankFragment) getSupportFragmentManager().findFragmentById(R.id.contentFrame);
+        ArticleFragment fragment = (ArticleFragment) getSupportFragmentManager().findFragmentById(R.id.contentFrame);
         if (fragment == null) {
             // Create the fragment
             fragment = mFragment;
             ActivityUtils.addFragmentToActivity(getSupportFragmentManager(),
                     fragment, R.id.contentFrame);
         }
-        mGankPresenter.takeView(fragment);
-        fragment.setPresenter(mGankPresenter);
+        articlePresenter.takeView(fragment);
+        fragment.setPresenter(articlePresenter);
     }
 
 

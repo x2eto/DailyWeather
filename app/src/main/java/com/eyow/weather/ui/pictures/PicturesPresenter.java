@@ -1,21 +1,17 @@
 package com.eyow.weather.ui.pictures;
 
+import android.util.Log;
 import android.view.View;
 
-import com.eyow.weather.data.repository.PicturesRepository;
 import com.eyow.weather.data.remote.model.UnSplash;
-
-import java.util.List;
-
-import io.reactivex.Observer;
-import io.reactivex.disposables.Disposable;
+import com.eyow.weather.data.repository.PicturesRepository;
 
 
 /**
  * Created by lsl on 2016/12/24.
  */
 public class PicturesPresenter implements PicturesContract.Presenter {
-
+    private static final String TAG = "PicturesPresenter";
     private final PicturesContract.View mPicturesView;
     private PicturesRepository repository;
 
@@ -29,30 +25,9 @@ public class PicturesPresenter implements PicturesContract.Presenter {
 
     @Override
     public void loadPictures(int page, int pageSize) {
-        repository.getPictures(page, pageSize).subscribe(new Observer<List<UnSplash>>() {
-
-
-            @Override
-            public void onError(Throwable e) {
-
-            }
-
-            @Override
-            public void onComplete() {
-
-            }
-
-
-            @Override
-            public void onSubscribe(Disposable d) {
-
-            }
-
-            @Override
-            public void onNext(List<UnSplash> unsplashs) {
-                mPicturesView.showPictures(unsplashs);
-            }
-        });
+        repository.getPictures(page, pageSize)
+                .subscribe(unsplashs -> mPicturesView.showPictures(unsplashs),
+                        e -> Log.e(TAG, "accept: " + e.getMessage()));
     }
 
 

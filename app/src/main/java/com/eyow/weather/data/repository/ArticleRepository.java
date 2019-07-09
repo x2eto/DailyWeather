@@ -33,13 +33,13 @@ import static com.eyow.weather.ConstantsKt.GANK_BASE_URL;
  * Created by lsl on 2017/1/3.
  */
 @Singleton
-public class GankRepository {
+public class ArticleRepository {
 
     private GankApi gankService;
     private AppDatabase database;
 
     @Inject
-    public GankRepository(AppDatabase db) {
+    public ArticleRepository(AppDatabase db) {
         database = db;
         OkHttpClient okHttpClient = HttpClientFactory.getInstance().getClient();
         gankService = new Retrofit.Builder()
@@ -51,23 +51,12 @@ public class GankRepository {
     }
 
 
-    /**
-     * 干货每日数据
-     */
     public Observable<GankData> getGankData(int year, int month, int day) {
         return gankService.getGankData(year, month, day)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
 
-    /**
-     * 干货每日数据
-     */
-    public Observable<AndroidData> getAndroidData(int page) {
-        return gankService.getAndroidData(page)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
-    }
 
     public Observable<Resource<List<GankEntity>>> getAndroid(int page) {
         return new NetworkBoundResource<List<GankEntity>, AndroidData>() {

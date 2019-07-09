@@ -1,8 +1,8 @@
-package com.eyow.weather.ui.gank;
+package com.eyow.weather.ui.article;
 
 
 import com.eyow.weather.data.local.entity.GankEntity;
-import com.eyow.weather.data.repository.GankRepository;
+import com.eyow.weather.data.repository.ArticleRepository;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -11,22 +11,21 @@ import javax.inject.Singleton;
  * Created by slin on 2016/7/11.
  */
 @Singleton
-public class GankPresenter implements GankContract.Presenter {
-    private static final String TAG = "GankPresenter";
+public class ArticlePresenter implements ArticleContract.Presenter {
+    private static final String TAG = "ArticlePresenter";
 
-    private GankContract.View mGankView;
-    private final GankRepository mRepository;
+    private ArticleContract.View mGankView;
+    private final ArticleRepository mRepository;
 
 
     @Inject
-    public GankPresenter(GankRepository repository) {
+    public ArticlePresenter(ArticleRepository repository) {
         this.mRepository = repository;
     }
 
 
     @Override
-    public void start() {
-    }
+    public void start() { }
 
 
     @Override
@@ -45,7 +44,7 @@ public class GankPresenter implements GankContract.Presenter {
     }
 
     @Override
-    public void takeView(GankContract.View view) {
+    public void takeView(ArticleContract.View view) {
         mGankView = view;
         mGankView.setPresenter(this);
     }

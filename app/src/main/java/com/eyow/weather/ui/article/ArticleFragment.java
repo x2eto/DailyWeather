@@ -1,16 +1,17 @@
-package com.eyow.weather.ui.gank;
+package com.eyow.weather.ui.article;
 
 import android.content.Intent;
-import androidx.databinding.DataBindingUtil;
 import android.os.Bundle;
 import android.os.Handler;
-import androidx.annotation.Nullable;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
+import androidx.annotation.Nullable;
+import androidx.databinding.DataBindingUtil;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseFragment;
@@ -29,25 +30,18 @@ import javax.inject.Singleton;
  */
 
 @Singleton
-public class GankFragment extends BaseFragment implements GankContract.View, SwipeRefreshLayout.OnRefreshListener {
+public class ArticleFragment extends BaseFragment implements ArticleContract.View, SwipeRefreshLayout.OnRefreshListener {
 
     private FragmentGankBinding binding;
-    private GankContract.Presenter mPresenter;
-    private GankAdapter mAdapter;
+    private ArticleContract.Presenter mPresenter;
+    private ArticleAdapter mAdapter;
     private boolean mIsFirstTimeTouchBottom = true;
     private boolean isRefresh = false;
     private int mPage = 1;
 
 
     @Inject
-    public GankFragment() {
-    }
-
-
-    /**
-     * @return A new instance of fragment PicturesFragment.
-     */
-    public static GankFragment newInstance() {return new GankFragment();}
+    public ArticleFragment() { }
 
 
     @Nullable
@@ -74,7 +68,7 @@ public class GankFragment extends BaseFragment implements GankContract.View, Swi
 
 
     private void setupRecyclerView() {
-        mAdapter = new GankAdapter(new ArrayList<GankEntity>(0), mPresenter);
+        mAdapter = new ArticleAdapter(new ArrayList<GankEntity>(0), mPresenter);
         final LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity());
         binding.rvGank.setLayoutManager(layoutManager);
         binding.rvGank.setHasFixedSize(true);
@@ -99,14 +93,14 @@ public class GankFragment extends BaseFragment implements GankContract.View, Swi
 
 
     @Override
-    public void setPresenter(GankContract.Presenter presenter) {
+    public void setPresenter(ArticleContract.Presenter presenter) {
         this.mPresenter = presenter;
     }
 
 
     @Override
     public void showGank(List<GankEntity> list) {
-        if (mIsFirstTimeTouchBottom||isRefresh) {
+        if (mIsFirstTimeTouchBottom || isRefresh) {
             mAdapter.setData(list);
         } else {
             mAdapter.addData(list);
@@ -120,7 +114,7 @@ public class GankFragment extends BaseFragment implements GankContract.View, Swi
 
     @Override
     public void showGankDetailUi(GankEntity gank) {
-        Intent intent = GankWebActivity.newIntent(getContext(), gank.getUrl(), gank.getDesc());
+        Intent intent = ArticleWebActivity.newIntent(getContext(), gank.getUrl(), gank.getDesc());
         startActivity(intent);
     }
 

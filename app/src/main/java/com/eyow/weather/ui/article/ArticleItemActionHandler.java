@@ -1,4 +1,4 @@
-package com.eyow.weather.ui.gank;
+package com.eyow.weather.ui.article;
 
 
 import com.eyow.weather.data.local.entity.GankEntity;
@@ -8,11 +8,11 @@ import com.eyow.weather.data.local.entity.GankEntity;
  *
  * @ 无额外逻辑，可去除，直接用Presenter
  */
-public class GanksItemActionHandler {
-    private GankContract.Presenter mListener;
+public class ArticleItemActionHandler {
+    private ArticleContract.Presenter mListener;
 
 
-    public GanksItemActionHandler(GankContract.Presenter listener) {
+    public ArticleItemActionHandler(ArticleContract.Presenter listener) {
         mListener = listener;
     }
 

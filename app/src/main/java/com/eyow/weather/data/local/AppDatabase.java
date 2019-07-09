@@ -28,26 +28,15 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.eyow.weather.data.local.converter.DateConverter;
 import com.eyow.weather.data.local.converter.StringListConverter;
-import com.eyow.weather.data.local.dao.CategoryDao;
-import com.eyow.weather.data.local.dao.ChannelDao;
 import com.eyow.weather.data.local.dao.GankDao;
-import com.eyow.weather.data.local.dao.UserDao;
-import com.eyow.weather.data.local.entity.CategoryEntity;
-import com.eyow.weather.data.local.entity.ChannelEntity;
 import com.eyow.weather.data.local.entity.GankEntity;
-import com.eyow.weather.data.local.entity.UserEntity;
 import com.eyow.weather.utils.AppExecutors;
 
 import java.util.List;
 
 import io.reactivex.Flowable;
 
-@Database(entities = {
-        GankEntity.class,
-        UserEntity.class,
-        ChannelEntity.class,
-        CategoryEntity.class
-}, version = 1, exportSchema = false)
+@Database(entities = {GankEntity.class}, version = 1, exportSchema = false)
 @TypeConverters({
         DateConverter.class,
         StringListConverter.class
@@ -59,13 +48,6 @@ public abstract class AppDatabase extends RoomDatabase {
     private static AppExecutors executor;
 
     public abstract GankDao gankDao();
-
-    public abstract CategoryDao categoryDao();
-
-    public abstract ChannelDao channelDao();
-
-    public abstract UserDao userDao();
-
 
 
     public static AppDatabase getInstance(final Context context, final AppExecutors executors) {
@@ -80,8 +62,7 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
 
-    private static AppDatabase buildDatabase(final Context appContext,
-                                             final AppExecutors executors) {
+    private static AppDatabase buildDatabase(final Context appContext, final AppExecutors executors) {
         executor = executors;
         return Room.databaseBuilder(appContext, AppDatabase.class, DATABASE_NAME)
                 .addCallback(new Callback() {
@@ -108,44 +89,6 @@ public abstract class AppDatabase extends RoomDatabase {
         });
     }
 
-    public void insertCategories(final List<CategoryEntity> categories) {
-        executor.diskIO().execute(() -> {
-            sInstance.runInTransaction(() -> {
-                sInstance.categoryDao().insertAll(categories);
-            });
-        });
-    }
-
-    public Flowable<List<CategoryEntity>> loadCategories() {
-        return sInstance.categoryDao().getAll();
-    }
-
-    public void insertChannels(final List<ChannelEntity> channelEntities) {
-        executor.diskIO().execute(() -> {
-            sInstance.runInTransaction(() -> {
-                sInstance.channelDao().insertAll(channelEntities);
-            });
-        });
-    }
-
-    public Flowable<List<ChannelEntity>> loadChannelsById(String category) {
-        return sInstance.channelDao().getChannelsById(category);
-    }
-
-
-
-
-    public void insertUser(UserEntity user) {
-        executor.diskIO().execute(() -> {
-            sInstance.runInTransaction(() -> {
-                sInstance.userDao().insert(user);
-            });
-        });
-    }
-
-    public void searchUser(int id) {
-        sInstance.userDao().getUserById(id);
-    }
 
     private static final Migration MIGRATION_1_2 = new Migration(1, 2) {
 

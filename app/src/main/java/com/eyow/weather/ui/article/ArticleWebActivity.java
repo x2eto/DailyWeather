@@ -16,7 +16,7 @@
  * You should have received a copy of the GNU General Public License
  * along with Meizhi.  If not, see <http://www.gnu.org/licenses/>.
  */
-package com.eyow.weather.ui.gank;
+package com.eyow.weather.ui.article;
 
 import android.content.Context;
 import android.content.Intent;
@@ -39,7 +39,7 @@ import com.eyow.weather.widget.ProgressWebView;
  * @author Drakeet
  * @see <https://github.com/drakeet/Meizhi/blob/master/app/src/main/java/me/drakeet/meizhi/ui/WebActivity.java>
  */
-public class GankWebActivity extends BaseActivity {
+public class ArticleWebActivity extends BaseActivity {
     private static final String EXTRA_URL = "extra_gank";
     private static final String EXTRA_TITLE = "extra_title";
 
@@ -57,7 +57,7 @@ public class GankWebActivity extends BaseActivity {
      * @return Intent to start FeedWebActivity
      */
     public static Intent newIntent(Context context, String extraURL, String extraTitle) {
-        Intent intent = new Intent(context, GankWebActivity.class);
+        Intent intent = new Intent(context, ArticleWebActivity.class);
         intent.putExtra(EXTRA_URL, extraURL);
         intent.putExtra(EXTRA_TITLE, extraTitle);
         return intent;

@@ -1,4 +1,4 @@
-package com.eyow.weather.ui.gank;
+package com.eyow.weather.ui.article;
 
 import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
@@ -17,13 +17,13 @@ import java.util.List;
 /**
  * Created by lsl on 2017/1/3.
  */
-public class GankAdapter extends RecyclerView.Adapter<GankAdapter.ViewHolder> {
+public class ArticleAdapter extends RecyclerView.Adapter<ArticleAdapter.ViewHolder> {
 
     private List<GankEntity> ganks;
-    private GankContract.Presenter mUserActionsListener;
+    private ArticleContract.Presenter mUserActionsListener;
 
 
-    public GankAdapter(List<GankEntity> ganks, GankContract.Presenter userActionsListener) {
+    public ArticleAdapter(List<GankEntity> ganks, ArticleContract.Presenter userActionsListener) {
         this.ganks = ganks;
         mUserActionsListener = userActionsListener;
     }
@@ -41,7 +41,7 @@ public class GankAdapter extends RecyclerView.Adapter<GankAdapter.ViewHolder> {
     public void onBindViewHolder(ViewHolder holder, int position) {
         final GankEntity gank = ganks.get(position);
         // Create the action handler for the view
-        GanksItemActionHandler itemActionHandler = new GanksItemActionHandler(mUserActionsListener);
+        ArticleItemActionHandler itemActionHandler = new ArticleItemActionHandler(mUserActionsListener);
         holder.getBinding().setVariable(BR.actionHandler, itemActionHandler);
         holder.getBinding().setVariable(BR.gank, gank);
         holder.getBinding().executePendingBindings();
