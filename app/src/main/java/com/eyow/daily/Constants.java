@@ -11,5 +11,5 @@ public interface Constants {
 
     String XIANDU_BASE_URL = "http://gank.io/";
 
-    String[] categories = {"Android", "iOS", "休息视频", "拓展资源", "前端"};
+    String[] categories = {"Android", "iOS", "前端", "拓展资源", "休息视频"};
 }

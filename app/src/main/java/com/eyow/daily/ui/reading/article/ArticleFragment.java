@@ -63,33 +63,34 @@ public class ArticleFragment extends BaseFragment implements RecyclerDelegate<Ar
 
     private void fetchData(int pageNumber, boolean isLoadMore) {
         currentPage = pageNumber;
-        repository.loadArticles(category, pageNumber).subscribe(new Observer<List<Article>>() {
-            @Override
-            public void onSubscribe(Disposable d) {
+        repository.loadArticles(category, pageNumber)
+                .subscribe(new Observer<List<Article>>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
 
-            }
+                    }
 
-            @Override
-            public void onNext(List<Article> articles) {
-                if (isLoadMore) {
-                    adapter.addData(articles);
-                } else {
-                    adapter.setData(articles);
-                }
-            }
+                    @Override
+                    public void onNext(List<Article> articles) {
+                        if (isLoadMore) {
+                            adapter.addData(articles);
+                        } else {
+                            adapter.setData(articles);
+                        }
+                    }
 
-            @Override
-            public void onError(Throwable e) {
+                    @Override
+                    public void onError(Throwable e) {
 
-            }
+                    }
 
-            @Override
-            public void onComplete() {
-                if (binding.srlArticle.isRefreshing()) {
-                    binding.srlArticle.setRefreshing(false);
-                }
-            }
-        });
+                    @Override
+                    public void onComplete() {
+                        if (binding.srlArticle.isRefreshing()) {
+                            binding.srlArticle.setRefreshing(false);
+                        }
+                    }
+                });
     }
 
 
