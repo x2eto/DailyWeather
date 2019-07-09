@@ -1,37 +1,34 @@
 package com.eyow.weather.ui.pictures;
 
 import android.content.Intent;
-
-import androidx.databinding.DataBindingUtil;
-
 import android.os.Bundle;
 import android.os.Handler;
-
-import androidx.annotation.Nullable;
-import androidx.core.app.ActivityCompat;
-import androidx.core.app.ActivityOptionsCompat;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.ActivityOptionsCompat;
+import androidx.databinding.DataBindingUtil;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseFragment;
 import com.eyow.weather.data.remote.model.UnSplash;
 import com.eyow.weather.databinding.FragmentPictureBinding;
 import com.eyow.weather.ui.picturedetail.PictureDetailActivity;
+import com.eyow.weather.widget.EndlessOnScrollListener;
+import com.eyow.weather.widget.RecyclerDelegate;
 
 import java.util.ArrayList;
 import java.util.List;
 
 
-public class PicturesFragment extends BaseFragment implements PicturesContract.View, SwipeRefreshLayout.OnRefreshListener {
+public class PicturesFragment extends BaseFragment implements PicturesContract.View, RecyclerDelegate {
     private static final String TAG = "PicturesFragment";
+
     private PicturesContract.Presenter mPresenter;
     private FragmentPictureBinding binding;
     private PicturesAdapter mAdapter;
@@ -48,10 +45,12 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
 
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle bundle) {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_picture, container, false);
-        binding.srlPicture.setOnRefreshListener(this);
+        binding.srlPicture.setOnRefreshListener(() -> {
+            mPage = 1;
+            mPresenter.loadPictures(mPage, prePageSize);
+        });
 
         setupRecyclerView();
         return binding.getRoot();
@@ -68,27 +67,11 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
 
     private void setupRecyclerView() {
         mAdapter = new PicturesAdapter(new ArrayList<>(), mPresenter);
-        final LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity());
-        binding.rvPicture.setLayoutManager(layoutManager);
+        EndlessOnScrollListener listener = new EndlessOnScrollListener(this);
         binding.rvPicture.setHasFixedSize(true);
         binding.rvPicture.setAdapter(mAdapter);
-        binding.rvPicture.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
-                Log.d(TAG, "onScrolled: LastCompletely" + layoutManager.findLastCompletelyVisibleItemPosition());
-                Log.d(TAG, "onScrolled: ItemCount" + mAdapter.getItemCount());
-                boolean isBottom = layoutManager.findLastCompletelyVisibleItemPosition() >= mAdapter.getItemCount() - 5;
-                if (!binding.srlPicture.isRefreshing() && isBottom) {
-                    if (!mIsFirstTimeTouchBottom) {
-                        binding.srlPicture.setRefreshing(true);
-                        mPage += 1;
-                        mPresenter.loadPictures(mPage, pageSize);
-                    } else {
-                        mIsFirstTimeTouchBottom = false;
-                    }
-                }
-            }
-        });
+        binding.rvPicture.addOnScrollListener(listener);
+
     }
 
 
@@ -122,8 +105,25 @@ public class PicturesFragment extends BaseFragment implements PicturesContract.V
 
 
     @Override
-    public void onRefresh() {
-        mPage = 1;
-        mPresenter.loadPictures(mPage, prePageSize);
+    public void onItemClick(int position, Object item) {
+
+    }
+
+    @Override
+    public boolean onItemLongClick(int position, Object item) {
+        return false;
+    }
+
+    @Override
+    public void onLoadMore() {
+        if (!binding.srlPicture.isRefreshing()) {
+            if (!mIsFirstTimeTouchBottom) {
+                binding.srlPicture.setRefreshing(true);
+                mPage += 1;
+                mPresenter.loadPictures(mPage, pageSize);
+            } else {
+                mIsFirstTimeTouchBottom = false;
+            }
+        }
     }
 }
