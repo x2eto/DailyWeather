@@ -9,9 +9,11 @@
     <color name="windowBackground">#f1f1f1</color>
 
     <color name="primaryText">#222231</color>
+    <color name="secondaryText">#757575</color>
 
     <color name="white">#FFFFFF</color>
     <color name="transparent">#00000000</color>
+    <color name="listDivider">#E5E0E0</color>
 
     <color name="immersive_bars">#ff292929</color>
     <!--default colorful-->
