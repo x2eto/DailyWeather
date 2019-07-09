@@ -10,6 +10,4 @@ public interface Constants {
     int PAGE_SIZE = 10;
 
     String XIANDU_BASE_URL = "http://gank.io/";
-
-    String[] categories = {"Android", "iOS", "前端", "拓展资源", "休息视频"};
 }

@@ -9,7 +9,6 @@ import com.eyow.daily.data.local.AppDatabase;
 import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.remote.api.ReadingApi;
-import com.eyow.daily.data.remote.model.Article;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.utils.ResponseTypeAdapterFactory;
 import com.google.gson.FieldNamingPolicy;
@@ -18,7 +17,6 @@ import com.google.gson.GsonBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -33,7 +31,6 @@ import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
-import retrofit2.http.Path;
 
 import static com.eyow.daily.Constants.XIANDU_BASE_URL;
 
@@ -68,7 +65,7 @@ public class ReadingRepository {
     /**
      * 获取主分类
      */
-    public Observable<Resource<List<CategoryEntity>>> loadCategory(boolean isFeed) {
+    public Observable<Resource<List<CategoryEntity>>> loadCategory() {
         return new NetworkBoundResource<List<CategoryEntity>, List<CategoryEntity>>() {
             @Override
             protected void saveCallResult(@NonNull List<CategoryEntity> item) {
@@ -92,11 +89,10 @@ public class ReadingRepository {
             @NonNull
             @Override
             protected Observable<Resource<List<CategoryEntity>>> createCall() {
-                return isFeed ? readingService.getReadCategories()
+                return readingService.getReadCategories()
                         .flatMap(categories -> Observable.just(categories == null
                                 ? Resource.error("", new ArrayList())
-                                : Resource.success(categories)))
-                        : Observable.just(Resource.success(createCategories()));
+                                : Resource.success(categories)));
             }
         }.getAsObservable();
     }
@@ -154,23 +150,6 @@ public class ReadingRepository {
                 .observeOn(AndroidSchedulers.mainThread());
     }
 
-    public Completable saveArticle(Article article) {
-        return db.insertArticle(article)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
-    }
-
-    public Single<Integer> deleteArticles(List<Article> list) {
-        return db.deleteArticles(list)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
-    }
-
-    public Flowable<List<Article>> loadAllArticle() {
-        return db.loadArticles()
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
-    }
 
     public Completable saveFavorite(Feed feed) {
         return db.insertFeed(feed)
@@ -190,23 +169,4 @@ public class ReadingRepository {
                 .observeOn(AndroidSchedulers.mainThread());
     }
 
-
-    public Observable<List<Article>> loadArticles(String type, int page) {
-        return readingService.getCategoryData(type, page)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread());
-    }
-
-    private List<CategoryEntity> createCategories() {
-        List<CategoryEntity> list = new ArrayList<>();
-        for (int i = 0; i < Constants.categories.length; i++) {
-            CategoryEntity category = new CategoryEntity();
-            category.id = String.valueOf(i);
-            category.name = Constants.categories[i];
-            category.enName = Constants.categories[i];
-            category.rank = i;
-            list.add(category);
-        }
-        return list;
-    }
 }

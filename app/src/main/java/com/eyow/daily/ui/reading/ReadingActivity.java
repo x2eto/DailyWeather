@@ -13,15 +13,12 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
-
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.ui.about.AboutActivity;
 import com.eyow.daily.ui.favorite.FavoriteActivity;
-import com.eyow.daily.ui.favorite.article.FavoriteArticleActivity;
-import com.eyow.daily.ui.reading.article.ArticleFragment;
 import com.google.android.material.tabs.TabLayout;
 
 import java.util.List;
@@ -60,7 +57,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
 
 
     private void initData() {
-        repository.loadCategory(false).subscribe(resource -> {
+        repository.loadCategory().subscribe(resource -> {
             if (resource.isLoaded()) {
                 initViewPager(resource.data);
                 initTabLayout();
@@ -109,8 +106,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
 
         @Override
         public Fragment getItem(int position) {
-//            return ReadingFragment.newInstance(categories.get(position).enName);
-            return ArticleFragment.newInstance(categories.get(position).enName);
+            return ReadingFragment.newInstance(categories.get(position).enName);
         }
 
 
@@ -146,8 +142,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.app_bar_collection:
-//                FavoriteActivity.start(this);
-                FavoriteArticleActivity.start(this);
+                FavoriteActivity.start(this);
                 return true;
             case R.id.app_bar_about:
                 AboutActivity.start(this);

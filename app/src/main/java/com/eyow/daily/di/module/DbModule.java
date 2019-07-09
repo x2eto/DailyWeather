@@ -4,7 +4,6 @@ import android.app.Application;
 
 import androidx.annotation.NonNull;
 
-
 import com.eyow.daily.data.local.AppDatabase;
 import com.eyow.daily.utils.AppExecutors;
 
