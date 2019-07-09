@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">阅读</string>
 
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="navigation_drawer_open">Open drawer</string>
+    <string name="navigation_drawer_close">Close drawer</string>
 
     <string name="gank">文章</string>
     <string name="picture">图片</string>
