@@ -1,12 +1,12 @@
 package com.eyow.weather.widget;
 
-/**
- * Created by lsl on 2017/1/11.
- */
-
 import android.content.Context;
 import android.util.AttributeSet;
+import android.view.ViewGroup;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
 
 /**
@@ -25,14 +25,14 @@ public class ProgressWebView extends WebView {
     public ProgressWebView(Context context, AttributeSet attrs) {
         super(context, attrs);
         progressbar = new ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal);
-        progressbar.setLayoutParams(new LayoutParams(LayoutParams.FILL_PARENT, (int) dp2px(3), 0, 0));
+        progressbar.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) dp2px(3)));
         addView(progressbar);
-        setWebViewClient(new WebViewClient());
-        setWebChromeClient(new WebChromeClient());
+        setWebViewClient(new CustomWebViewClient());
+        setWebChromeClient(new CustomChromeClient());
     }
 
 
-    private class WebChromeClient extends android.webkit.WebChromeClient {
+    private class CustomChromeClient extends WebChromeClient {
         @Override
         public void onProgressChanged(WebView view, int newProgress) {
             if (newProgress == 100) {
@@ -57,9 +57,9 @@ public class ProgressWebView extends WebView {
 
     @Override
     protected void onScrollChanged(int l, int t, int oldl, int oldt) {
-        LayoutParams lp = (LayoutParams) progressbar.getLayoutParams();
-        lp.x = l;
-        lp.y = t;
+        ViewGroup.LayoutParams lp = progressbar.getLayoutParams();
+        lp.height = t;
+        lp.width = l;
         progressbar.setLayoutParams(lp);
         super.onScrollChanged(l, t, oldl, oldt);
     }
@@ -68,13 +68,10 @@ public class ProgressWebView extends WebView {
     /**
      * 无额外处理，不需要重写shouldOverrideUrlLoading
      */
-    private class WebViewClient extends android.webkit.WebViewClient {
+    private class CustomWebViewClient extends WebViewClient {
 
         @Override
-        public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            if (url != null) {
-                //view.loadUrl(url);
-            }
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             return false;
         }
     }

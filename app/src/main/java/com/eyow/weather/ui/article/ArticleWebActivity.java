@@ -20,7 +20,6 @@ package com.eyow.weather.ui.article;
 
 import android.content.Context;
 import android.content.Intent;
-import androidx.databinding.DataBindingUtil;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.KeyEvent;
@@ -28,10 +27,12 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.widget.TextView;
+
+import androidx.appcompat.widget.Toolbar;
 
 import com.eyow.weather.R;
 import com.eyow.weather.base.BaseActivity;
-import com.eyow.weather.databinding.ActivityWebBinding;
 import com.eyow.weather.widget.ProgressWebView;
 
 
@@ -43,19 +44,12 @@ public class ArticleWebActivity extends BaseActivity {
     private static final String EXTRA_URL = "extra_gank";
     private static final String EXTRA_TITLE = "extra_title";
 
-    private ActivityWebBinding binding;
+
     private String gankUrl;
     private String gankTitle;
     private ProgressWebView webView;
+    private TextView titleTxt;
 
-
-    /**
-     * Using newIntent trick, return FeedWebActivity Intent, to avoid `public static`
-     * constant
-     * variable everywhere
-     *
-     * @return Intent to start FeedWebActivity
-     */
     public static Intent newIntent(Context context, String extraURL, String extraTitle) {
         Intent intent = new Intent(context, ArticleWebActivity.class);
         intent.putExtra(EXTRA_URL, extraURL);
@@ -69,10 +63,12 @@ public class ArticleWebActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         gankUrl = getIntent().getStringExtra(EXTRA_URL);
         gankTitle = getIntent().getStringExtra(EXTRA_TITLE);
-        binding = DataBindingUtil.setContentView(this, R.layout.activity_web);
-        bindToolbar(binding.toolbar);
-        webView = binding.webView;
+        setContentView(R.layout.activity_web);
 
+        titleTxt = findViewById(R.id.title);
+        webView = findViewById(R.id.proweb);
+        Toolbar toolbar = findViewById(R.id.web_toolbar);
+        bindToolbar(toolbar);
         initWebSetting(webView);
 
         webView.loadUrl(gankUrl);
@@ -95,10 +91,10 @@ public class ArticleWebActivity extends BaseActivity {
     @Override
     public void setTitle(CharSequence title) {
         super.setTitle(title);
-        binding.title.setSingleLine(true);
-        binding.title.setEllipsize(TextUtils.TruncateAt.MARQUEE);
-        binding.title.setSelected(true);// 跑马灯效果必加
-        binding.title.setText(title);
+        titleTxt.setSingleLine(true);
+        titleTxt.setEllipsize(TextUtils.TruncateAt.MARQUEE);
+        titleTxt.setSelected(true);// 跑马灯效果必加
+        titleTxt.setText(title);
     }
 
 
@@ -107,8 +103,8 @@ public class ArticleWebActivity extends BaseActivity {
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             switch (keyCode) {
                 case KeyEvent.KEYCODE_BACK:
-                    if (binding.webView.canGoBack()) {
-                        binding.webView.goBack();
+                    if (webView != null && webView.canGoBack()) {
+                        webView.goBack();
                     } else {
                         finish();
                     }
@@ -148,8 +144,8 @@ public class ArticleWebActivity extends BaseActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater=getMenuInflater();
-        inflater.inflate(R.menu.menu_web,menu);
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.menu_web, menu);
         return true;
     }
 

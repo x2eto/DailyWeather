@@ -40,7 +40,6 @@
                     android:id="@+id/unsplash_img"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fitsSystemWindows="true"
                     android:transitionName="picture"
                     android:scaleType="centerCrop"
                     app:unsplash="@{unsplash}"

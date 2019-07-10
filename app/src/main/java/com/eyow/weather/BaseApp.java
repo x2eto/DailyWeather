@@ -3,6 +3,8 @@ package com.eyow.weather;
 import android.app.Activity;
 import android.app.Application;
 
+import androidx.appcompat.app.AppCompatDelegate;
+
 import com.eyow.weather.di.component.DaggerAppComponent;
 import com.eyow.weather.di.module.ApiModule;
 import com.eyow.weather.di.module.DbModule;
@@ -31,6 +33,7 @@ public class BaseApp extends Application implements HasActivityInjector {
     @Override
     public void onCreate() {
         super.onCreate();
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         DaggerAppComponent.builder()
                 .application(this)
                 .apiModule(new ApiModule())

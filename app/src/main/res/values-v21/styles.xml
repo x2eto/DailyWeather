@@ -2,12 +2,12 @@
 
     <style name="AppTheme.NoActionBar"
         parent="AppTheme">
-        <!--状态栏是否透明-->
+       <!-- &lt;!&ndash;状态栏是否透明&ndash;&gt;
         <item name="android:windowTranslucentStatus">true</item>
-        <!--底部导航栏是否透明-->
+        &lt;!&ndash;底部导航栏是否透明&ndash;&gt;
         <item name="android:windowTranslucentNavigation">true</item>
-        <!--状态栏是否覆盖在ContentView上,与 fitsSystemWindows等价-->
-        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        &lt;!&ndash;状态栏是否覆盖在ContentView上,与 fitsSystemWindows等价&ndash;&gt;
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>-->
         <!--状态栏颜色-->
         <item name="android:statusBarColor">@color/transparent</item>
     </style>
