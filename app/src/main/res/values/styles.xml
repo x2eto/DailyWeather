@@ -28,7 +28,7 @@
 
     <style name="AppTheme.NoActionBar" parent="AppTheme" />
 
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Light">
         <item name="colorControlNormal">@color/colorControlNormal</item>
     </style>
 
