@@ -2,17 +2,14 @@ package com.eyow.daily.ui.picture;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
-
 import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.eyow.daily.BR;
 import com.eyow.daily.R;
 import com.eyow.daily.data.remote.model.Picture;
 import com.eyow.daily.databinding.FeedListFooterBinding;
-import com.eyow.daily.databinding.ItemFavoriteArticleBinding;
+import com.eyow.daily.databinding.ItemPictureBinding;
 import com.eyow.daily.widget.RecyclerDelegate;
-
 import java.util.List;
 
 /**
@@ -36,8 +33,8 @@ public class PictureAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         if (viewType == TYPE_ITEM) {
-            ItemFavoriteArticleBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
-                    R.layout.item_favorite_article, parent, false);
+            ItemPictureBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
+                    R.layout.item_picture, parent, false);
             return new RecyclerViewHolder(binding);
         } else if (viewType == TYPE_FOOTER) {
             FeedListFooterBinding binding = DataBindingUtil.inflate(LayoutInflater.from(parent.getContext()),
@@ -52,14 +49,13 @@ public class PictureAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
         if (getItemViewType(position) == TYPE_ITEM) {
             final Picture picture = pictures.get(position);
-            ItemFavoriteArticleBinding binding = ((RecyclerViewHolder) holder).getViewDataBinding();
-            binding.setPosition(position);
+            ItemPictureBinding binding = ((RecyclerViewHolder) holder).getViewDataBinding();
             binding.setDelegate(mDelegate);
-            binding.setVariable(BR.article, picture);
+            binding.setVariable(BR.picture, picture);
             binding.executePendingBindings();
         } else if (getItemViewType(position) == TYPE_FOOTER) {
             FeedListFooterBinding binding = ((FooterViewHolder) holder).getViewDataBinding();
-            binding.setVariable(BR.footText, getItemCount() > 20 ? footerTxt : "");
+            binding.setVariable(BR.footText, getItemCount() > 15 ? footerTxt : "");
             binding.executePendingBindings();
         }
     }
@@ -81,13 +77,6 @@ public class PictureAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
 
-    //删除数据
-    public void removeData(int position) {
-        pictures.remove(position);
-        notifyItemRemoved(position);
-    }
-
-
     public void setData(List<Picture> pictures) {
         this.pictures = pictures;
         notifyDataSetChanged();
@@ -97,12 +86,6 @@ public class PictureAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     public void addData(List<Picture> data) {
         pictures.addAll(data);
         notifyDataSetChanged();
-    }
-
-
-    public void selectItem(int position, boolean selected) {
-        Picture article = pictures.get(position).setSelected(selected);
-        notifyItemChanged(position, article);
     }
 
 
@@ -116,16 +99,16 @@ public class PictureAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
      */
     static class RecyclerViewHolder extends RecyclerView.ViewHolder {
 
-        private final ItemFavoriteArticleBinding binding;
+        private final ItemPictureBinding binding;
 
 
-        public RecyclerViewHolder(ItemFavoriteArticleBinding binding) {
+        public RecyclerViewHolder(ItemPictureBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
 
 
-        public ItemFavoriteArticleBinding getViewDataBinding() {
+        public ItemPictureBinding getViewDataBinding() {
             return binding;
         }
     }

@@ -1,7 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="AppTheme"
+        parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Customize your theme here. -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -16,38 +17,43 @@
         <item name="android:windowBackground">@color/windowBackground</item>
         <!-- <item name="android:colorBackground">@color/windowBackground</item>-->
 
-
         <item name="tabIndicatorColor">@color/tabIndicatorColor</item>
         <item name="tabBackground">@color/tabBackground</item>
         <item name="tabTextColor">@color/tabTextColor</item>
 
-        <item name="android:navigationBarColor" tools:targetApi="lollipop">@color/immersive_bars
+        <item name="android:navigationBarColor"
+            tools:targetApi="lollipop">@color/immersive_bars
         </item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">true
+        <item name="android:windowLightStatusBar"
+            tools:targetApi="m">true
         </item>
     </style>
 
+    <style name="AppTheme.NoActionBar"
+        parent="AppTheme"></style>
 
-    <style name="AppTheme.NoActionBar" parent="AppTheme"></style>
-
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+    <style name="AppTheme.AppBarOverlay"
+        parent="ThemeOverlay.AppCompat.Dark.ActionBar">
         <item name="colorControlNormal">@color/colorControlNormal</item>
     </style>
 
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light">
+    <style name="AppTheme.PopupOverlay"
+        parent="ThemeOverlay.AppCompat.Light">
         <item name="android:colorBackground">@android:color/white</item><!--设置背景颜色的-->
         <item name="android:textColorPrimary">@color/primaryText</item><!--设置文字颜色的-->
         <item name="android:textSize">16sp</item><!--设置文字大小的-->
         <item name="actionOverflowMenuStyle">@style/OverflowMenuTheme</item>
     </style>
 
-    <style name="OverflowMenuTheme" parent="Widget.AppCompat.Light.PopupMenu.Overflow">
+    <style name="OverflowMenuTheme"
+        parent="Widget.AppCompat.Light.PopupMenu.Overflow">
         <item name="overlapAnchor">true</item><!--这个属性设置为false，就能使得popup在Toolbar的下面显示-->
     </style>
 
-    <style name="Widget.Daily" parent="android:Widget" />
+    <style name="Widget.Daily"
+        parent="android:Widget"></style>
 
-    <style name="Widget.Daily.MainPage" />
+    <style name="Widget.Daily.MainPage"/>
 
     <style name="Widget.Daily.MainPage.Title">
         <item name="android:layout_marginStart">10dp</item>
@@ -73,7 +79,8 @@
         <item name="android:singleLine">true</item>
     </style>
 
-    <style name="Widget.Daily.FeedTime" parent="Widget.Daily.CategoryName">
+    <style name="Widget.Daily.FeedTime"
+        parent="Widget.Daily.CategoryName">
         <item name="android:layout_marginStart">8dp</item>
     </style>
 

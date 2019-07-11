@@ -1,23 +1,17 @@
 package com.eyow.daily;
 
 import android.os.Bundle;
-
-import com.eyow.daily.base.BaseActivity;
-
-import androidx.core.view.GravityCompat;
-import androidx.appcompat.app.ActionBarDrawerToggle;
-
+import android.view.Menu;
 import android.view.MenuItem;
-
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.ui.about.AboutActivity;
+import com.eyow.daily.ui.picture.PictureActivity;
 import com.eyow.daily.ui.reading.ReadingActivity;
 import com.google.android.material.navigation.NavigationView;
-
-import androidx.drawerlayout.widget.DrawerLayout;
-
-import androidx.appcompat.widget.Toolbar;
-
-import android.view.Menu;
 
 public class MainActivity extends BaseActivity
         implements NavigationView.OnNavigationItemSelectedListener {
@@ -74,6 +68,7 @@ public class MainActivity extends BaseActivity
                 ReadingActivity.start(this);
                 break;
             case R.id.nav_image:
+                PictureActivity.start(this);
                 break;
             case R.id.nav_setting:
                 break;

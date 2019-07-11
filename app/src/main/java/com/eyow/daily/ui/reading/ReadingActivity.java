@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
@@ -14,26 +13,19 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
-
-
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.repository.ReadingRepository;
-import com.eyow.daily.ui.about.AboutActivity;
-import com.eyow.daily.ui.favorite.FavoriteActivity;
 import com.eyow.daily.ui.favorite.article.FavoriteArticleActivity;
 import com.eyow.daily.ui.reading.article.ArticleFragment;
 import com.google.android.material.tabs.TabLayout;
-
-import java.util.List;
-
-import javax.inject.Inject;
-
 import dagger.android.AndroidInjection;
 import dagger.android.AndroidInjector;
 import dagger.android.DispatchingAndroidInjector;
 import dagger.android.support.HasSupportFragmentInjector;
+import java.util.List;
+import javax.inject.Inject;
 
 public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector {
     private static final String TAG = "ReadingActivity";
@@ -53,6 +45,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
         Intent intent = new Intent(context, ReadingActivity.class);
         context.startActivity(intent);
     }
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -116,7 +109,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
 
         @Override
         public Fragment getItem(int position) {
-//            return ReadingFragment.newInstance(categories.get(position).enName);
+            //            return ReadingFragment.newInstance(categories.get(position).enName);
             return ArticleFragment.newInstance(categories.get(position).enName);
         }
 
@@ -153,14 +146,15 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.app_bar_collection:
-//                FavoriteActivity.start(this);
                 FavoriteArticleActivity.start(this);
-                return true;
-            case R.id.app_bar_about:
-                AboutActivity.start(this);
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
         }
+    }
+
+
+    @Override public boolean canBack() {
+        return true;
     }
 }

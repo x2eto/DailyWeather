@@ -31,7 +31,7 @@
                     android:singleLine="true"
                     android:text="图片"
                     android:textColor="@color/primaryText"
-                    android:textSize="16sp" />
+                    android:textSize="16sp"/>
 
             </androidx.appcompat.widget.Toolbar>
 
@@ -47,10 +47,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
-                android:scrollbarSize="2dp"
-                android:scrollbarStyle="outsideOverlay"
-                android:scrollbars="vertical"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="15dp"
+                android:scrollbars="none"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     </LinearLayout>
