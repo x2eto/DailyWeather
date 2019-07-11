@@ -2,6 +2,14 @@
     <string name="app_name">阅读</string>
     <string name="version">Version&#160;%s</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_main">首页</string>
+    <string name="navigation_drawer_open">Open drawer</string>
+    <string name="navigation_drawer_close">Close drawer</string>
+    <string name="action_settings">设置</string>
+
+    <string name="menu_home">首页</string>
+    <string name="menu_article">文章</string>
+    <string name="menu_image">图片</string>
+    <string name="menu_setting">设置</string>
+    <string name="menu_about">关于</string>
 </resources>

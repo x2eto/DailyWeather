@@ -1,5 +1,7 @@
 package com.eyow.daily.ui.reading;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -46,6 +48,11 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     @Inject
     DispatchingAndroidInjector<Fragment> dispatchingAndroidInjector;
 
+
+    public static void start(Context context) {
+        Intent intent = new Intent(context, ReadingActivity.class);
+        context.startActivity(intent);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

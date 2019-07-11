@@ -135,7 +135,7 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate<F
                 selectedList.clear();
                 showDeleteMenu(false);
             }
-        }, throwable -> toast("操作失败，请重试！"));
+        }, throwable -> toast(this, "操作失败，请重试！"));
     }
 
 
@@ -177,9 +177,5 @@ public class FavoriteActivity extends BaseActivity implements RecyclerDelegate<F
     @Override
     public boolean canBack() {
         return true;
-    }
-
-    private void toast(String txt) {
-        Toast.makeText(FavoriteActivity.this, txt, Toast.LENGTH_SHORT).show();
     }
 }

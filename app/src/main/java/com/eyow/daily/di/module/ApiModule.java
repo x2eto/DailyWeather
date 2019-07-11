@@ -3,6 +3,7 @@ package com.eyow.daily.di.module;
 import android.app.Application;
 
 
+import com.eyow.daily.data.remote.api.PictureApi;
 import com.eyow.daily.data.remote.api.ReadingApi;
 import com.eyow.daily.utils.AppExecutors;
 import com.google.gson.Gson;
@@ -80,4 +81,9 @@ public class ApiModule {
         return retrofit.create(ReadingApi.class);
     }
 
+    @Provides
+    @Singleton
+    PictureApi providePictureApiService(Retrofit retrofit) {
+        return retrofit.create(PictureApi.class);
+    }
 }

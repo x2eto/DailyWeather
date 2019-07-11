@@ -3,6 +3,7 @@ package com.eyow.daily.di.module;
 
 import com.eyow.daily.ui.favorite.FavoriteActivity;
 import com.eyow.daily.ui.favorite.article.FavoriteArticleActivity;
+import com.eyow.daily.ui.picture.PictureActivity;
 import com.eyow.daily.ui.reading.FeedWebActivity;
 import com.eyow.daily.ui.reading.ReadingActivity;
 import com.eyow.daily.ui.reading.ReadingModule;
@@ -29,4 +30,6 @@ public abstract class ActivityModule {
     @ContributesAndroidInjector()
     abstract FavoriteArticleActivity contributeFavoriteArticleActivity();
 
+    @ContributesAndroidInjector()
+    abstract PictureActivity contributePictureActivity();
 }
