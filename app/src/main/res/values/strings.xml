@@ -9,12 +9,14 @@
     <string name="about">关于</string>
     <string name="settings">设置</string>
 
+    <string name="set_theme">主题设置</string>
+    <string name="set_collect">清空收藏</string>
+
     <string name="version">Version&#160;%s</string>
 
     <string name="introduce">项目是日常练习所写，有问题望大家反馈，后续会不断改进\n\n主要数据来源：\n\n#技术干货
         http://gank.io\n#图片 https://unsplash.com\n其他资源：\n#应用Icons
         https://material.io/icons\n</string>
 
-    <string name="title_activity_settings">设置</string>
 
 </resources>

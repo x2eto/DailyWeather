@@ -1,9 +1,7 @@
 package com.eyow.weather.utils;
 
 import android.content.Context;
-
-import androidx.databinding.BindingAdapter;
-
+import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
@@ -11,15 +9,12 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.databinding.BindingAdapter;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.eyow.weather.R;
 import com.eyow.weather.data.remote.model.UnSplash;
-
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 import static com.eyow.weather.utils.TimeUtil.getTimeRange;
 
@@ -98,6 +93,15 @@ public class DataBindingAdapter {
         view.setLayoutParams(layoutParams);
     }
 
+    @BindingAdapter("android:src")
+    public static void setSrc(ImageView view, int resId) {
+        view.setImageResource(resId);
+    }
+
+    @BindingAdapter("android:src")
+    public static void setSrc(ImageView view, Bitmap bitmap) {
+        view.setImageBitmap(bitmap);
+    }
 
     public static int getW(Context context) {
         DisplayMetrics dm = context.getResources().getDisplayMetrics();
