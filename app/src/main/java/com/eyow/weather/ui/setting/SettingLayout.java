@@ -2,6 +2,7 @@ package com.eyow.weather.ui.setting;
 
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.os.Build;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
@@ -33,10 +34,15 @@ public class SettingLayout extends LinearLayout {
         super(context, attrs, defStyleAttr, defStyleRes);
     }
 
-   
+
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
     }
 }

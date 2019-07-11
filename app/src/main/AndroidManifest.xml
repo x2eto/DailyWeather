@@ -33,6 +33,11 @@
         <activity
             android:name=".ui.setting.SettingsActivity"
             android:label="@string/settings">
+
+        </activity>
+        <activity
+            android:name=".ui.article.ArticleActivity"
+            android:label="@string/settings">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

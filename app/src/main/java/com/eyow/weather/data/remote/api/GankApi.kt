@@ -16,7 +16,6 @@ import retrofit2.http.Path
 interface GankApi {
 
 
-
     @GET("/day/history")
     fun getDay()// 获取有效发布日期
 
@@ -27,7 +26,7 @@ interface GankApi {
     fun searchData(@Path("category") category: String, @Path("count") count: Int, @Path("page") page: Int)
 
     @GET("day/{year}/{month}/{day}")
-    fun getGankData(
+    fun getGankByTime(
             @Path("year") year: Int,
             @Path("month") month: Int,
             @Path("day") day: Int): Observable<GankData>
@@ -38,20 +37,9 @@ interface GankApi {
     @GET("data/Android/" + GANK_SIZE + "/{page}")
     fun getAndroidData(@Path("page") page: Int): Observable<AndroidData>
 
-    @GET("data/IOS/" + GANK_SIZE + "/{page}")
-    fun getIOSData(@Path("page") page: Int): Observable<AndroidData>
+    @GET("data/{type}/" + GANK_SIZE + "/{page}")
+    fun getData(@Path("type") type: String, @Path("page") page: Int): Observable<AndroidData>
 
-    @GET("data/前端/" + GANK_SIZE + "/{page}")
-    fun getWebData(@Path("page") page: Int): Observable<AndroidData>
-
-    @GET("data/拓展资源/" + GANK_SIZE + "/{page}")
-    fun getExpandData(@Path("page") page: Int): Observable<AndroidData>
-
-    @GET("data/福利/" + GANK_SIZE + "/{page}")
-    fun getWelfareData(@Path("page") page: Int): Observable<AndroidData>
-
-    @GET("data/休息视频/" + GANK_SIZE + "/{page}")
-    fun getVideoData(@Path("page") page: Int): Observable<AndroidData>
 
     @GET("data/all/" + GANK_SIZE + "/{page}")
     fun getAllData(@Path("page") page: Int): Observable<AndroidData>

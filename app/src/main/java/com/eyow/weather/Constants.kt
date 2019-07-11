@@ -7,6 +7,7 @@ package com.eyow.weather
  *
  */
 
+
 const val PAGE_SIZE = 10
 const val GANK_SIZE = 10
 const val CACHE_CITY = "cache_city"

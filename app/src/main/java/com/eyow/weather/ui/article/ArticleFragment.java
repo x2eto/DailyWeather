@@ -32,6 +32,8 @@ import javax.inject.Singleton;
 @Singleton
 public class ArticleFragment extends BaseFragment implements ArticleContract.View, SwipeRefreshLayout.OnRefreshListener {
 
+    private static final String ARG_CATEGORY = "arg_category";
+
     private FragmentGankBinding binding;
     private ArticleContract.Presenter mPresenter;
     private ArticleAdapter mAdapter;
@@ -39,6 +41,14 @@ public class ArticleFragment extends BaseFragment implements ArticleContract.Vie
     private boolean isRefresh = false;
     private int mPage = 1;
 
+
+    public static ArticleFragment newInstance(String category) {
+        ArticleFragment fragment = new ArticleFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(ARG_CATEGORY, category);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
 
     @Inject
     public ArticleFragment() { }

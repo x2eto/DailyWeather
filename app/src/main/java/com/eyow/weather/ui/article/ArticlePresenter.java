@@ -13,7 +13,7 @@ import javax.inject.Singleton;
 @Singleton
 public class ArticlePresenter implements ArticleContract.Presenter {
     private static final String TAG = "ArticlePresenter";
-
+    private String[] categories = {"Android", "iOS", "前端", "拓展资源", "休息视频"};
     private ArticleContract.View mGankView;
     private final ArticleRepository mRepository;
 
@@ -30,7 +30,7 @@ public class ArticlePresenter implements ArticleContract.Presenter {
 
     @Override
     public void loadData(int page) {
-        mRepository.getAndroid(page)
+        mRepository.getDataByType("Android", page)
                 .subscribe(resource -> {
                     if (resource.isLoaded()) {
                         mGankView.showGank(resource.data);
@@ -47,5 +47,9 @@ public class ArticlePresenter implements ArticleContract.Presenter {
     public void takeView(ArticleContract.View view) {
         mGankView = view;
         mGankView.setPresenter(this);
+    }
+
+    public String[] getCategories() {
+        return categories;
     }
 }

@@ -51,14 +51,14 @@ public class ArticleRepository {
     }
 
 
-    public Observable<GankData> getGankData(int year, int month, int day) {
-        return gankService.getGankData(year, month, day)
+    public Observable<GankData> getGankByTime(int year, int month, int day) {
+        return gankService.getGankByTime(year, month, day)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
 
 
-    public Observable<Resource<List<GankEntity>>> getAndroid(int page) {
+    public Observable<Resource<List<GankEntity>>> getDataByType(String type, int page) {
         return new NetworkBoundResource<List<GankEntity>, AndroidData>() {
 
             @Override
@@ -80,7 +80,7 @@ public class ArticleRepository {
             @NonNull
             @Override
             protected Observable<Resource<AndroidData>> createCall() {
-                return gankService.getAndroidData(page)
+                return gankService.getData(type, page)
                         .flatMap(androidData -> Observable.just(androidData == null
                                 ? Resource.error("", new AndroidData())
                                 : Resource.success(androidData)));
