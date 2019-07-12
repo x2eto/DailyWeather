@@ -3,8 +3,10 @@ package com.eyow.daily.di.module;
 import android.app.Application;
 
 
+import com.eyow.daily.data.remote.api.OneApi;
 import com.eyow.daily.data.remote.api.PictureApi;
 import com.eyow.daily.data.remote.api.ReadingApi;
+import com.eyow.daily.data.repository.OneRepository;
 import com.eyow.daily.utils.AppExecutors;
 import com.google.gson.Gson;
 
@@ -53,7 +55,7 @@ public class ApiModule {
     @Singleton
     OkHttpClient provideOkhttpClient(Cache cache) {
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-        logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
+        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
 
         OkHttpClient.Builder httpClient = new OkHttpClient.Builder();
         httpClient.cache(cache);
@@ -86,4 +88,11 @@ public class ApiModule {
     PictureApi providePictureApiService(Retrofit retrofit) {
         return retrofit.create(PictureApi.class);
     }
+
+    @Provides
+    @Singleton
+    OneApi provideOneApiService(Retrofit retrofit) {
+        return retrofit.create(OneApi.class);
+    }
+
 }
