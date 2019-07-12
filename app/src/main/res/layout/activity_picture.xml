@@ -31,11 +31,16 @@
                     android:singleLine="true"
                     android:text="图片"
                     android:textColor="@color/primaryText"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp" />
 
             </androidx.appcompat.widget.Toolbar>
 
         </com.google.android.material.appbar.AppBarLayout>
+
+        <FrameLayout
+            android:id="@+id/picture_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/srl_picture"
@@ -48,11 +53,11 @@
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
                 android:paddingLeft="10dp"
-                android:paddingRight="10dp"
                 android:paddingTop="10dp"
+                android:paddingRight="10dp"
                 android:paddingBottom="15dp"
                 android:scrollbars="none"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     </LinearLayout>

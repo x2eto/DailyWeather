@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.databinding.DataBindingUtil;
@@ -13,6 +14,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+
 import com.eyow.daily.R;
 import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.local.entity.CategoryEntity;
@@ -20,11 +22,14 @@ import com.eyow.daily.data.repository.ReadingRepository;
 import com.eyow.daily.ui.favorite.article.FavoriteArticleActivity;
 import com.eyow.daily.ui.reading.article.ArticleFragment;
 import com.google.android.material.tabs.TabLayout;
+
 import dagger.android.AndroidInjection;
 import dagger.android.AndroidInjector;
 import dagger.android.DispatchingAndroidInjector;
 import dagger.android.support.HasSupportFragmentInjector;
+
 import java.util.List;
+
 import javax.inject.Inject;
 
 public class ReadingActivity extends BaseActivity implements HasSupportFragmentInjector {
@@ -71,7 +76,7 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
 
     private void initViewPager(List<CategoryEntity> categories) {
         this.categories = categories;
-        pagerAdapter = new ReadingPagerAdapter(getSupportFragmentManager());
+        pagerAdapter = new ReadingPagerAdapter(getSupportFragmentManager(), categories);
         viewPager = findViewById(R.id.view_pager);
         viewPager.setAdapter(pagerAdapter);
         viewPager.setOffscreenPageLimit(categories.size());
@@ -102,32 +107,6 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     }
 
 
-    private class ReadingPagerAdapter extends FragmentPagerAdapter {
-
-        ReadingPagerAdapter(FragmentManager fm) { super(fm); }
-
-
-        @Override
-        public Fragment getItem(int position) {
-            //            return ReadingFragment.newInstance(categories.get(position).enName);
-            return ArticleFragment.newInstance(categories.get(position).enName);
-        }
-
-
-        @Nullable
-        @Override
-        public CharSequence getPageTitle(int position) {
-            return categories.get(position).name;
-        }
-
-
-        @Override
-        public int getCount() {
-            return categories.size();
-        }
-    }
-
-
     @Override
     public AndroidInjector<Fragment> supportFragmentInjector() {
         return dispatchingAndroidInjector;
@@ -154,7 +133,8 @@ public class ReadingActivity extends BaseActivity implements HasSupportFragmentI
     }
 
 
-    @Override public boolean canBack() {
+    @Override
+    public boolean canBack() {
         return true;
     }
 }
