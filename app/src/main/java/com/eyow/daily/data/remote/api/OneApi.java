@@ -3,7 +3,9 @@ package com.eyow.daily.data.remote.api;
 import com.google.gson.JsonObject;
 
 import io.reactivex.Observable;
-import retrofit2.http.GET;
+import retrofit2.http.Field;
+import retrofit2.http.FormUrlEncoded;
+import retrofit2.http.POST;
 
 /**
  * @Desc: ${desc}
@@ -11,7 +13,8 @@ import retrofit2.http.GET;
  * @Date: 2019/7/12 0012
  */
 public interface OneApi {
-    //    http://v3.wufazhuce.com:8000
-    @GET("/api/onelist/idlist")
-    Observable<JsonObject> getHomeData();
+    @FormUrlEncoded
+    @POST("/api/index/index")
+    Observable<JsonObject> getHomeData(@Field("TransCode") String transCode,
+                                       @Field("OpenId") String openId);
 }

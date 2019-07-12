@@ -40,7 +40,7 @@ public class OneRepository {
         this.db = db;
         oneService = new Retrofit.Builder()
                 .client(okHttpClient)
-                .baseUrl("http://v3.wufazhuce.com:8000/")
+                .baseUrl("https://api.hibai.cn/")
                 .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .build().create(OneApi.class);
@@ -48,7 +48,7 @@ public class OneRepository {
 
 
     public Observable<JsonObject> loadHomeData() {
-        return oneService.getHomeData()
+        return oneService.getHomeData("030111","123456789")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
     }
