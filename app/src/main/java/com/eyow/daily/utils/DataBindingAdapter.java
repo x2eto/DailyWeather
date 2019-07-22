@@ -11,6 +11,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 
 import static com.eyow.daily.utils.TimeUtil.getTimeRange;
+import static com.eyow.daily.utils.TimeUtil.timeStylized;
 
 /**
  * Created by lsl on 2017/1/12.
@@ -20,6 +21,12 @@ public class DataBindingAdapter {
     @BindingAdapter("prettyTime")
     public static void setDate(TextView view, String time) {
         view.setText(time != null ? getTimeRange(time) : null);
+    }
+
+
+    @BindingAdapter("stylizeTime")
+    public static void stylized(TextView view, String time) {
+        view.setText(time != null ? timeStylized(time) : null);
     }
 
 

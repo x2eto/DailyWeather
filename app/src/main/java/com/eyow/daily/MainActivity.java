@@ -1,40 +1,39 @@
 package com.eyow.daily;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
-
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-
+import androidx.fragment.app.Fragment;
 import com.eyow.daily.base.BaseActivity;
 import com.eyow.daily.data.repository.OneRepository;
 import com.eyow.daily.ui.about.AboutActivity;
+import com.eyow.daily.ui.home.HomeFragment;
 import com.eyow.daily.ui.picture.PictureActivity;
 import com.eyow.daily.ui.reading.ReadingActivity;
 import com.eyow.daily.ui.setting.SettingActivity;
+import com.eyow.daily.utils.ActivityUtils;
 import com.google.android.material.navigation.NavigationView;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-
+import dagger.android.AndroidInjection;
+import dagger.android.AndroidInjector;
+import dagger.android.DispatchingAndroidInjector;
+import dagger.android.support.HasSupportFragmentInjector;
 import javax.inject.Inject;
 
-import dagger.android.AndroidInjection;
-import io.reactivex.Observer;
-import io.reactivex.functions.Action;
-import io.reactivex.functions.Consumer;
-
 public class MainActivity extends BaseActivity
-        implements NavigationView.OnNavigationItemSelectedListener {
-    private static final String TAG = "MainActivity";
+        implements NavigationView.OnNavigationItemSelectedListener, HasSupportFragmentInjector {
 
+    @Inject
+    Gson gson;
     @Inject
     OneRepository repository;
     @Inject
-    Gson gson;
+    DispatchingAndroidInjector<Fragment> dispatchingAndroidInjector;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,26 +50,15 @@ public class MainActivity extends BaseActivity
         drawer.addDrawerListener(toggle);
         toggle.syncState();
         navigationView.setNavigationItemSelectedListener(this);
+
+        HomeFragment fragment = (HomeFragment) getSupportFragmentManager().findFragmentById(R.id.frag_container_main);
+        if (fragment == null) {
+            fragment = HomeFragment.newInstance();
+            ActivityUtils.addFragmentToActivity(
+                    getSupportFragmentManager(), fragment, R.id.frag_container_main);
+        }
     }
 
-    private void getData() {
-        repository.loadHomeData().subscribe(new Consumer<JsonObject>() {
-            @Override
-            public void accept(JsonObject jsonObject) throws Exception {
-                Log.d(TAG, "accept: " + gson.toJson(jsonObject));
-            }
-        }, new Consumer<Throwable>() {
-            @Override
-            public void accept(Throwable throwable) throws Exception {
-                Log.d(TAG, "accept: " + throwable.getMessage());
-            }
-        }, new Action() {
-            @Override
-            public void run() throws Exception {
-                Log.d(TAG, "run: ");
-            }
-        });
-    }
 
     @Override
     public void onBackPressed() {
@@ -82,17 +70,18 @@ public class MainActivity extends BaseActivity
         }
     }
 
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main, menu);
         return true;
     }
 
+
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case R.id.action_settings:
-                getData();
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
@@ -121,9 +110,13 @@ public class MainActivity extends BaseActivity
                 break;
         }
 
-
         DrawerLayout drawer = findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
         return true;
+    }
+
+
+    @Override public AndroidInjector<Fragment> supportFragmentInjector() {
+        return dispatchingAndroidInjector;
     }
 }

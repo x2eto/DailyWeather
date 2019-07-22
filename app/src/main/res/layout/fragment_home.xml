@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.eyow.daily.data.remote.model.OneBean"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingTop="60dp"
+        android:paddingBottom="20dp"
+        android:background="@color/white">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:stylizeTime="@{vm.date}"
+            tools:text="2019 / 07 / 22"
+            android:layout_marginTop="20dp"
+            android:textColor="@color/secondaryText"
+            android:textSize="15sp"
+            android:letterSpacing="0.2"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@{vm.vol}"
+            android:textColor="@color/secondaryText"
+            tools:text="VOL.2480"
+            android:textSize="10sp"/>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:layout_marginTop="12dp"
+            app:imageUrl="@{vm.imgUrl}"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text='@{String.format("%s | %s",vm.imgKind,vm.imgAuthor)}'
+            android:layout_marginTop="20dp"
+            tools:text="摄影|Atrava Tuis"
+            android:textColor="@color/secondaryText"
+            android:textSize="10sp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="20dp"
+            android:text="@{vm.word}"
+            android:textColor="@color/primaryText"
+            android:textSize="14sp"
+            android:lineSpacingMultiplier="1.5"
+            tools:text="有时候，负面情绪会突然排山倒海地汹涌而至，似乎要把你湮没，千万不要试图阻挡这些情绪，这样反而会让你备受煎熬。正确的做法是，坦然接受这些情绪所携带的能量，利用它来强化求生的决心。"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{vm.wordFrom}"
+            android:textColor="@color/secondaryText"
+            tools:text="贝尔·格里尔斯《荒野求生》"
+            android:textSize="10sp"/>
+
+    </LinearLayout>
+</layout>

@@ -2,18 +2,16 @@ package com.eyow.daily.data.repository;
 
 import com.eyow.daily.data.local.AppDatabase;
 import com.eyow.daily.data.remote.api.OneApi;
+import com.eyow.daily.data.remote.model.OneResponse;
 import com.eyow.daily.utils.ResponseTypeAdapterFactory;
 import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonObject;
-
-import javax.inject.Inject;
-import javax.inject.Singleton;
-
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import javax.inject.Inject;
+import javax.inject.Singleton;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
@@ -47,7 +45,7 @@ public class OneRepository {
     }
 
 
-    public Observable<JsonObject> loadHomeData() {
+    public Observable<OneResponse> loadHomeData() {
         return oneService.getHomeData("030111","123456789")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());

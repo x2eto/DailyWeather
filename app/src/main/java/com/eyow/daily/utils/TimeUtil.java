@@ -1,8 +1,11 @@
 package com.eyow.daily.utils;
 
+import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.Locale;
 
 /**
@@ -29,11 +32,10 @@ public class TimeUtil {
 
     private static final int seconds_of_1year = seconds_of_30days * 12;
 
+
     /**
      * 将Data类型转化为时间字符串
      *
-     * @param time
-     * @param format
      * @return 时间字符串
      */
     public static String date2String(Date time, SimpleDateFormat format) {
@@ -44,7 +46,7 @@ public class TimeUtil {
     /**
      * 将长时间格式字符串转换为时间 yyyy-MM-dd HH:mm:ss
      *
-     * @param time   时间字符串
+     * @param time 时间字符串
      * @param format 时间格式
      * @return Date类型
      */
@@ -63,7 +65,7 @@ public class TimeUtil {
     /**
      * 获取星期
      *
-     * @param time   时间字符串
+     * @param time 时间字符串
      * @param format 时间格式
      * @return 星期
      */
@@ -71,11 +73,9 @@ public class TimeUtil {
         return new SimpleDateFormat("EEEE", Locale.getDefault()).format(string2Date(time, format));
     }
 
+
     /**
      * 格式化时间
-     *
-     * @param mTime
-     * @return
      */
     public static String getTimeRange(String mTime) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
@@ -101,10 +101,10 @@ public class TimeUtil {
 
             return elapsedTime / seconds_of_1minute + "分钟前";
         }
-//        if (elapsedTime < seconds_of_1hour) {
-//
-//            return "半小时前";
-//        }
+        //        if (elapsedTime < seconds_of_1hour) {
+        //
+        //            return "半小时前";
+        //        }
         if (elapsedTime < seconds_of_1day) {
 
             return elapsedTime / seconds_of_1hour + "小时前";
@@ -132,9 +132,27 @@ public class TimeUtil {
         return "";
     }
 
+
+    public static String timeStylized(String time) {
+        DateFormat formatter = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
+        try {
+            Date date = formatter.parse(time);
+            GregorianCalendar calendar = new GregorianCalendar();
+            calendar.setTime(date);
+            int year = calendar.get(Calendar.YEAR);
+            int month = (calendar.get(Calendar.MONTH) + 1);
+            int day = calendar.get(Calendar.DAY_OF_MONTH);
+            String monStr = month < 10 ? "0" + month : String.valueOf(month);
+            return year + " / " + monStr + " / " + day;
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+
     public static void main(String[] args) {
-        String ll = "2019-05-27T00:00:10.0Z";
-        String t = getTimeRange(ll);
-        System.out.println(t);
+        // TODO Auto-generated method stub
+        System.out.println(timeStylized("2017-02-15 16:03:00"));
     }
 }
