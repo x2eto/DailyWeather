@@ -1,7 +1,6 @@
 package com.eyow.daily;
 
 import android.os.Bundle;
-import android.view.Menu;
 import android.view.MenuItem;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
@@ -72,22 +71,22 @@ public class MainActivity extends BaseActivity
     }
 
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main, menu);
-        return true;
-    }
+    //@Override
+    //public boolean onCreateOptionsMenu(Menu menu) {
+    //    getMenuInflater().inflate(R.menu.main, menu);
+    //    return true;
+    //}
 
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.action_settings:
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
-        }
-    }
+    //
+    //@Override
+    //public boolean onOptionsItemSelected(MenuItem item) {
+    //    switch (item.getItemId()) {
+    //        case R.id.action_settings:
+    //            return true;
+    //        default:
+    //            return super.onOptionsItemSelected(item);
+    //    }
+    //}
 
 
     @Override
