@@ -40,6 +40,7 @@ public class MainActivity extends BaseActivity
         super.onCreate(savedInstanceState);
         AndroidInjection.inject(this);
         setContentView(R.layout.activity_main);
+        findViewById(R.id.appBar).bringToFront();
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 

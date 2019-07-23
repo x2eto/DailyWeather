@@ -35,7 +35,7 @@
     <style name="AppTheme.AppBarOverlay"
         parent="ThemeOverlay.AppCompat.Dark.ActionBar">
         <item name="colorControlNormal">@color/colorControlNormal</item>
-       <!-- <item name="elevation">2dp</item>-->
+       <!-- <item name="elevation">0dp</item>-->
     </style>
 
     <style name="AppTheme.PopupOverlay"
