@@ -1,10 +1,13 @@
 package com.eyow.daily.data.remote.model;
 
+import androidx.room.Entity;
+
 import com.google.gson.annotations.SerializedName;
 
 /**
  * Created by sl on 2019/7/22.
  */
+@Entity(primaryKeys = "id")
 public class OneBean {
     /**
      * id : 5183

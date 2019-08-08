@@ -1,17 +1,30 @@
 package com.eyow.daily.data.repository;
 
+import androidx.annotation.NonNull;
+
+import com.eyow.daily.data.NetworkBoundResource;
+import com.eyow.daily.data.Resource;
 import com.eyow.daily.data.local.AppDatabase;
+import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.remote.api.OneApi;
+import com.eyow.daily.data.remote.model.OneBean;
 import com.eyow.daily.data.remote.model.OneResponse;
 import com.eyow.daily.utils.ResponseTypeAdapterFactory;
 import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
+
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
@@ -46,8 +59,34 @@ public class OneRepository {
 
 
     public Observable<OneResponse> loadHomeData() {
-        return oneService.getHomeData("030111","123456789")
+        return oneService.getHomeData("030111", "123456789")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    public Observable<Resource<OneBean>> fetchHomeData(String date) {
+        return new NetworkBoundResource<OneBean, OneBean>() {
+            @Override
+            protected void saveCallResult(@NonNull OneBean item) {
+                db.insertOneData(item);
+            }
+
+            @Override
+            protected boolean shouldFetch() {
+                return true;
+            }
+
+            @NonNull
+            @Override
+            protected Flowable<OneBean> loadFromDb() {
+                return db.searchOneData(date);
+            }
+
+            @NonNull
+            @Override
+            protected Observable<Resource<OneBean>> createCall() {
+                return null;
+            }
+        }.getAsObservable();
     }
 }
