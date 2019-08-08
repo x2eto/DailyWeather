@@ -14,9 +14,8 @@ import com.eyow.daily.R;
 import com.eyow.daily.base.BaseFragment;
 import com.eyow.daily.data.remote.model.Picture;
 import com.eyow.daily.data.repository.PictureRepository;
-import com.eyow.daily.databinding.ActivityPictureBinding;
 import com.eyow.daily.databinding.FragmentPictureBinding;
-import com.eyow.daily.ui.reading.ReadingFragment;
+import com.eyow.daily.widget.EndlessOnScrollListener;
 import com.eyow.daily.widget.RecyclerDelegate;
 import com.google.gson.Gson;
 
@@ -24,7 +23,6 @@ import java.util.ArrayList;
 
 import javax.inject.Inject;
 
-import dagger.android.AndroidInjection;
 import dagger.android.support.AndroidSupportInjection;
 
 
@@ -63,8 +61,10 @@ public class PictureFragment extends BaseFragment implements RecyclerDelegate<Pi
 
     private void initView() {
         adapter = new PictureAdapter(new ArrayList<>(), this);
+        EndlessOnScrollListener listener = new EndlessOnScrollListener(this);
         binding.rvPicture.setAdapter(adapter);
         binding.rvPicture.setHasFixedSize(true);
+        binding.rvPicture.addOnScrollListener(listener);
         binding.srlPicture.setOnRefreshListener(() -> {
             fetchData(INITIAL_PAGE, false);
         });

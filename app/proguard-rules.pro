@@ -136,6 +136,8 @@
 -keep class sun.misc.Unsafe { *; }
 -keep class com.google.gson.stream.** { *; }
 
+-keep class com.eyow.daily.data.remote.model.** {*;}
+
 
 -assumenosideeffects class android.util.Log {
     public static *** d(...);
