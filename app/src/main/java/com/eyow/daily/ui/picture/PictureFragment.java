@@ -37,8 +37,8 @@ public class PictureFragment extends BaseFragment implements RecyclerDelegate<Pi
     @Inject
     Gson gson;
 
-    private PictureAdapter adapter;
     private int currentPage = 1;
+    private PictureAdapter adapter;
     private FragmentPictureBinding binding;
 
     public static PictureFragment newInstance() {

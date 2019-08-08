@@ -11,6 +11,6 @@ import retrofit2.http.Path;
  */
 public interface PictureApi {
 
-    @GET("api/data/福利/15/{page}")
+    @GET("api/data/福利/10/{page}")
     Observable<List<Picture>> getPictures( @Path("page") int page);
 }

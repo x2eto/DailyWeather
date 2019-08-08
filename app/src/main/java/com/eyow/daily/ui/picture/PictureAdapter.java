@@ -55,7 +55,7 @@ public class PictureAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             binding.executePendingBindings();
         } else if (getItemViewType(position) == TYPE_FOOTER) {
             FeedListFooterBinding binding = ((FooterViewHolder) holder).getViewDataBinding();
-            binding.setVariable(BR.footText, getItemCount() > 15 ? footerTxt : "");
+            binding.setVariable(BR.footText, getItemCount() > 10 ? footerTxt : "");
             binding.executePendingBindings();
         }
     }
