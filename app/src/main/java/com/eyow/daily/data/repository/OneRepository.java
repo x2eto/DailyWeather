@@ -5,7 +5,6 @@ import androidx.annotation.NonNull;
 import com.eyow.daily.data.NetworkBoundResource;
 import com.eyow.daily.data.Resource;
 import com.eyow.daily.data.local.AppDatabase;
-import com.eyow.daily.data.local.entity.ChannelEntity;
 import com.eyow.daily.data.remote.api.OneApi;
 import com.eyow.daily.data.remote.model.OneBean;
 import com.eyow.daily.data.remote.model.OneResponse;
@@ -14,17 +13,13 @@ import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import java.util.ArrayList;
-import java.util.List;
+import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-
-import javax.inject.Inject;
-import javax.inject.Singleton;
-
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
@@ -35,6 +30,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
  */
 @Singleton
 public class OneRepository {
+    private static final String TAG = "OneRepository";
 
     private OneApi oneService;
     private AppDatabase db;
@@ -85,8 +81,11 @@ public class OneRepository {
             @NonNull
             @Override
             protected Observable<Resource<OneBean>> createCall() {
-                return null;
+                return oneService.getHomeData("030111", "123456789")
+                        .flatMap(response -> Observable.just(Resource.success(response.body)));
+
             }
         }.getAsObservable();
     }
+
 }

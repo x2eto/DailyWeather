@@ -1,6 +1,8 @@
 package com.eyow.daily.di.module;
 
 import android.app.Application;
+import android.content.Context;
+import android.content.SharedPreferences;
 
 
 import com.eyow.daily.data.remote.api.OneApi;
@@ -8,6 +10,7 @@ import com.eyow.daily.data.remote.api.PictureApi;
 import com.eyow.daily.data.remote.api.ReadingApi;
 import com.eyow.daily.data.repository.OneRepository;
 import com.eyow.daily.utils.AppExecutors;
+import com.eyow.daily.utils.SharedPrefUtil;
 import com.google.gson.Gson;
 
 import java.io.File;
@@ -29,6 +32,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class ApiModule {
 
     public static final String BASE_URL = "http://apis.baidu.com/";
+    public static final String PREF_NAME = "APP_PREF_NAME";
 
     @Provides
     @Singleton
@@ -94,5 +98,18 @@ public class ApiModule {
     OneApi provideOneApiService(Retrofit retrofit) {
         return retrofit.create(OneApi.class);
     }
+
+    @Singleton
+    @Provides
+    public SharedPreferences getAppPreferences(Application app) {
+        return app.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+    }
+
+    @Singleton
+    @Provides
+    public SharedPrefUtil getPreferencesUtil(Gson gson, SharedPreferences preferences) {
+        return new SharedPrefUtil(gson, preferences);
+    }
+
 
 }

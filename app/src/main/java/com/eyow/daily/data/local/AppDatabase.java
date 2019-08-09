@@ -19,7 +19,6 @@ package com.eyow.daily.data.local;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
-import androidx.room.Dao;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
@@ -35,15 +34,12 @@ import com.eyow.daily.data.local.dao.CategoryDao;
 import com.eyow.daily.data.local.dao.ChannelDao;
 import com.eyow.daily.data.local.dao.FeedDao;
 import com.eyow.daily.data.local.dao.OneDao;
-import com.eyow.daily.data.local.dao.UserDao;
 import com.eyow.daily.data.local.entity.CategoryEntity;
 import com.eyow.daily.data.local.entity.ChannelEntity;
-import com.eyow.daily.data.local.entity.UserEntity;
 import com.eyow.daily.data.remote.model.Article;
 import com.eyow.daily.data.remote.model.Feed;
 import com.eyow.daily.data.remote.model.OneBean;
 import com.eyow.daily.utils.AppExecutors;
-
 
 import java.util.List;
 
@@ -55,7 +51,6 @@ import io.reactivex.Single;
         Feed.class,
         Article.class,
         OneBean.class,
-        UserEntity.class,
         ChannelEntity.class,
         CategoryEntity.class
 }, version = 1, exportSchema = false)
@@ -74,8 +69,6 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract CategoryDao categoryDao();
 
     public abstract ChannelDao channelDao();
-
-    public abstract UserDao userDao();
 
     public abstract FeedDao feedDao();
 
@@ -161,7 +154,7 @@ public abstract class AppDatabase extends RoomDatabase {
         return sInstance.feedDao().getAll();
     }
 
-    public void insertOneData(OneBean one) {
+    public void insertOneData(final OneBean one) {
         executor.diskIO().execute(() -> {
             sInstance.runInTransaction(() -> {
                 sInstance.oneDao().insert(one);
@@ -170,8 +163,9 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
     public Flowable<OneBean> searchOneData(String date) {
-        return sInstance.oneDao().getDataByDate(date);
+        return sInstance.oneDao().searchByDate(date);
     }
+
 
     private static final Migration MIGRATION_1_2 = new Migration(1, 2) {
 

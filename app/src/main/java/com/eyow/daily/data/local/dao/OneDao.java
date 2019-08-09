@@ -8,8 +8,6 @@ import androidx.room.Query;
 
 import com.eyow.daily.data.remote.model.OneBean;
 
-import java.util.List;
-
 import io.reactivex.Completable;
 import io.reactivex.Flowable;
 import io.reactivex.Single;
@@ -21,23 +19,16 @@ import io.reactivex.Single;
  */
 @Dao
 public interface OneDao {
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    Completable insert(OneBean one);
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    void insert(OneBean one);
 
     @Delete
     void delete(OneBean one);
 
-    @Delete
-    Single<Integer> deleteAll(List<OneBean> list);
-
     /**
-     *
      * @param date 2019-07-12
      * @return
      */
-    @Query("SELECT * FROM OneBean WHERE date LIKE 'date%'")
-    Flowable<OneBean> getDataByDate(String date);
-
-    @Query("SELECT COUNT(*) FROM OneBean")
-    int count();
+    @Query("SELECT * FROM OneBean WHERE date LIKE '%' || :date || '%'")
+    Flowable<OneBean> searchByDate(String date);
 }
